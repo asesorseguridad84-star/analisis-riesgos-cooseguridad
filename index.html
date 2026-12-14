@@ -40,7 +40,7 @@
     .req { color: #dc2626; }
     input[type="text"], input[type="date"], input[type="password"], textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #d1d5db; border-radius: 12px; font-size: 0.95rem; color: #111827; background: #fafafa; }
     input:focus, textarea:focus { outline: none; border-color: var(--green-main); background: #ffffff; box-shadow: 0 0 0 3px rgba(11,110,53,0.12); }
-    textarea { min-height: 125px; resize: vertical; line-height: 1.55; }
+    textarea { min-height: 135px; resize: vertical; line-height: 1.55; }
     .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: center; }
     .chip { background: #f3f4f6; border: 1px solid #d1d5db; color: #374151; font-size: 0.75rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
     .static-doc-box { background: #f8faf9; border: 1.5px solid var(--green-border); border-left: 5px solid var(--green-main); border-radius: 14px; padding: 16px; font-size: 0.9rem; line-height: 1.6; color: #1f2937; margin-bottom: 18px; }
@@ -76,7 +76,8 @@
     .sheet-tag { display: inline-block; background: #e8f5ee; color: #0B6E35; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
     .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .word-meter { font-size: 0.76rem; font-weight: 700; color: #0B6E35; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .context-ref-pill { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 8px 12px; font-size: 0.8rem; color: #065f46; margin-bottom: 12px; line-height: 1.4; }
+    .context-ref-pill { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; color: #065f46; margin-bottom: 12px; line-height: 1.45; max-height: 155px; overflow-y: auto; }
+    .clarification-banner { background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 5px solid #d97706; border-radius: 12px; padding: 11px 13px; font-size: 0.82rem; color: #92400e; margin-top: 8px; line-height: 1.45; }
 
     /* Estilos especiales de portada (Diseño exacto de referencia) */
     .cover-design-frame { background: #ffffff; border: 1.5px solid #e5e7eb; border-radius: 18px; padding: 20px 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
@@ -293,19 +294,20 @@
         <span style="font-size:0.78rem; font-weight:700; color:#0B6E35;" id="vuln-substep-indicator">Bloque 1 de 4: Condición vulnerable</span>
       </div>
 
-      <!-- BLOQUE 4A: VULNERABILIDAD -->
+      <!-- BLOQUE 4A: VULNERABILIDAD (MÍNIMO 80 PALABRAS) -->
       <div id="substep-4a">
-        <h2 class="card-title">1. Condición Vulnerable</h2>
-        <p class="card-subtitle">Escriba la falla observada (ej. <em>"Barrera perimetral en mal estado"</em>). La IA corregirá automáticamente cualquier falta de ortografía y desarrollará su descripción técnica en tres aspectos (función del control, deficiencia observada y exposición generada).</p>
+        <h2 class="card-title">1. Vulnerabilidad – Análisis y Descripción Técnica</h2>
+        <p class="card-subtitle">Ingrese la vulnerabilidad observada en campo. La IA analizará estrictamente lo reportado (sin inventar daños ni hechos no mencionados) y redactará una descripción técnica y argumentativa de <strong>mínimo 80 palabras</strong> explicando qué es el elemento/sistema/procedimiento, la deficiencia observada y cómo disminuye la capacidad de prevención, protección, detección o respuesta.</p>
         <div class="form-group">
-          <label for="input-vuln-desc">Detalle de la condición vulnerable <span class="req">*</span></label>
-          <textarea id="input-vuln-desc" style="text-align:justify;" placeholder="Ej. Barrera perimetral en mal estado / Cámaras de seguridad fuera de servicio / Deficiente control de acceso peatonal..." onblur="autoEnhanceField('desc')" oninput="updateVulnFieldWordCount('desc')"></textarea>
+          <label for="input-vuln-desc">Detalle de la condición vulnerable (Mínimo 80 palabras al generar) <span class="req">*</span></label>
+          <textarea id="input-vuln-desc" style="min-height:165px; text-align:justify;" placeholder="Ej. Cerramiento perimetral del costado norte con malla eslabonada deteriorada y oxidada / Cámaras del circuito cerrado de televisión en portería vehicular fuera de servicio / Ausencia de registro y verificación de visitantes en recepción..." onblur="autoEnhanceField('desc')" oninput="updateVulnFieldWordCount('desc')"></textarea>
+          <div id="clarification-desc" class="clarification-banner hidden"></div>
           <div class="word-meter">
-            <span id="wc-desc">0 palabras • Ortografía verificada automáticamente</span>
-            <span style="color:#6b7280;">3 aspectos técnicos</span>
+            <span id="wc-desc">0 palabras (Mínimo requerido: 80 palabras)</span>
+            <span style="color:#6b7280;">Fidelidad al hallazgo • Sin alucinación</span>
           </div>
           <div>
-            <button type="button" class="btn-ai" id="btn-ai-desc" onclick="manualEnhanceField('desc')">✨ Autocompletar y generar variante técnica con IA</button>
+            <button type="button" class="btn-ai" id="btn-ai-desc" onclick="manualEnhanceField('desc')">✨ Analizar y redactar descripción técnica (mín. 80 palabras)</button>
             <button type="button" class="btn-link hidden" id="restore-desc" onclick="restoreOriginalField('desc')">Restaurar texto ingresado</button>
           </div>
         </div>
@@ -330,20 +332,20 @@
         </div>
       </div>
 
-      <!-- BLOQUE 4C: RIESGO E IMPACTO (50 - 100 PALABRAS) -->
+      <!-- BLOQUE 4C: RIESGO – ANÁLISIS DE MATERIALIZACIÓN, IMPACTO Y DETRIMENTO (MÍNIMO 150 PALABRAS) -->
       <div id="substep-4c" class="hidden">
-        <h2 class="card-title">3. Riesgo e Impacto</h2>
-        <p class="card-subtitle">Análisis del impacto y materialización del riesgo en relación directa con la vulnerabilidad identificada (<strong>50 a 100 palabras</strong>, letra Arial 12 pt justificada).</p>
+        <h2 class="card-title">3. Riesgo – Materialización, Impacto y Detrimento Patrimonial</h2>
+        <p class="card-subtitle">Análisis prospectivo conectado directamente con la vulnerabilidad descrita, detallando cómo podría materializarse una amenaza pertinente, sus impactos y el posible <strong>detrimento patrimonial</strong> (<strong>mínimo 150 palabras</strong>, letra Arial 12 pt justificada).</p>
         <div id="ref-vuln-for-risk" class="context-ref-pill"></div>
         <div class="form-group">
-          <label for="input-vuln-risk">Riesgo e impacto identificado (50 – 100 palabras) <span class="req">*</span></label>
-          <textarea id="input-vuln-risk" style="text-align:justify;" placeholder="La IA redactará el impacto y materialización del riesgo con relación a la vulnerabilidad..." onblur="autoEnhanceField('risk')" oninput="updateVulnFieldWordCount('risk')"></textarea>
+          <label for="input-vuln-risk">Riesgo, impacto y detrimento patrimonial (Mínimo 150 palabras) <span class="req">*</span></label>
+          <textarea id="input-vuln-risk" style="min-height:210px; text-align:justify;" placeholder="La IA desarrollará el análisis prospectivo de materialización del riesgo, impactos y detrimento patrimonial a partir de la vulnerabilidad..." onblur="autoEnhanceField('risk')" oninput="updateVulnFieldWordCount('risk')"></textarea>
           <div class="word-meter">
-            <span id="wc-risk">0 palabras (Rango requerido: 50 – 100 palabras)</span>
-            <span style="color:#6b7280;">Vinculado a la vulnerabilidad</span>
+            <span id="wc-risk">0 palabras (Mínimo requerido: 150 palabras)</span>
+            <span style="color:#6b7280;">ISO 31000:2018 • Análisis prospectivo</span>
           </div>
           <div>
-            <button type="button" class="btn-ai" id="btn-ai-risk" onclick="manualEnhanceField('risk')">✨ Generar nueva redacción de Riesgo con IA</button>
+            <button type="button" class="btn-ai" id="btn-ai-risk" onclick="manualEnhanceField('risk')">✨ Generar análisis de Riesgo e Impacto (mín. 150 palabras)</button>
             <button type="button" class="btn-link hidden" id="restore-risk" onclick="restoreOriginalField('risk')">Restaurar original</button>
           </div>
         </div>
@@ -353,20 +355,20 @@
         </div>
       </div>
 
-      <!-- BLOQUE 4D: RECOMENDACIONES (70 - 200 PALABRAS) -->
+      <!-- BLOQUE 4D: RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL RIESGO (MÍNIMO 200 PALABRAS) -->
       <div id="substep-4d" class="hidden">
-        <h2 class="card-title">4. Recomendaciones</h2>
-        <p class="card-subtitle">Acciones técnicas de seguridad orientadas a eliminar la vulnerabilidad y mitigar los riesgos analizados (<strong>70 a 200 palabras</strong>, letra Arial 12 pt justificada).</p>
+        <h2 class="card-title">4. Recomendaciones – Tratamiento y Mitigación del Riesgo</h2>
+        <p class="card-subtitle">Medidas concretas (qué hacer, para qué hacerlo y cómo mitiga el riesgo) diferenciando las funciones preventivas de <strong>Cooseguridad C.T.A.</strong> de las responsabilidades del cliente/administración (<strong>mínimo 200 palabras</strong>, letra Arial 12 pt justificada).</p>
         <div id="ref-vuln-risk-for-rec" class="context-ref-pill"></div>
         <div class="form-group">
-          <label for="input-vuln-rec">Recomendación técnica sugerida (70 – 200 palabras) <span class="req">*</span></label>
-          <textarea id="input-vuln-rec" style="min-height:150px; text-align:justify;" placeholder="La IA analizará qué acciones de seguridad aplicar para eliminar la vulnerabilidad y mitigar los riesgos..." onblur="autoEnhanceField('rec')" oninput="updateVulnFieldWordCount('rec')"></textarea>
+          <label for="input-vuln-rec">Recomendación técnica, preventiva y correctiva (Mínimo 200 palabras) <span class="req">*</span></label>
+          <textarea id="input-vuln-rec" style="min-height:245px; text-align:justify;" placeholder="La IA formulará las medidas concretas de tratamiento y mitigación del riesgo diferenciando roles y controles..." onblur="autoEnhanceField('rec')" oninput="updateVulnFieldWordCount('rec')"></textarea>
           <div class="word-meter">
-            <span id="wc-rec">0 palabras (Rango requerido: 70 – 200 palabras)</span>
-            <span style="color:#6b7280;">Vinculado a vulnerabilidad y riesgo</span>
+            <span id="wc-rec">0 palabras (Mínimo requerido: 200 palabras)</span>
+            <span style="color:#6b7280;">Decreto Ley 356/1994 • ISO 31000:2018</span>
           </div>
           <div>
-            <button type="button" class="btn-ai" id="btn-ai-rec" onclick="manualEnhanceField('rec')">✨ Generar nueva Recomendación con IA</button>
+            <button type="button" class="btn-ai" id="btn-ai-rec" onclick="manualEnhanceField('rec')">✨ Generar Recomendaciones técnicas (mín. 200 palabras)</button>
             <button type="button" class="btn-link hidden" id="restore-rec" onclick="restoreOriginalField('rec')">Restaurar original</button>
           </div>
         </div>
@@ -487,7 +489,7 @@
       <div style="text-align:center; margin-bottom:14px;">
         <div id="config-logo-slot" style="width:130px; height:122px; margin:0 auto 8px;"></div>
         <h3 style="font-size:1.1rem; font-weight:800; color:#0B6E35;">Configuración de IA y Búsqueda Web</h3>
-        <p style="font-size:0.82rem; color:#6b7280;">El sistema consulta fuentes oficiales en internet para el punto 5 (Entorno) ajustado a una sola hoja sin repeticiones de palabras ni nombres, y genera redacción técnica variada para vulnerabilidades, riesgos y recomendaciones.</p>
+        <p style="font-size:0.82rem; color:#6b7280;">El sistema consulta fuentes oficiales en internet para el punto 5 (Entorno) ajustado a una sola hoja sin repeticiones de palabras ni nombres, y redacta vulnerabilidades (mín. 80 palabras), riesgos (mín. 150 palabras) y recomendaciones (mín. 200 palabras) bajo ISO 31000:2018 y Decreto Ley 356 de 1994.</p>
       </div>
       <div class="form-group">
         <label for="input-api-key">API Key de Google Gemini (Opcional)</label>
@@ -614,7 +616,7 @@
       renderSvgLogoToPng().then(png => { cachedLogoPng = png; });
     }
 
-    const STORAGE_KEY = 'cooseguridad_informe_v9';
+    const STORAGE_KEY = 'cooseguridad_informe_v10';
     let appState = {
       currentStep: 1,
       substep: '4a',
@@ -634,7 +636,7 @@
       apiKey: ''
     };
 
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.display = 'none'; }, 3000); }
     function saveState() {
       appState.puesto = document.getElementById('input-puesto').value;
       appState.ciudad = document.getElementById('input-ciudad').value;
@@ -867,38 +869,14 @@
       return clean;
     }
 
-    function enforceWordRange(text, minWords, maxWords, paddingSentences) {
+    function ensureMinimumWords(text, minWords, paddingSentences) {
       let clean = enforceStrictSpelling(text);
       let words = clean.split(/\s+/).filter(Boolean);
-
-      if (words.length > maxWords) {
-        const sentences = clean.match(/[^.!?]+[.!?]+/g) || [clean];
-        let acc = [];
-        let total = 0;
-        for (const s of sentences) {
-          const sWords = s.trim().split(/\s+/).filter(Boolean).length;
-          if (total + sWords <= maxWords) {
-            acc.push(s.trim());
-            total += sWords;
-          } else {
-            break;
-          }
-        }
-        if (acc.length > 0 && total >= minWords) {
-          clean = acc.join(' ');
-        } else {
-          clean = words.slice(0, maxWords).join(' ').replace(/[,;:\s]+$/, '') + '.';
-        }
-      }
-
-      words = clean.split(/\s+/).filter(Boolean);
       if (words.length < minWords && Array.isArray(paddingSentences)) {
         for (const extra of paddingSentences) {
-          const curWords = clean.split(/\s+/).filter(Boolean).length;
-          if (curWords >= minWords) break;
+          if (clean.split(/\s+/).filter(Boolean).length >= minWords) break;
           const extraClean = enforceStrictSpelling(extra);
-          const extraLen = extraClean.split(/\s+/).filter(Boolean).length;
-          if (curWords + extraLen <= maxWords) {
+          if (!clean.includes(extraClean)) {
             clean = `${clean} ${extraClean}`;
           }
         }
@@ -935,8 +913,6 @@
 
     function deduplicateEntornoTerms(text, ciudad, barrio, localidad, puesto) {
       let result = text;
-
-      // 1. Evitar repetición de nombres propios (Ciudad, Barrio, Localidad, Puesto): solo 1 mención en el cuerpo
       const replaceRepeatedProper = (src, properName, alternatives) => {
         const cleanName = (properName || '').trim();
         if (!cleanName || cleanName.length < 3) return src;
@@ -954,7 +930,6 @@
       result = replaceRepeatedProper(result, localidad, ['la división administrativa', 'esta jurisdicción local', 'dicha zona']);
       result = replaceRepeatedProper(result, puesto, ['el inmueble objeto de estudio', 'la edificación evaluada', 'el recinto protegido']);
 
-      // 2. Evitar repetición de palabras técnicas comunes en el cuerpo del texto (respetando URLs y bloque de fuentes)
       const splitIdx = result.search(/Fuentes institucionales/i);
       const bodyPart = splitIdx !== -1 ? result.slice(0, splitIdx) : result;
       const citesPart = splitIdx !== -1 ? result.slice(splitIdx) : '';
@@ -989,13 +964,11 @@
       let bodyPart = splitIdx !== -1 ? clean.slice(0, splitIdx).trim() : clean.trim();
       let citesPart = splitIdx !== -1 ? clean.slice(splitIdx).trim() : '';
 
-      // Limitar citas a máximo 2 líneas breves para reservar espacio en la hoja
       if (citesPart) {
         const citeLines = citesPart.split(/\n+/).slice(0, 3);
         citesPart = citeLines.join('\n');
       }
 
-      // Máximo estricto de 275 palabras en el cuerpo para que junto con encabezado y fuentes NUNCA exceda 1 hoja Carta en Arial 12 pt
       const maxBodyWords = citesPart ? 245 : 285;
       const bodyWords = bodyPart.split(/\s+/).filter(Boolean);
       if (bodyWords.length > maxBodyWords) {
@@ -1082,10 +1055,7 @@
         citations.push(`Portal Oficial de Datos Abiertos del Estado Colombiano (https://www.datos.gov.co)`);
       }
 
-      return {
-        geoSummary,
-        citations: citations.slice(0, 2)
-      };
+      return { geoSummary, citations: citations.slice(0, 2) };
     }
 
     function buildTechnicalSinglePageEntorno(puesto, ciudad, barrio, localidad, direccion, notas, webData) {
@@ -1096,13 +1066,9 @@
         : 'uso de suelo mixto con establecimientos mercantiles, actividad bancaria y predios residenciales contiguos';
 
       const p1 = `El presente análisis territorial evalúa las condiciones externas que rodean a ${puesto}, ubicado en la ${direccion} del barrio ${barrio}, ${locRef}, en ${ciudad}. Determinar la morfología urbana y la dinámica socioeconómica de esta área circundante resulta fundamental para dimensionar la exposición operativa frente a amenazas externas.`;
-
       const p2 = `En materia de movilidad y vías de acceso, el inmueble se articula con calzadas locales contiguas y corredores arteriales principales que canalizan transporte público, vehículos particulares y población flotante. Esta conectividad vial facilita la aproximación y rápida evasión de actores ilícitos, exigiendo controles rigurosos sobre los puntos de ingreso y salida.`;
-
       const p3 = `Respecto a los predios colindantes y lugares aledaños, el entorno inmediato presenta ${obsCampo}. La convergencia entre actividad comercial diurna y baja circulación nocturna genera franjas horarias críticas donde disminuye la vigilancia natural del espacio público y se incrementa el merodeo sospechoso.`;
-
       const p4 = `De acuerdo con los boletines estadísticos de la Policía Nacional de Colombia (SIEDCO) y los observatorios locales de seguridad ciudadana, tanto a nivel municipal como en el perímetro evaluado y sectores vecinos se registran modalidades recurrentes de hurto a personas mediante factor oportunidad o raponazo, sustracción de automotores y autopartes estacionados en vía pública, hurto a comercio y seguimiento a usuarios, lo que demanda disuasión permanente y enlace inmediato con el cuadrante policial.`;
-
       const citas = `Fuentes institucionales consultadas:\n${webData.citations.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}`;
 
       return fitEntornoToSinglePage([p1, p2, p3, p4, citas].join('\n\n'));
@@ -1149,7 +1115,7 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
    - Párrafo 3: Dinámica de los lugares aledaños y exposición del perímetro.
    - Párrafo 4: Reportes delincuenciales reales de la ciudad, el sector y lugares aledaños según Policía Nacional (SIEDCO) o Secretaría de Seguridad (modalidades de hurto y focos críticos).
 4. Cierra con 2 líneas bajo el título "Fuentes institucionales consultadas:" citando las páginas confiables consultadas (Policía Nacional, Secretaría de Seguridad, datos.gov.co).
-5. Ortografía impecable y sin mencionar normas ISO.`;
+5. Ortografía impecable.`;
 
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, {
             method: 'POST',
@@ -1197,138 +1163,105 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
     }
 
     // =========================================================================
-    // MOTOR IA DE 3 ASPECTOS PARA VULNERABILIDAD, RIESGO (50-100w) Y RECOMENDACIÓN (70-200w)
+    // MOTOR TÉCNICO ESPECIALIZADO DE VULNERABILIDAD (MÍN. 80w), RIESGO (MÍN. 150w)
+    // Y RECOMENDACIONES (MÍN. 200w) — FIDELIDAD AL HALLAZGO, SIN ALUCINACIÓN,
+    // LENGUAJE PROSPECTIVO Y NORMATIVIDAD ISO 31000:2018 + DECRETO LEY 356 DE 1994
     // =========================================================================
     const TEMAS_VULNERABILIDAD = [
       {
         keys: ['barrera', 'perimetr', 'reja', 'malla', 'muro', 'cerramiento', 'cerco', 'pared', 'concertina', 'porton', 'portón', 'puerta'],
+        elementoNombre: 'cerramiento o barrera perimetral',
         funcion: [
-          'La barrera perimetral constituye una medida de protección física destinada a delimitar las instalaciones y restringir el ingreso de personas no autorizadas.',
-          'El cerramiento perimetral representa la primera línea de defensa física diseñada para establecer los límites del inmueble e impedir el acceso indebido desde el exterior.',
-          'La infraestructura de delimitación perimetral cumple una función esencial de contención y disuasión para salvaguardar el contorno de la instalación frente a intrusiones.'
+          'En el esquema de seguridad física de las instalaciones, el cerramiento perimetral constituye el primer anillo de contención y delimitación territorial, cuya función técnica es establecer una barrera física continua entre el espacio exterior y las áreas internas, disuadir aproximaciones indebidas y canalizar el tránsito exclusivamente hacia los puntos de control autorizados.',
+          'Dentro de la arquitectura de protección física, la estructura de delimitación perimetral cumple el propósito fundamental de resguardar el contorno del predio, restringir el paso libre desde el exterior y proporcionar una línea de defensa pasiva que retarde cualquier intento de traspaso no autorizado.'
         ],
-        deficiencia: [
-          'Cuando presenta deterioro, daños estructurales, corrosión o condiciones deficientes de mantenimiento, pierde capacidad de protección y facilita posibles accesos no autorizados.',
-          'Al evidenciar debilitamiento físico, aberturas, desgaste de materiales o falta de conservación preventiva, disminuye su resistencia estructural y genera puntos vulnerables de cruce.',
-          'Cuando exhibe fracturas, falencias en su anclaje o desgaste evidente, compromete la continuidad del anillo de seguridad y permite el escalamiento o traspaso sin control.'
-        ],
-        exposicion: [
-          'Esta condición debilita el esquema de seguridad física y aumenta la exposición de las instalaciones frente a amenazas como intrusiones, hurtos, vandalismo y otras actividades delictivas.',
-          'Dicha situación reduce la eficacia del control perimetral e incrementa la vulnerabilidad del recinto ante irrupciones clandestinas, sustracción de bienes y daños materiales.',
-          'Esta novedad afecta la integridad de la barrera protectora y eleva la probabilidad de incursiones ilícitas, afectaciones patrimoniales y alteraciones al orden interno.'
+        capacidad: [
+          'Esta condición disminuye directamente la capacidad de prevención y protección física del perímetro, reduce el tiempo de retardo ante una eventual aproximación externa y limita la eficacia disuasiva del esquema general de vigilancia.',
+          'Dicha debilidad compromete la integridad del primer anillo de seguridad, debilitando la función de contención pasiva y reduciendo el margen de detección temprana y respuesta oportuna frente a novedades en el lindero.'
         ],
         riesgos: [
-          'La materialización de esta vulnerabilidad puede desencadenar el ingreso clandestino de delincuentes al interior del inmueble, facilitando el hurto de equipos, mercancías, vehículos o elementos de valor. Asimismo, el deterioro progresivo de la barrera favorece actos de vandalismo, sabotaje contra la infraestructura y confrontaciones directas que comprometen la integridad física de residentes, trabajadores y personal de vigilancia, generando pérdidas económicas significativas y afectación a la continuidad operativa.',
-          'Ante la pérdida de contención física del perímetro, existe una alta probabilidad de intrusión silenciosa durante horarios nocturnos o de baja circulación. La materialización de este riesgo conlleva sustracción sistemática de activos, daños a la propiedad privada y exposición directa del personal interno ante agresiones o amenazas delictivas, debilitando la capacidad de reacción oportuna del servicio de seguridad y ocasionando impactos financieros y operativos graves.'
+          'A partir de la debilidad descrita en la barrera perimetral, la instalación estaría expuesta a que actores externos dedicados al hurto o al vandalismo aprovechen la pérdida de continuidad física del lindero para intentar ingresar de manera clandestina sin atravesar los filtros regulares de portería. Este escenario podría materializarse especialmente durante franjas horarias de baja circulación o visibilidad reducida, facilitando el traspaso silencioso hacia zonas internas, bodegas, áreas comunes o sectores de almacenamiento. De concretarse dicha amenaza, se podría generar un detrimento patrimonial significativo derivado de la sustracción de equipos, herramientas, mercancías, vehículos o bienes pertenecientes a la organización y a sus usuarios, además de eventuales daños materiales adicionales sobre la infraestructura física. En el plano humano y operacional, una intrusión no detectada a tiempo incrementaría la posibilidad de confrontaciones directas que comprometan la integridad física de trabajadores, residentes y personal de vigilancia, ocasionando interrupciones en la continuidad de las actividades, costos imprevistos de reparación o reposición y posibles afectaciones reputacionales o reclamaciones administrativas por debilidades en la protección preventiva del recinto.',
+          'La deficiencia reportada en el elemento de delimitación perimetral facilitaría que delincuentes comunes u organizados utilicen el punto debilitado como ruta de penetración o de evasión rápida tras cometer un ilícito, eludiendo los controles establecidos en los accesos principales. La materialización de este riesgo podría ocurrir mediante el aprovechamiento de la vulnerabilidad física existente para acceder sin autorización a zonas sensibles o de parqueo. Como consecuencia, la organización enfrentaría un posible detrimento patrimonial representado en la pérdida, hurto o menoscabo de activos institucionales, insumos operativos y pertenencias de terceros bajo custodia. Adicionalmente, la exposición del perímetro podría propiciar actos de vandalismo o sabotaje contra instalaciones técnicas esenciales, afectando la normalidad operativa, generando sobrecostos financieros por atención de emergencias y comprometiendo la confianza de los usuarios y clientes respecto a las condiciones de seguridad del inmueble.'
         ],
         recomendaciones: [
-          'Con el propósito de eliminar la vulnerabilidad detectada y mitigar los riesgos asociados, se recomienda a la administración gestionar de manera prioritaria la intervención correctiva y el reforzamiento estructural de la barrera perimetral afectada. Esta acción debe contemplar la sustitución de tramos corroídos o fracturados, la soldadura y nivelación de anclajes, la elevación de altura en sectores críticos y la instalación de elementos disuasivos superiores como concertina o alambre de seguridad conforme a la normativa vigente. Complementariamente, se sugiere implementar un programa periódico de inspección preventiva del cerramiento, despejar vegetación u objetos adyacentes que faciliten el escalamiento, optimizar la iluminación perimetral y articular rondas de verificación constante por parte del servicio de vigilancia privada para detectar oportunamente cualquier intento de vulneración.',
-          'Para erradicar la falencia física en el perímetro y reducir la exposición frente a intrusiones y hurtos, se aconseja a la gerencia o copropiedad contratar la reparación integral de la estructura perimetral mediante materiales de alta resistencia mecánica y tratamiento anticorrosivo. Adicionalmente, resulta fundamental reforzar los puntos de unión, eliminar espacios abiertos inferiores o laterales y complementar la barrera física con sensores perimetrales o cobertura visual desde el sistema de videovigilancia. De igual forma, se recomienda establecer un cronograma semestral de mantenimiento preventivo de infraestructura física y mantener libre de obstáculos toda la franja interior y exterior del lindero, garantizando visibilidad plena y disuasión efectiva.'
+          'Considerando la vulnerabilidad evidenciada en el cerramiento perimetral y el riesgo de intrusión y detrimento patrimonial analizado, se recomienda a la administración o propietarios del inmueble gestionar de manera prioritaria una intervención correctiva de carácter físico orientada a restablecer la integridad estructural y la continuidad del lindero afectado. Para ello, se debe realizar una inspección técnica detallada del tramo reportado con el fin de reparar, reforzar o sustituir las secciones deterioradas utilizando materiales de adecuada resistencia mecánica, asegurando su correcto anclaje y eliminando cualquier abertura o punto débil que facilite el traspaso. Esta medida tiene como finalidad eliminar directamente la vulnerabilidad física observada y restablecer la capacidad de retardo y disuasión del primer anillo de seguridad. Complementariamente, en el ámbito administrativo y preventivo, se sugiere establecer un cronograma periódico de inspección y mantenimiento preventivo del perímetro, despejando vegetación u objetos cercanos que puedan servir de apoyo para el escalamiento, lo cual reduce la probabilidad de materialización del riesgo y evita pérdidas patrimoniales futuras. En coherencia con los lineamientos de gestión del riesgo de la norma ISO 31000:2018 y el marco del Decreto Ley 356 de 1994, corresponde al cliente aprobar y ejecutar las obras civiles o locativas requeridas, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. mantendrá funciones preventivas de observación constante durante las rondas, verificación del estado del sector y comunicación inmediata a la administración y a las autoridades competentes ante cualquier novedad, documentando el seguimiento en la minuta del servicio hasta verificar el cierre efectivo de la condición.'
         ]
       },
       {
         keys: ['camara', 'cámara', 'cctv', 'video', 'videovigilancia', 'dvr', 'nvr', 'grabacion', 'grabación', 'monitoreo', 'lente'],
+        elementoNombre: 'sistema de videovigilancia (CCTV)',
         funcion: [
-          'El sistema de videovigilancia constituye una herramienta tecnológica de apoyo para la prevención, detección y verificación de situaciones que puedan comprometer la seguridad de las instalaciones.',
-          'La plataforma de circuito cerrado de televisión representa un recurso electrónico fundamental para la supervisión continua, la disuasión visual y el registro probatorio de eventos en áreas estratégicas.',
-          'Los dispositivos de monitoreo óptico cumplen una labor clave de observación preventiva y verificación en tiempo real para apoyar el control de accesos y zonas perimetrales.'
+          'Dentro del esquema de seguridad electrónica, el sistema de circuito cerrado de televisión (CCTV) cumple la función técnica de proporcionar monitoreo visual continuo, disuasión tecnológica, detección temprana de comportamientos sospechosos y respaldo probatorio mediante el registro audiovisual de los eventos ocurridos en áreas estratégicas de la instalación.',
+          'Como componente tecnológico de apoyo a la vigilancia física, la plataforma de videovigilancia tiene el propósito de ampliar el alcance de observación sobre zonas críticas, facilitar la verificación en tiempo real de novedades y conservar trazabilidad fílmica para el análisis posterior de incidentes.'
         ],
-        deficiencia: [
-          'Cuando las cámaras se encuentran fuera de servicio, presentan fallas de funcionamiento o tienen puntos sin cobertura, se reduce la capacidad de supervisión y vigilancia sobre las áreas protegidas.',
-          'Al operar con equipos inactivos, pérdida de señal, grabación interrumpida o ángulos ciegos pronunciados, se pierde trazabilidad visual y se interrumpe el seguimiento oportuno de novedades.',
-          'Cuando existen dispositivos averiados, desenfocados o sin respaldo energético, disminuye el alcance del monitoreo preventivo y quedan sectores críticos sin observación efectiva.'
-        ],
-        exposicion: [
-          'Esta situación puede facilitar la ocurrencia de actos delictivos sin una detección oportuna, limitar la identificación de responsables y dificultar la obtención de evidencias ante posibles incidentes.',
-          'Esta condición debilita el control tecnológico del inmueble, favoreciendo actuaciones ilícitas encubiertas, ausencia de alertas tempranas y carencia de soporte audiovisual para investigaciones.',
-          'Dicha falencia tecnológica compromete la capacidad de respuesta preventiva e incrementa la exposición de personas y activos frente a hurtos, intrusiones o manipulaciones indebidas.'
+        capacidad: [
+          'Esta deficiencia disminuye directamente la capacidad de detección temprana, supervisión visual y verificación remota sobre el sector involucrado, limitando la reacción oportuna del personal operativo y afectando la disponibilidad de evidencia audiovisual ante posibles novedades.',
+          'Dicha falencia tecnológica debilita el control preventivo y disuasivo del inmueble, reduciendo la visibilidad permanente sobre puntos sensibles y dificultando el seguimiento continuo de movimientos en las áreas protegidas.'
         ],
         riesgos: [
-          'La inoperancia parcial o total del sistema de videovigilancia impide advertir movimientos sospechosos, intrusiones o sustracciones en tiempo real. Si este riesgo se materializa, delincuentes externos o internos pueden ejecutar hurtos de bienes, sabotajes o daños a la propiedad sin dejar registro fílmico útil para la judicialización, reduciendo la capacidad de reacción del personal de seguridad y generando pérdidas patrimoniales e incertidumbre jurídica frente a reclamaciones o investigaciones.',
-          'Al carecer de supervisión electrónica continua sobre puntos críticos, se incrementa el factor oportunidad para la comisión de delitos encubiertos y la suplantación en zonas de acceso. La materialización de esta amenaza dificulta reconstruir los hechos tras un incidente, impide individualizar a los autores y limita la eficacia probatoria ante las autoridades competentes, afectando la protección integral de las personas y los recursos institucionales.'
+          'La deficiencia reportada en el sistema de videovigilancia incrementaría la posibilidad de que personas externas o internas ejecuten conductas ilícitas aprovechando la ausencia de cobertura visual o de registro fílmico en el área afectada. Esta situación podría materializarse en eventos como hurto de bienes, sustracción de elementos de trabajo, daños intencionales o accesos indebidos sin que el personal de monitoreo logre advertir la novedad de manera oportuna. De concretarse este escenario, se generaría un detrimento patrimonial directo para la organización o sus usuarios debido a la pérdida o deterioro de activos sin contar con soporte audiovisual que facilite la identificación de los responsables o el esclarecimiento de los hechos. En el ámbito operacional y legal, la carencia de registro fílmico confiable dificultaría los procesos internos de verificación, las reclamaciones ante aseguradoras y la entrega de elementos materiales probatorios a las autoridades competentes, afectando la capacidad de respuesta preventiva, incrementando los costos derivados de incidentes no esclarecidos y debilitando la percepción de control y respaldo tecnológico en las instalaciones.',
+          'Ante la pérdida de operatividad o cobertura del recurso de videovigilancia descrito, el inmueble estaría expuesto a una reducción significativa en su capacidad de alerta temprana frente a intrusiones, hurtos por factor oportunidad o manipulaciones no autorizadas. La materialización de este riesgo podría presentarse cuando actores delictivos identifiquen puntos sin observación electrónica y actúen de forma encubierta en zonas comunes, accesos o áreas de almacenamiento. Como consecuencia, podría producirse un detrimento patrimonial representado en la sustracción de recursos físicos, equipos o mercancías, así como daños a la infraestructura sin trazabilidad visual. Asimismo, esta condición impactaría negativamente la gestión operativa de la seguridad al obligar a depender exclusivamente de la observación presencial intermitente, retrasando la toma de decisiones durante una emergencia y limitando la capacidad institucional para documentar y sustentar hechos ante instancias administrativas o judiciales.'
         ],
         recomendaciones: [
-          'Con el fin de subsanar la falla tecnológica y mitigar los riesgos derivados de la falta de cobertura visual, se recomienda a la administración ejecutar un mantenimiento técnico correctivo inmediato sobre el sistema de videovigilancia, restableciendo la operatividad de las cámaras fuera de servicio, verificando el estado del cableado, fuentes de poder y unidades de grabación DVR o NVR. Asimismo, se sugiere reubicar o adicionar cámaras de alta resolución con visión nocturna infrarroja para eliminar puntos ciegos en accesos, perímetros y zonas de parqueo. De manera complementaria, es indispensable implementar un sistema de respaldo eléctrico UPS que garantice la continuidad de grabación ante cortes de energía y establecer una bitácora diaria de verificación funcional del sistema.',
-          'Para eliminar la brecha de supervisión electrónica y fortalecer la capacidad disuasiva y probatoria de la instalación, se aconseja contratar soporte técnico especializado que realice diagnóstico integral de hardware, almacenamiento y conectividad de todas las cámaras CCTV. Se recomienda asegurar un tiempo mínimo de retención de grabaciones de treinta días, proteger físicamente el cuarto o gabinete donde se aloja el equipo grabador con cerradura de seguridad y programar mantenimientos preventivos trimestrales de limpieza de lentes y ajuste de ángulos, asegurando monitoreo permanente sobre las áreas vulnerables.'
+          'En atención a la vulnerabilidad identificada en el sistema de videovigilancia y al riesgo de pérdida de detección y detrimento patrimonial analizado, se recomienda a la administración o propietarios contratar soporte técnico especializado para ejecutar el diagnóstico y mantenimiento correctivo sobre los equipos o puntos afectados, restableciendo su operatividad, enfoque, transmisión y almacenamiento continuo. Esta acción tiene como propósito eliminar la brecha de supervisión electrónica y recuperar la capacidad de alerta temprana y respaldo probatorio del CCTV. De manera preventiva y tecnológica, se sugiere revisar la orientación de las cámaras existentes para minimizar ángulos muertos en el sector reportado y verificar la capacidad de almacenamiento y respaldo eléctrico del equipo grabador, asegurando la conservación íntegra de las grabaciones para reducir tanto la probabilidad de materialización del riesgo como el impacto económico ante eventuales investigaciones. En el plano administrativo, resulta conveniente implementar una lista de chequeo diaria de verificación funcional del sistema y un plan de mantenimiento preventivo periódico. De acuerdo con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, la inversión, reparación técnica y adecuación tecnológica corresponden al cliente, mientras que los guardas y operadores de Cooseguridad C.T.A. ejercerán labores de monitoreo preventivo conforme a las consignas del puesto, reportando de forma inmediata cualquier caída de señal o falla visual en la bitácora y realizando seguimiento conjunto con la administración hasta comprobar la normalización del servicio.'
         ]
       },
       {
         keys: ['acceso', 'peatonal', 'vehicular', 'porteria', 'portería', 'ingreso', 'registro', 'visitante', 'control', 'talanquera', 'torniquete', 'minuta', 'identificacion', 'identificación'],
+        elementoNombre: 'control de acceso peatonal y/o vehicular',
         funcion: [
-          'El control de acceso peatonal y vehicular es un procedimiento de seguridad orientado a verificar, autorizar y registrar el ingreso y salida de personas, visitantes y vehículos en las instalaciones.',
-          'Los filtros de control de ingreso constituyen el mecanismo operativo y físico encargado de validar la identidad de los usuarios, regular la circulación y evitar el paso de personal no autorizado.',
-          'La gestión ordenada de accesos representa un pilar fundamental de la seguridad preventiva destinado a mantener trazabilidad sobre quién ingresa, permanece y egresa del recinto.'
+          'Dentro del sistema integral de seguridad, el control de acceso constituye el filtro físico y procedimental encargado de verificar la identidad, validar la autorización previa y registrar el ingreso y salida de visitantes, contratistas, usuarios y vehículos, garantizando trazabilidad y restricción hacia zonas internas.',
+          'Como barrera operativa y física de primer contacto, el mecanismo de control de ingreso cumple la función de regular la circulación hacia el interior de las instalaciones, impedir el paso de personas no autorizadas y mantener control permanente sobre quién ingresa y permanece en el recinto.'
         ],
-        deficiencia: [
-          'Cuando este proceso presenta deficiencias, como ausencia de identificación, falta de registros, omisión de protocolos o ingreso sin autorización previa, se incrementa la posibilidad de que personas ajenas a la organización accedan a zonas restringidas.',
-          'Al evidenciar fallas en los dispositivos de cierre, ausencia de validación documental o debilidades en el filtro de portería, se debilita la trazabilidad y se facilita el ingreso indiscriminado.',
-          'Cuando se presentan omisiones en el anuncio de visitantes, falta de barreras físicas de control o deficiencias en la verificación de autorizaciones, se pierde dominio sobre el flujo de ingreso.'
-        ],
-        exposicion: [
-          'Esta condición compromete la seguridad de las personas, los bienes y la información, además de facilitar situaciones como hurtos, suplantaciones, sabotajes y otras conductas que pueden afectar la operación normal de la organización.',
-          'Esta situación genera vulnerabilidad frente a intrusiones bajo modalidad de engaño, sustracción de activos, acceso a áreas sensibles y alteraciones a la tranquilidad de los usuarios.',
-          'Dicha debilidad operativa expone las instalaciones a ingresos clandestinos o fraudulentos, incrementando la probabilidad de incidentes delictivos y pérdidas materiales.'
+        capacidad: [
+          'Esta debilidad disminuye la capacidad de prevención y control en el punto de ingreso, facilita el paso sin validación rigurosa y reduce la trazabilidad operativa necesaria para detectar y contener oportunamente a personas no autorizadas.',
+          'Dicha condición compromete la eficacia del filtro de portería o recepción, debilitando la barrera preventiva frente a ingresos indebidos y limitando la capacidad de respuesta oportuna ante novedades en los puntos de circulación.'
         ],
         riesgos: [
-          'La deficiencia en el control de accesos permite que delincuentes ingresen haciéndose pasar por visitantes, domiciliarios, contratistas o técnicos sin validación previa. La materialización de este riesgo se traduce en hurtos dentro de oficinas, apartamentos o bodegas, sustracción de equipos portátiles, documentos confidenciales o vehículos, así como riesgos de extorsión o agresiones contra el personal interno, al no existir trazabilidad confiable sobre las personas que circulan en el inmueble.',
-          'Cuando los filtros de ingreso no operan con rigor, se facilita el fenómeno conocido como ingreso por arrastre o suplantación de identidad. De concretarse esta amenaza, actores externos pueden acceder a áreas críticas sin dejar registro verificable, comprometiendo la integridad física de los ocupantes, exponiendo activos de alto valor al hurto y generando responsabilidades administrativas por ausencia de controles preventivos adecuados.'
+          'La vulnerabilidad evidenciada en el control de acceso facilitaría que personas ajenas a la instalación ingresen bajo modalidades de engaño, suplantación o aprovechamiento de la ausencia de verificación, accediendo sin autorización a oficinas, áreas residenciales, bodegas o zonas de parqueo. La materialización de este riesgo podría ocurrir durante horas de alta afluencia o cambios de turno, cuando actores delictivos se hagan pasar por visitantes, domiciliarios o prestadores de servicios sin ser debidamente anunciados ni registrados. De concretarse dicha amenaza, se generaría un detrimento patrimonial significativo por el hurto de equipos electrónicos, dinero, herramientas, vehículos o pertenencias de los ocupantes, además de posibles accesos indebidos a información sensible o áreas restringidas. En el ámbito humano y legal, la falta de trazabilidad confiable sobre las personas que ingresan incrementaría la exposición de trabajadores y residentes frente a agresiones, extorsiones o estafas internas, dificultando la individualización de responsables ante las autoridades y generando posibles cuestionamientos administrativos por debilidades en los protocolos preventivos de control.',
+          'Ante la deficiencia reportada en los mecanismos o procedimientos de control de ingreso, el recinto estaría expuesto a una pérdida de dominio sobre la circulación interna, incrementando la probabilidad de intrusiones encubiertas y hurto continuado. Este escenario podría materializarse mediante el ingreso simultáneo de personas no autorizadas detrás de usuarios habituales o mediante la omisión del anuncio previo en portería. Como consecuencia, la organización y sus usuarios podrían sufrir un detrimento patrimonial derivado de la sustracción de bienes muebles, mercancías o activos institucionales, así como daños en instalaciones internas. Adicionalmente, la ausencia de registros completos afectaría la continuidad y el orden operacional, retrasando la atención de emergencias al desconocerse con exactitud el aforo y la ubicación de visitantes dentro del inmueble, y comprometiendo la confianza de la comunidad en la efectividad de los controles de seguridad.'
         ],
         recomendaciones: [
-          'Con el objetivo de corregir las debilidades en el control de acceso y mitigar los riesgos de intrusión y suplantación, se recomienda a la administración actualizar y formalizar el protocolo de ingreso peatonal y vehicular, estableciendo la obligatoriedad de anunciar y autorizar previamente a todo visitante, contratista o domiciliario antes de permitir su paso. Se aconseja implementar registro sistematizado o en minuta con documento de identidad, entrega de escarapela visible y revisión de paquetes o maletines según normativa interna. Asimismo, es conveniente adecuar barreras físicas como puertas con cierre automático, controles biométricos o tarjetas de proximidad para el personal fijo y delimitar claramente las zonas de recepción y espera.',
-          'Para erradicar la vulnerabilidad en los puntos de ingreso y fortalecer la trazabilidad operativa, se sugiere dotar la portería o recepción con herramientas eficientes de verificación, incluyendo citofonía funcional, registro fotográfico o digital de visitantes y espejos o lectores para inspección vehicular. Resulta indispensable socializar con todos los residentes, empleados y proveedores el estricto cumplimiento de las normas de acceso, evitar el ingreso simultáneo de varias personas con una misma autorización y realizar auditorías periódicas sobre los registros de portería para garantizar la aplicación uniforme del protocolo.'
+          'Con base en la vulnerabilidad detectada en el control de acceso y el riesgo de intrusión, suplantación y detrimento patrimonial analizado, se recomienda a la administración o propietarios fortalecer de manera inmediata los controles físicos y procedimentales en el punto de ingreso reportado. En concreto, se debe formalizar y hacer cumplir un protocolo estricto de anuncio previo, verificación de identidad y registro obligatorio de todo visitante, contratista o domiciliario antes de autorizar su paso, complementado con el mantenimiento o adecuación de los dispositivos físicos de cierre y retención existentes para evitar el ingreso libre o por arrastre. Estas medidas buscan eliminar la debilidad en el filtro de entrada y disminuir la probabilidad de materialización del riesgo mediante trazabilidad verificable. Asimismo, en el plano administrativo, se recomienda socializar las normas de acceso con todos los usuarios internos para evitar excepciones informales y asignar escarapelas visibles que faciliten la identificación dentro del predio, mitigando así el impacto ante cualquier novedad. Conforme a la norma ISO 31000:2018 y al Decreto Ley 356 de 1994, corresponde al cliente establecer las políticas internas y suministrar los medios físicos o tecnológicos necesarios, mientras que el personal de vigilancia de Cooseguridad C.T.A. ejecutará rigurosamente las consignas preventivas de control, anuncio, registro y reporte inmediato de cualquier intento de ingreso no autorizado, verificando diariamente el cumplimiento del procedimiento mediante supervisión operativa.'
         ]
       },
       {
         keys: ['iluminacion', 'iluminación', 'luz', 'luminaria', 'oscuro', 'oscuridad', 'alumbrado', 'reflector', 'lampara', 'lámpara'],
+        elementoNombre: 'sistema de iluminación de seguridad',
         funcion: [
-          'La iluminación de seguridad constituye un recurso físico disuasivo fundamental diseñado para garantizar visibilidad adecuada en perímetros, accesos, senderos y zonas críticas durante horarios nocturnos.',
-          'El sistema de alumbrado exterior e interior cumple una función preventiva esencial al facilitar la observación visual por parte del personal de vigilancia y optimizar el rendimiento de las cámaras CCTV.',
-          'Las luminarias perimetrales y de circulación representan un elemento clave de protección pasiva destinado a eliminar zonas de penumbra que puedan servir de ocultamiento.'
+          'En la seguridad física de las instalaciones, el sistema de iluminación cumple una función disuasiva y preventiva esencial, orientada a garantizar niveles adecuados de visibilidad en perímetros, accesos, senderos y zonas de circulación durante horarios nocturnos o de baja luz natural, apoyando tanto la observación visual del vigilante como la nitidez del sistema de videovigilancia.',
+          'Como recurso de protección pasiva, el alumbrado exterior e interior tiene el propósito técnico de eliminar áreas de penumbra que puedan facilitar el ocultamiento, permitir la identificación temprana de movimientos en el entorno y brindar condiciones seguras de tránsito para usuarios y personal operativo.'
         ],
-        deficiencia: [
-          'Cuando las luminarias se encuentran averiadas, apagadas o son insuficientes en sectores estratégicos, se generan zonas oscuras que impiden la detección visual oportuna de movimientos sospechosos.',
-          'Al presentar fallas eléctricas, cobertura lumínica deficiente o ausencia de reflectores en linderos y accesos, disminuye drásticamente el campo visual durante la noche.',
-          'Cuando existen puntos sin alumbrado funcional o con baja intensidad lumínica, se pierde capacidad de observación preventiva y se reduce la nitidez de los registros audiovisuales.'
-        ],
-        exposicion: [
-          'Esta condición favorece el ocultamiento de personas no autorizadas, facilita aproximaciones sigilosas al perímetro e incrementa el riesgo de hurtos, intrusiones y accidentes.',
-          'Esta situación debilita la disuasión nocturna y aumenta la exposición de usuarios, vehículos e infraestructura frente a conductas delictivas encubiertas.',
-          'Dicha falencia lumínica compromete la vigilancia visual del recinto e incrementa la vulnerabilidad frente a irrupciones y daños materiales en horas de baja visibilidad.'
+        capacidad: [
+          'Esta condición disminuye directamente la capacidad de detección visual, observación preventiva y disuasión nocturna sobre el área afectada, reduciendo el alcance de supervisión del personal de vigilancia y limitando la respuesta oportuna ante aproximaciones sospechosas.',
+          'Dicha falencia lumínica debilita el control visual del sector durante la noche, generando zonas de sombra que favorecen el ocultamiento y reducen la eficacia de los recorridos preventivos.'
         ],
         riesgos: [
-          'La presencia de zonas oscuras o con iluminación deficiente crea un entorno propicio para que delincuentes se oculten cerca de accesos, muros o parqueaderos sin ser advertidos por los vigilantes ni captados con claridad por las cámaras. La materialización de este riesgo conlleva intrusiones nocturnas, hurto a personas al ingresar o salir de la instalación, sustracción de bienes y mayor vulnerabilidad ante agresiones físicas o accidentes.',
-          'En condiciones de baja visibilidad nocturna, el personal de seguridad pierde capacidad de anticipación frente a amenazas externas. Si este riesgo se materializa, actores delictivos pueden aproximarse silenciosamente a puertas, ventanas o cerramientos, ejecutar actos de vandalismo o sustracción de activos y evadirse sin ser identificados, incrementando el impacto económico y operativo sobre la organización.'
+          'La deficiencia reportada en la iluminación del sector incrementaría la posibilidad de que actores delictivos aprovechen la baja visibilidad nocturna para acercarse de manera sigilosa al perímetro, ocultarse cerca de accesos o parqueaderos y ejecutar conductas ilícitas sin ser advertidos oportuna y claramente por el personal de vigilancia. Este escenario podría materializarse en eventos de hurto a personas al ingresar o salir de las instalaciones, sustracción de autopartes, vehículos o bienes ubicados en áreas exteriores, así como intentos de intrusión o vandalismo sobre la infraestructura. De concretarse dicha amenaza, se produciría un detrimento patrimonial directo para la organización o sus usuarios por la pérdida o deterioro de bienes y equipos, sumado a posibles costos por daños materiales. En el plano humano y operacional, la oscuridad en zonas de tránsito también aumentaría la probabilidad de caídas, tropiezos o accidentes laborales y de visitantes, comprometiendo la integridad física de las personas, dificultando la identificación de sospechosos y exponiendo a la administración a eventuales reclamaciones por condiciones locativas inseguras.',
+          'Ante la ausencia o insuficiencia de alumbrado funcional en el punto evaluado, las instalaciones estarían expuestas a una pérdida significativa de disuasión visual durante horarios nocturnos o de escasa iluminación natural. La materialización de este riesgo podría ocurrir cuando delincuentes utilicen las zonas en penumbra como punto de observación o escondite para planear hurtos, daños a cerramientos o agresiones contra usuarios y guardas en ronda. Como consecuencia, podría generarse un detrimento patrimonial representado en la sustracción de activos institucionales o pertenencias de terceros, además de afectaciones a la continuidad de las actividades nocturnas y disminución en la calidad probatoria de las cámaras de seguridad que dependan de dicha iluminación.'
         ],
         recomendaciones: [
-          'Con el fin de eliminar las zonas de penumbra y mitigar los riesgos asociados a la baja visibilidad nocturna, se recomienda a la administración ejecutar el mantenimiento eléctrico inmediato de las luminarias fuera de servicio y sustituir bombillas o reflectores averiados por tecnología LED de alta eficiencia y potencia adecuada. Se sugiere instalar reflectores con sensores fotoeléctricos o de movimiento en linderos, parqueaderos, accesos peatonales y zonas posteriores, asegurando cobertura uniforme sin ángulos oscuros. De igual manera, resulta fundamental integrar circuitos de iluminación de emergencia con respaldo energético y efectuar inspecciones nocturnas periódicas para verificar el correcto encendido de todo el alumbrado.',
-          'Para erradicar la deficiencia lumínica y fortalecer la disuasión visual en horas nocturnas, se aconseja realizar un estudio básico de distribución de luminarias en los puntos críticos identificados, garantizando que la proyección de luz favorezca tanto las rondas del personal de vigilancia como la captura nítida de imágenes en el sistema CCTV. Asimismo, se recomienda podar árboles o retirar elementos que obstruyan el haz de luz de los postes existentes y establecer un protocolo ágil de reporte y reposición de luminarias fundidas.'
+          'Considerando la vulnerabilidad evidenciada en el sistema de iluminación y los riesgos de ocultamiento, hurto, intrusión y detrimento patrimonial analizados, se recomienda a la administración o propietarios gestionar el mantenimiento eléctrico correctivo inmediato sobre el punto afectado, reparando circuitos averiados o reponiendo las luminarias y reflectores inoperantes por unidades de adecuada potencia lumínica y eficiencia energética. Esta medida tiene como finalidad eliminar directamente las zonas de penumbra y restablecer la visibilidad y disuasión nocturna en el área reportada. De forma preventiva y administrativa, se sugiere incorporar la revisión del alumbrado exterior e interior dentro del cronograma periódico de mantenimiento locativo, despejar ramas u objetos que obstruyan la proyección de luz y verificar el encendido automático en horas nocturnas, lo cual reduce la probabilidad de materialización del riesgo y mitiga tanto pérdidas patrimoniales como accidentes por baja visibilidad. Conforme a la norma ISO 31000:2018 y al Decreto Ley 356 de 1994, corresponde al cliente ejecutar las reparaciones eléctricas y la reposición de luminarias, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. mantendrá rondas preventivas con linterna de dotación, reportará en minuta cualquier luminaria apagada o intermitente y realizará seguimiento continuo junto con la administración hasta verificar la plena restitución del alumbrado.'
         ]
       }
     ];
 
     const TEMA_GENERICO = {
+      elementoNombre: 'control o condición de seguridad evaluada',
       funcion: [
-        'Los controles físicos, tecnológicos y operativos constituyen componentes esenciales del sistema de seguridad privada destinados a proteger la integridad de las personas, los bienes y la continuidad de las actividades.',
-        'La adecuada implementación y conservación de los dispositivos y procedimientos de seguridad permite prevenir incidentes, disuadir conductas ilícitas y mantener bajo control las áreas sensibles de la instalación.',
-        'La estructura preventiva de protección física y operativa cumple una función determinante para salvaguardar el patrimonio, los usuarios y los procesos internos frente a amenazas externas e internas.'
+        'Dentro del esquema integral de seguridad física y operativa de las instalaciones, los controles, dispositivos y procedimientos establecidos cumplen la función técnica de prevenir incidentes, proteger la integridad de las personas, salvaguardar los bienes y mantener la continuidad normal de las actividades.',
+        'Como componente del sistema preventivo de protección, el elemento o procedimiento involucrado tiene el propósito de reducir oportunidades para la materialización de amenazas, fortalecer la capacidad de supervisión y asegurar condiciones estables de resguardo sobre los activos de la organización.'
       ],
-      deficiencia: [
-        'Cuando se presenta la condición descrita, se genera una brecha en los mecanismos de contención y supervisión que reduce la capacidad de respuesta preventiva frente a eventos adversos.',
-        'Al evidenciarse esta novedad durante la inspección técnica, disminuye la eficacia de los controles existentes y se debilita la barrera de protección sobre el sector evaluado.',
-        'Cuando persiste esta situación sin intervención correctiva oportuna, se compromete la confiabilidad del esquema de seguridad y se abre una oportunidad para la ocurrencia de novedades.'
-      ],
-      exposicion: [
-        'Esta condición incrementa la exposición de las instalaciones frente a amenazas como intrusiones, hurtos, daños materiales y afectaciones a la seguridad de las personas y los recursos.',
-        'Dicha situación debilita la gestión preventiva del riesgo y eleva la probabilidad de incidentes delictivos o fallas operativas que pueden impactar negativamente a la organización.',
-        'Esta falencia compromete la integridad del entorno protegido y exige acciones correctivas oportunas para evitar pérdidas patrimoniales y riesgos sobre los ocupantes.'
+      capacidad: [
+        'Esta condición disminuye directamente la capacidad de prevención, protección y control sobre el área o proceso involucrado, debilitando la barrera operativa y reduciendo el margen de detección temprana y respuesta oportuna ante eventuales novedades.',
+        'Dicha debilidad compromete la eficacia del esquema preventivo existente, generando una brecha que limita la supervisión continua y eleva la exposición del recinto frente a factores de riesgo.'
       ],
       riesgos: [
-        'La permanencia de esta vulnerabilidad incrementa la probabilidad de que actores delictivos aprovechen la debilidad existente para ejecutar hurtos, intrusiones no autorizadas o daños contra la infraestructura. De materializarse este riesgo, la organización enfrentaría pérdidas económicas directas, interrupción en el normal desarrollo de sus actividades y exposición de la integridad física de trabajadores, residentes y visitantes, afectando la percepción de seguridad y la capacidad preventiva del servicio.',
-        'Si esta condición insegura no se interviene oportunamente, puede convertirse en un punto crítico de acceso o afectación patrimonial ante modalidades de delincuencia común u organizada. La materialización de este riesgo implicaría sustracción de bienes, compromiso de áreas restringidas y dificultades para establecer responsabilidades, generando consecuencias financieras, operativas y de seguridad para toda la comunidad.'
+        'A partir de la vulnerabilidad reportada y estrictamente en relación con la debilidad descrita, la instalación estaría expuesta a que actores externos o internos aprovechen dicha falencia para intentar vulnerar los controles establecidos en el sector afectado. Este escenario podría materializarse en incidentes como sustracción de bienes, accesos no autorizados, daños materiales o alteraciones en el desarrollo normal de las actividades, dependiendo de la exposición directa del punto evaluado. De concretarse esta situación, se generaría un detrimento patrimonial representado en la pérdida, deterioro o menoscabo de equipos, recursos físicos o pertenencias de la organización y de sus usuarios, además de costos imprevistos derivados de la atención de la novedad. En el ámbito humano y operacional, la persistencia de esta condición incrementaría la posibilidad de afectar la tranquilidad y seguridad de trabajadores, visitantes o residentes, interrumpir procesos internos y debilitar la eficacia disuasiva y preventiva del servicio de seguridad, pudiendo derivar en reclamaciones administrativas por ausencia de tratamiento oportuno del riesgo.',
+        'La deficiencia identificada facilitaría que, ante la presencia de una amenaza oportunista, se reduzca la capacidad de contención o alerta temprana en el punto específico evaluado. La materialización de este riesgo podría presentarse mediante el aprovechamiento directo de la condición insegura observada, desencadenando pérdidas de activos, afectaciones a la infraestructura o fallas en la trazabilidad operativa. Como consecuencia, la organización enfrentaría un posible detrimento patrimonial por reposición de bienes o reparación de daños, así como impactos operacionales y reputacionales asociados a la ocurrencia de eventos prevenibles.'
       ],
       recomendaciones: [
-        'Con el propósito de eliminar la vulnerabilidad identificada y mitigar los riesgos descritos, se recomienda a la administración gestionar de manera prioritaria las adecuaciones físicas, técnicas u operativas necesarias sobre el punto evaluado. Es fundamental asignar responsables y plazos definidos para ejecutar las reparaciones o ajustes requeridos, reforzar la señalización y los controles de verificación en el sector afectado, e integrar este punto dentro de las rutinas de inspección preventiva. Asimismo, se sugiere mantener comunicación permanente con el personal de vigilancia privada para monitorear el cumplimiento de las mejoras y evitar la recurrencia de la condición insegura.',
-        'Para erradicar la falencia detectada y reducir la exposición al riesgo, se aconseja implementar medidas correctivas inmediatas orientadas a restablecer la integridad del control afectado, complementadas con mecanismos de supervisión periódica y mantenimiento preventivo. Resulta conveniente capacitar y sensibilizar a los usuarios internos sobre el uso adecuado de los dispositivos de seguridad, documentar el cierre de la novedad una vez ejecutada la intervención y realizar seguimiento continuo junto con Cooseguridad C.T.A. para garantizar la sostenibilidad de las condiciones de protección.'
+        'Teniendo en cuenta la vulnerabilidad identificada y el riesgo de materialización y detrimento patrimonial previamente analizado, se recomienda a la administración o propietarios gestionar de manera prioritaria las acciones correctivas técnicas, físicas u operativas necesarias para subsanar directamente la deficiencia observada en el punto reportado. Para ello, se debe realizar una verificación detallada de la condición actual, asignar responsables y ejecutar la reparación, ajuste o fortalecimiento del control correspondiente con el fin de eliminar la brecha existente y restablecer la capacidad de prevención y protección del área. De manera complementaria y preventiva, se sugiere incorporar este elemento dentro de las rutinas periódicas de inspección y mantenimiento, formalizar las instrucciones operativas aplicables y establecer un mecanismo de seguimiento documentado que permita comprobar la implementación y efectividad de la mejora, reduciendo así la probabilidad de ocurrencia del riesgo y evitando pérdidas o detrimentos patrimoniales. En coherencia con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, corresponde al cliente autorizar y ejecutar las adecuaciones estructurales, tecnológicas o administrativas requeridas, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. cumplirá funciones preventivas de observación, detección temprana, registro en minuta y comunicación inmediata ante cualquier novedad, efectuando seguimiento conjunto hasta verificar el cierre efectivo del hallazgo.'
       ]
     };
 
@@ -1340,50 +1273,56 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       return TEMA_GENERICO;
     }
 
-    function buildThreePartVulnerabilityText(rawInput, variantIndex) {
+    function checkInputAmbiguity(rawText) {
+      const clean = (rawText || '').trim();
+      const words = clean.split(/\s+/).filter(Boolean);
+      if (words.length < 3) {
+        return '⚠️ Aclaración sugerida: La descripción ingresada es muy breve o ambigua. Para evitar suposiciones, especifique qué elemento, sistema o procedimiento presenta la falla y cuál es la condición observada (ej. "Malla perimetral del costado sur con abertura en la base").';
+      }
+      return '';
+    }
+
+    function buildProfessionalVulnerabilityText(rawInput, variantIndex) {
       const corregido = enforceStrictSpelling(rawInput);
       const baseSinPunto = corregido.replace(/[.!?]+$/, '');
       const tema = detectVulnerabilityTopic(corregido);
-      const idx = variantIndex % 3;
+      const idx = variantIndex % tema.funcion.length;
+      const capIdx = variantIndex % tema.capacidad.length;
 
       const parte1 = tema.funcion[idx];
-      const parte3 = tema.exposicion[idx];
+      const parte3 = tema.capacidad[capIdx];
 
       const words = baseSinPunto.split(/\s+/).filter(Boolean);
       let parte2 = '';
-      if (words.length <= 18) {
+      if (words.length <= 24) {
         const lowerFirst = baseSinPunto.charAt(0).toLowerCase() + baseSinPunto.slice(1);
-        const conectores = [
-          `Durante la inspección técnica se evidenció ${lowerFirst}, condición que reduce la capacidad de protección y facilita posibles vulneraciones en el sector evaluado.`,
-          `Al verificar las condiciones actuales se observó ${lowerFirst}, situación que debilita los controles establecidos y disminuye la efectividad preventiva del área.`,
-          `En el recorrido de evaluación se identificó ${lowerFirst}, falencia que compromete el funcionamiento óptimo del control y genera un punto crítico de atención.`
-        ];
-        parte2 = conectores[idx];
+        parte2 = `Durante la inspección técnica realizada en las instalaciones se identificó específicamente la siguiente condición: ${lowerFirst}. Desde el punto de vista técnico, esta deficiencia altera el funcionamiento esperado del ${tema.elementoNombre} y representa una debilidad manifiesta para la seguridad de las instalaciones, al dejar expuesta la línea de control sin las condiciones óptimas de integridad y operación requeridas.`;
       } else {
-        parte2 = corregido;
+        parte2 = `Durante la inspección técnica realizada en las instalaciones se evidenció que ${baseSinPunto.charAt(0).toLowerCase() + baseSinPunto.slice(1)}. Técnicamente, esta condición representa una debilidad relevante para la seguridad física y operativa del recinto, dado que compromete la efectividad del control evaluado.`;
       }
 
-      return enforceStrictSpelling(`${parte1} ${parte2} ${parte3}`);
+      const paddings = [
+        'En consecuencia, se configura una brecha objetiva de seguridad que requiere atención técnica prioritaria dentro del proceso de gestión del riesgo de la instalación.'
+      ];
+      return ensureMinimumWords(`${parte1} ${parte2} ${parte3}`, 82, paddings);
     }
 
     function buildRiskFromVuln(vulnText, variantIndex) {
       const tema = detectVulnerabilityTopic(vulnText);
       const base = tema.riesgos[variantIndex % tema.riesgos.length];
       const paddings = [
-        'La ausencia de intervención oportuna agrava la exposición del inmueble y facilita la ocurrencia de incidentes de alto impacto patrimonial.',
-        'Este escenario compromete la tranquilidad de los usuarios y debilita la capacidad disuasiva del esquema general de protección.'
+        'Por lo tanto, bajo los criterios de análisis prospectivo de la gestión del riesgo, la permanencia de esta condición sin intervención oportuna mantendría elevada la exposición de las instalaciones, incrementando la posibilidad de eventos adversos con consecuencias humanas, operacionales y económicas para la organización.'
       ];
-      return enforceWordRange(base, 50, 100, paddings);
+      return ensureMinimumWords(base, 155, paddings);
     }
 
     function buildRecFromVulnAndRisk(vulnText, riskText, variantIndex) {
       const tema = detectVulnerabilityTopic(`${vulnText} ${riskText}`);
       const base = tema.recomendaciones[variantIndex % tema.recomendaciones.length];
       const paddings = [
-        'De esta manera se logra cerrar eficazmente la brecha de seguridad identificada, fortalecer los controles preventivos existentes y garantizar condiciones óptimas de protección para las personas, los bienes y la continuidad operativa de la instalación.',
-        'El seguimiento oportuno de estas acciones por parte de la administración permitirá reducir significativamente el nivel de riesgo y consolidar un entorno seguro.'
+        'Finalmente, se recomienda dejar constancia documental de las acciones ejecutadas y realizar una reevaluación posterior del punto intervenido con el acompañamiento técnico de Cooseguridad C.T.A., garantizando la sostenibilidad de los controles implementados y el fortalecimiento continuo de las condiciones de protección.'
       ];
-      return enforceWordRange(base, 70, 200, paddings);
+      return ensureMinimumWords(base, 205, paddings);
     }
 
     function updateVulnFieldWordCount(field) {
@@ -1393,20 +1332,21 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       const wc = countWords(el.value);
       if (field === 'desc') {
         const lbl = document.getElementById('wc-desc');
-        if (lbl) lbl.textContent = `${wc} palabras • Ortografía verificada automáticamente`;
+        if (lbl) {
+          lbl.style.color = wc >= 80 ? '#0B6E35' : '#b45309';
+          lbl.textContent = `${wc} palabras (Mínimo requerido: 80 palabras)`;
+        }
       } else if (field === 'risk') {
         const lbl = document.getElementById('wc-risk');
         if (lbl) {
-          const ok = wc >= 50 && wc <= 100;
-          lbl.style.color = ok ? '#0B6E35' : '#b45309';
-          lbl.textContent = `${wc} palabras (Rango requerido: 50 – 100 palabras)`;
+          lbl.style.color = wc >= 150 ? '#0B6E35' : '#b45309';
+          lbl.textContent = `${wc} palabras (Mínimo requerido: 150 palabras)`;
         }
       } else if (field === 'rec') {
         const lbl = document.getElementById('wc-rec');
         if (lbl) {
-          const ok = wc >= 70 && wc <= 200;
-          lbl.style.color = ok ? '#0B6E35' : '#b45309';
-          lbl.textContent = `${wc} palabras (Rango requerido: 70 – 200 palabras)`;
+          lbl.style.color = wc >= 200 ? '#0B6E35' : '#b45309';
+          lbl.textContent = `${wc} palabras (Mínimo requerido: 200 palabras)`;
         }
       }
     }
@@ -1423,6 +1363,7 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       document.getElementById('input-vuln-desc').value = appState.currentVuln.desc || '';
       document.getElementById('input-vuln-risk').value = appState.currentVuln.risk || '';
       document.getElementById('input-vuln-rec').value = appState.currentVuln.rec || '';
+      document.getElementById('clarification-desc').classList.add('hidden');
       updateVulnFieldWordCount('desc');
       updateVulnFieldWordCount('risk');
       updateVulnFieldWordCount('rec');
@@ -1434,11 +1375,21 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         const descEl = document.getElementById('input-vuln-desc');
         const rawDesc = descEl.value.trim();
         if (!rawDesc) { showToast('Describa la condición vulnerable antes de continuar.'); return; }
+        const ambig = checkInputAmbiguity(rawDesc);
+        const clarEl = document.getElementById('clarification-desc');
+        if (ambig) {
+          clarEl.textContent = ambig;
+          clarEl.classList.remove('hidden');
+          showToast('Amplíe un poco la descripción de la vulnerabilidad para mayor precisión.');
+          return;
+        }
+        clarEl.classList.add('hidden');
         if (!appState.currentVuln.orig.desc) appState.currentVuln.orig.desc = rawDesc;
         if (!appState.currentVuln.seedTopic) appState.currentVuln.seedTopic = enforceStrictSpelling(rawDesc);
-        if (countWords(rawDesc) < 28) {
+        if (countWords(rawDesc) < 80) {
           aiVariantCounter.desc += 1;
-          descEl.value = buildThreePartVulnerabilityText(rawDesc, aiVariantCounter.desc);
+          descEl.value = buildProfessionalVulnerabilityText(rawDesc, aiVariantCounter.desc);
+          document.getElementById('restore-desc').classList.remove('hidden');
         } else {
           descEl.value = enforceStrictSpelling(rawDesc);
         }
@@ -1448,14 +1399,16 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
 
       if (sub === '4c') {
         const refRisk = document.getElementById('ref-vuln-for-risk');
-        if (refRisk) refRisk.innerHTML = `<strong>Vulnerabilidad base:</strong> ${appState.currentVuln.desc}`;
+        if (refRisk) refRisk.innerHTML = `<strong>1. Vulnerabilidad analizada (referencia obligatoria):</strong> ${appState.currentVuln.desc}`;
         const riskEl = document.getElementById('input-vuln-risk');
         if (!riskEl.value.trim()) {
           aiVariantCounter.risk += 1;
           riskEl.value = buildRiskFromVuln(appState.currentVuln.desc, aiVariantCounter.risk);
           riskEl.dataset.enhanced = 'true';
         } else {
-          riskEl.value = enforceStrictSpelling(riskEl.value);
+          riskEl.value = ensureMinimumWords(riskEl.value, 150, [
+            'La materialización de este escenario podría generar un detrimento patrimonial significativo y comprometer la continuidad operativa y la seguridad de las personas en las instalaciones.'
+          ]);
         }
         updateVulnFieldWordCount('risk');
       }
@@ -1464,13 +1417,17 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         const riskEl = document.getElementById('input-vuln-risk');
         const risk = riskEl.value.trim();
         if (!risk) { showToast('Indique el riesgo e impacto antes de continuar.'); return; }
+        if (countWords(risk) < 150) {
+          showToast('El análisis de Riesgo debe tener mínimo 150 palabras. Puede ampliarlo o pulsar el botón de IA.');
+          return;
+        }
         riskEl.value = enforceStrictSpelling(risk);
         appState.currentVuln.risk = riskEl.value;
         updateVulnFieldWordCount('risk');
 
         const refRec = document.getElementById('ref-vuln-risk-for-rec');
         if (refRec) {
-          refRec.innerHTML = `<strong>Vulnerabilidad:</strong> ${appState.currentVuln.desc}<br><strong style="display:inline-block; margin-top:4px;">Riesgo analizado:</strong> ${appState.currentVuln.risk}`;
+          refRec.innerHTML = `<strong>1. Vulnerabilidad:</strong> ${appState.currentVuln.desc}<br><strong style="display:inline-block; margin-top:6px;">2. Riesgo e impacto:</strong> ${appState.currentVuln.risk}`;
         }
 
         const recEl = document.getElementById('input-vuln-rec');
@@ -1479,17 +1436,19 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
           recEl.value = buildRecFromVulnAndRisk(appState.currentVuln.desc, appState.currentVuln.risk, aiVariantCounter.rec);
           recEl.dataset.enhanced = 'true';
         } else {
-          recEl.value = enforceStrictSpelling(recEl.value);
+          recEl.value = ensureMinimumWords(recEl.value, 200, [
+            'En coherencia con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, corresponde al cliente ejecutar las adecuaciones requeridas mientras Cooseguridad C.T.A. mantiene funciones preventivas de observación, reporte y seguimiento documentado.'
+          ]);
         }
         updateVulnFieldWordCount('rec');
       }
 
       ['4a', '4b', '4c', '4d', '4e'].forEach(id => document.getElementById(`substep-${id}`).classList.toggle('hidden', id !== sub));
       const labels = {
-        '4a': 'Bloque 1 de 4: Condición vulnerable',
+        '4a': 'Bloque 1 de 4: Vulnerabilidad (mín. 80 palabras)',
         '4b': 'Bloque 2 de 4: Evidencia fotográfica',
-        '4c': 'Bloque 3 de 4: Riesgo e impacto (50–100 palabras)',
-        '4d': 'Bloque 4 de 4: Recomendaciones (70–200 palabras)',
+        '4c': 'Bloque 3 de 4: Riesgo y detrimento (mín. 150 palabras)',
+        '4d': 'Bloque 4 de 4: Recomendaciones (mín. 200 palabras)',
         '4e': 'Confirmación de Registro'
       };
       document.getElementById('vuln-substep-indicator').textContent = labels[sub] || '';
@@ -1502,6 +1461,10 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       const recEl = document.getElementById('input-vuln-rec');
       const rec = recEl.value.trim();
       if (!rec) { showToast('Ingrese la recomendación técnica antes de guardar.'); return; }
+      if (countWords(rec) < 200) {
+        showToast('Las Recomendaciones deben tener mínimo 200 palabras. Puede ampliarlas o pulsar el botón de IA.');
+        return;
+      }
       recEl.value = enforceStrictSpelling(rec);
       appState.currentVuln.rec = recEl.value;
       appState.currentVuln.desc = enforceStrictSpelling(appState.currentVuln.desc);
@@ -1522,10 +1485,10 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       document.getElementById('saved-vulns-list').innerHTML = appState.vulnerabilities.map((v, i) => `
         <div class="vuln-summary-card">
           <div class="vuln-summary-header">
-            <strong style="color:#0B6E35; font-size:0.86rem;">Condición Vulnerable #${i + 1} (${v.photos.length} fotos)</strong>
+            <strong style="color:#0B6E35; font-size:0.86rem;">Condición Vulnerable #${i + 1} (${v.photos.length} fotos • ${countWords(v.desc)}w / ${countWords(v.risk)}w / ${countWords(v.rec)}w)</strong>
             <button type="button" style="background:none; border:none; color:#dc2626; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="deleteVuln(${i})">Eliminar</button>
           </div>
-          <p style="font-size:0.82rem; color:#374151; text-align:justify;">${v.desc.substring(0, 140)}${v.desc.length > 140 ? '...' : ''}</p>
+          <p style="font-size:0.82rem; color:#374151; text-align:justify;">${v.desc.substring(0, 150)}${v.desc.length > 150 ? '...' : ''}</p>
         </div>`).join('');
       nextSubstep('4e');
     }
@@ -1595,11 +1558,19 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       const ortografiaCorregida = enforceStrictSpelling(val);
 
       if (field === 'desc') {
+        const ambig = checkInputAmbiguity(ortografiaCorregida);
+        const clarEl = document.getElementById('clarification-desc');
+        if (ambig) {
+          clarEl.textContent = ambig;
+          clarEl.classList.remove('hidden');
+          return;
+        }
+        clarEl.classList.add('hidden');
         if (!appState.currentVuln.orig.desc) appState.currentVuln.orig.desc = ortografiaCorregida;
         if (!appState.currentVuln.seedTopic) appState.currentVuln.seedTopic = ortografiaCorregida;
-        if (el.dataset.enhanced !== 'true' && countWords(ortografiaCorregida) < 28) {
+        if (el.dataset.enhanced !== 'true' && countWords(ortografiaCorregida) < 80) {
           aiVariantCounter.desc += 1;
-          el.value = buildThreePartVulnerabilityText(ortografiaCorregida, aiVariantCounter.desc);
+          el.value = buildProfessionalVulnerabilityText(ortografiaCorregida, aiVariantCounter.desc);
           el.dataset.enhanced = 'true';
           document.getElementById('restore-desc').classList.remove('hidden');
         } else {
@@ -1622,10 +1593,22 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       const btn = document.getElementById(btnMap[field]);
       const raw = el.value.trim();
 
-      if (field === 'desc' && !raw) {
-        showToast('Escriba primero la vulnerabilidad detectada (ej. "Barrera perimetral en mal estado").');
-        return;
+      if (field === 'desc') {
+        if (!raw) {
+          showToast('Ingrese primero la vulnerabilidad observada.');
+          return;
+        }
+        const ambig = checkInputAmbiguity(raw);
+        const clarEl = document.getElementById('clarification-desc');
+        if (ambig) {
+          clarEl.textContent = ambig;
+          clarEl.classList.remove('hidden');
+          showToast('Especifique un poco más el hallazgo para evitar suposiciones.');
+          return;
+        }
+        clarEl.classList.add('hidden');
       }
+
       if ((field === 'risk' || field === 'rec') && !appState.currentVuln.desc && !raw) {
         showToast('Registre primero la condición vulnerable.');
         return;
@@ -1636,7 +1619,7 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         appState.currentVuln.orig[field] = rawCorregido;
       }
       if (field === 'desc') {
-        if (!appState.currentVuln.seedTopic || countWords(rawCorregido) < 25) {
+        if (!appState.currentVuln.seedTopic || countWords(rawCorregido) < 40) {
           appState.currentVuln.seedTopic = rawCorregido;
         }
       }
@@ -1649,34 +1632,41 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
 
       if (appState.apiKey) {
         try {
-          showToast(`Generando variante técnica #${intento} con IA...`);
+          showToast(`Redactando análisis técnico #${intento} con IA...`);
           let prompt = '';
           if (field === 'desc') {
-            prompt = `Actúa como consultor experto en análisis de riesgos de vigilancia y seguridad privada de COOSEGURIDAD C.T.A. en Colombia.
-Vulnerabilidad ingresada por el usuario: "${temaUsuario}"
-Versión anterior en pantalla (NO la repitas, redacta una versión NUEVA y diferente #${intento}): "${rawCorregido}"
+            prompt = `Actúa como analista senior de riesgos de vigilancia y seguridad privada de COOSEGURIDAD C.T.A. en Colombia (marco ISO 31000:2018 y Decreto Ley 356 de 1994).
+Vulnerabilidad ingresada por el analista: "${temaUsuario}"
 
-Redacta UN SOLO PÁRRAFO técnico, claro y argumentativo (entre 55 y 85 palabras) desarrollando obligatoriamente estos TRES ASPECTOS:
-1. Función y propósito del elemento o control de seguridad involucrado.
-2. Condición deficiente o falla observada según lo indicado por el usuario ("${temaUsuario}").
-3. Cómo esta situación debilita el esquema de seguridad y aumenta la exposición frente a amenazas (intrusiones, hurtos, vandalismo, etc.).
-
-REGLAS ESTRICTAS: Ortografía y puntuación 100% impecables en español. Sin viñetas ni menciones a normas ISO.`;
+INSTRUCCIONES OBLIGATORIAS (1. VULNERABILIDAD – ANÁLISIS Y DESCRIPCIÓN AUTOMÁTICA):
+- Redacta una descripción técnica, argumentativa y profesional de MÍNIMO 85 palabras (entre 85 y 125 palabras) en párrafo continuo sin viñetas.
+- Interpreta exactamente lo que el usuario reportó sin inventar daños, circunstancias, antecedentes, hechos, características técnicas ni hallazgos diferentes.
+- Explica qué es el elemento, sistema, procedimiento o condición identificada y cuál es su función dentro del esquema de seguridad.
+- Describe técnicamente la deficiencia identificada y por qué representa una debilidad para la seguridad de las instalaciones.
+- Explica cómo dicha condición disminuye la capacidad de prevención, protección, detección o respuesta.
+- Ortografía y gramática 100% impecables en español.`;
           } else if (field === 'risk') {
-            prompt = `Actúa como consultor experto en análisis de riesgos de COOSEGURIDAD C.T.A. en Colombia.
-Condición vulnerable identificada: "${appState.currentVuln.desc}"
-Versión anterior de riesgo (redacta una variante NUEVA #${intento} sin repetirla): "${rawCorregido}"
+            prompt = `Actúa como analista senior de riesgos de COOSEGURIDAD C.T.A. en Colombia (marco ISO 31000:2018 y Decreto Ley 356 de 1994).
+Descripción de la vulnerabilidad (referencia obligatoria): "${appState.currentVuln.desc}"
 
-Redacta el análisis de RIESGO E IMPACTO en relación directa con la vulnerabilidad anterior, explicando cómo puede materializarse el riesgo y cuál sería el impacto sobre las personas, los bienes y la operación.
-REGLAS ESTRICTAS: Extensión OBLIGATORIA: MÍNIMO 50 palabras y MÁXIMO 100 palabras. Ortografía 100% impecable en español, en un solo párrafo continuo.`;
+INSTRUCCIONES OBLIGATORIAS (2. RIESGO – ANÁLISIS DE MATERIALIZACIÓN, IMPACTO Y DETRIMENTO):
+- Redacta un análisis técnico y prospectivo de MÍNIMO 155 palabras (entre 155 y 210 palabras) sin viñetas ni copiar/pegar el texto de la vulnerabilidad.
+- Analiza directamente la vulnerabilidad descrita, identificando amenazas pertinentes que podrían aprovechar esa debilidad específica (no riesgos genéricos).
+- Usa lenguaje prospectivo ("podría generar", "facilitaría", "incrementaría la posibilidad", "estaría expuesto a"), sin presentar escenarios como hechos ya ocurridos.
+- Explica cómo podría materializarse el riesgo, los escenarios de afectación y los impactos humanos, físicos, económicos, operacionales, reputacionales o legales según corresponda.
+- Explica explícitamente el posible detrimento patrimonial (afectación, pérdida, daño o menoscabo de bienes y recursos de la organización o de sus clientes).
+- Ortografía y gramática 100% impecables en español.`;
           } else if (field === 'rec') {
-            prompt = `Actúa como consultor experto en análisis de riesgos de COOSEGURIDAD C.T.A. en Colombia.
-Condición vulnerable identificada: "${appState.currentVuln.desc}"
-Riesgo e impacto identificado: "${appState.currentVuln.risk}"
-Versión anterior de recomendación (redacta una variante NUEVA #${intento} sin repetirla): "${rawCorregido}"
+            prompt = `Actúa como analista senior de riesgos de COOSEGURIDAD C.T.A. en Colombia (marco ISO 31000:2018 y Decreto Ley 356 de 1994, sin inventar artículos no verificados).
+1. Vulnerabilidad analizada: "${appState.currentVuln.desc}"
+2. Riesgo e impacto analizado: "${appState.currentVuln.risk}"
 
-Redacta las RECOMENDACIONES TÉCNICAS DE SEGURIDAD en relación directa con la vulnerabilidad y el riesgo anteriores, analizando qué acciones físicas, tecnológicas, administrativas y de control se deben ejecutar para eliminar la vulnerabilidad y mitigar los riesgos.
-REGLAS ESTRICTAS: Extensión OBLIGATORIA: MÍNIMO 70 palabras y MÁXIMO 200 palabras. Ortografía 100% impecable en español, dirigida a la administración/propietarios.`;
+INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL RIESGO):
+- Redacta recomendaciones técnicas, preventivas y correctivas de MÍNIMO 205 palabras (entre 205 y 270 palabras) en prosa técnica continua (sin viñetas ni listas).
+- Analiza conjuntamente la vulnerabilidad y el riesgo para proponer medidas concretas (físicas, tecnológicas, administrativas u operacionales según corresponda) explicando qué se debe hacer, para qué se debe hacer y cómo contribuye a eliminar la vulnerabilidad, reducir la probabilidad de materialización y evitar detrimentos patrimoniales.
+- Incluye actividades de mantenimiento, reparación, reposición, inspección, supervisión, monitoreo, verificación o fortalecimiento de procedimientos y mecanismos de seguimiento.
+- Diferencia claramente el papel de Cooseguridad C.T.A. (prevención, detección, comunicación y reacción conforme a consignas) de las responsabilidades del cliente, propietarios, administradores o autoridades competentes.
+- Ortografía y gramática 100% impecables en español.`;
           }
 
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, {
@@ -1684,20 +1674,24 @@ REGLAS ESTRICTAS: Extensión OBLIGATORIA: MÍNIMO 70 palabras y MÁXIMO 200 pala
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.85 }
+              generationConfig: { temperature: 0.55 }
             })
           });
           const data = await res.json();
           const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (aiText && aiText.trim().length > 40) {
+          if (aiText && aiText.trim().length > 60) {
             let finalAi = enforceStrictSpelling(aiText.trim().replace(/^["']|["']$/g, '').replace(/\*\*/g, ''));
-            if (field === 'risk') {
-              finalAi = enforceWordRange(finalAi, 50, 100, [
-                'Esta exposición compromete la seguridad integral del recinto y exige medidas oportunas para evitar pérdidas patrimoniales.'
+            if (field === 'desc') {
+              finalAi = ensureMinimumWords(finalAi, 80, [
+                'Esta debilidad técnica disminuye la capacidad preventiva y de protección del sector evaluado, exigiendo atención oportuna dentro del esquema de seguridad.'
+              ]);
+            } else if (field === 'risk') {
+              finalAi = ensureMinimumWords(finalAi, 150, [
+                'De materializarse este escenario prospectivo, se produciría un detrimento patrimonial significativo por pérdida o daño de activos y afectación a la continuidad operativa.'
               ]);
             } else if (field === 'rec') {
-              finalAi = enforceWordRange(finalAi, 70, 200, [
-                'La implementación oportuna de estas medidas permitirá cerrar la brecha detectada y fortalecer la protección integral de la instalación.'
+              finalAi = ensureMinimumWords(finalAi, 200, [
+                'En coherencia con la ISO 31000:2018 y el Decreto Ley 356 de 1994, corresponde al cliente ejecutar las adecuaciones requeridas mientras Cooseguridad C.T.A. mantiene funciones preventivas de observación, reporte y seguimiento documentado.'
               ]);
             }
             el.value = finalAi;
@@ -1707,7 +1701,7 @@ REGLAS ESTRICTAS: Extensión OBLIGATORIA: MÍNIMO 70 palabras y MÁXIMO 200 pala
             updateVulnFieldWordCount(field);
             saveState();
             if (btn) btn.disabled = false;
-            showToast(`Variante técnica #${intento} generada correctamente`);
+            showToast(`Redacción técnica generada (${countWords(finalAi)} palabras)`);
             return;
           }
         } catch (e) {}
@@ -1715,7 +1709,7 @@ REGLAS ESTRICTAS: Extensión OBLIGATORIA: MÍNIMO 70 palabras y MÁXIMO 200 pala
 
       let localResult = '';
       if (field === 'desc') {
-        localResult = buildThreePartVulnerabilityText(temaUsuario, intento);
+        localResult = buildProfessionalVulnerabilityText(temaUsuario, intento);
       } else if (field === 'risk') {
         localResult = buildRiskFromVuln(appState.currentVuln.desc || temaUsuario, intento);
       } else if (field === 'rec') {
@@ -1729,7 +1723,7 @@ REGLAS ESTRICTAS: Extensión OBLIGATORIA: MÍNIMO 70 palabras y MÁXIMO 200 pala
       updateVulnFieldWordCount(field);
       saveState();
       if (btn) btn.disabled = false;
-      showToast(`Variante técnica #${intento} generada correctamente`);
+      showToast(`Redacción técnica generada (${countWords(localResult)} palabras)`);
     }
 
     function restoreOriginalField(field) {
@@ -2145,7 +2139,6 @@ REGLAS ESTRICTAS: Extensión OBLIGATORIA: MÍNIMO 70 palabras y MÁXIMO 200 pala
         const maxAvailableY = pageH - 16;
         const availableHeight = maxAvailableY - y;
 
-        // Calcula el total de líneas en 12 pt para ajustar el paso vertical y garantizar que quede dentro de la misma página
         let totalWrappedLines = 0;
         const wrappedBlocks = entParrafos.map(p => {
           const lines = doc.splitTextToSize(p, contentW);
