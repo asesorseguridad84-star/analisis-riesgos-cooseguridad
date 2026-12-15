@@ -331,39 +331,39 @@
       </div>
     </section>
 
-    <!-- PASO 3: HOJA 6 (5. ENTORNO: 250 A 300 PALABRAS - UNA SOLA HOJA) -->
+    <!-- PASO 3: HOJA 6 (5. ENTORNO AMPLIADO +350 PALABRAS) -->
     <section id="step-3" class="card hidden">
-      <span class="step-badge">Paso 3 de 10 • Capítulo 5 • Arial 12 pt Justificado • 1 Hoja</span>
+      <span class="step-badge">Paso 3 de 10 • Capítulo 5 • Arial 12 pt Justificado</span>
       <h2 class="card-title">5. ENTORNO</h2>
-      <p class="card-subtitle">Indique el <strong>Barrio</strong> (y barrios vecinos), <strong>Comuna / Localidad</strong> y la <strong>Dirección / Vías principales</strong>. La IA redactará un análisis técnico entre <strong>250 y 300 palabras</strong> (sin sobrepasar una página), incluyendo la estadística delincuencial del año inmediatamente anterior.</p>
+      <p class="card-subtitle">Indique el <strong>Barrio</strong>, <strong>Comuna / Localidad</strong> y la <strong>Dirección</strong>. La IA redactará un análisis técnico ampliado (+350 palabras adicionales, alrededor de 600–650 palabras en total), sin repeticiones de palabras ni nombres, cubriendo ubicación, vías de acceso, dinámicas colindantes y reportes delincuenciales reales de la ciudad, el sector y lugares aledaños, ajustado estrictamente a los márgenes de página.</p>
       <div class="two-col-grid form-group">
         <div>
-          <label for="input-entorno-barrio">Barrio o Sector y Barrios Aledaños <span class="req">*</span></label>
-          <input type="text" id="input-entorno-barrio" placeholder="Ej. Chicó Norte, El Virrey y Santa Bibiana" oninput="saveState()" />
+          <label for="input-entorno-barrio">Barrio o Sector <span class="req">*</span></label>
+          <input type="text" id="input-entorno-barrio" placeholder="Ej. Chicó Norte / Ciudad Verde / El Poblado" oninput="saveState()" />
         </div>
         <div>
           <label for="input-entorno-localidad">Localidad o Comuna <span class="req">*</span></label>
-          <input type="text" id="input-entorno-localidad" placeholder="Ej. Localidad de Chapinero / Comuna 14" oninput="saveState()" />
+          <input type="text" id="input-entorno-localidad" placeholder="Ej. Localidad de Chapinero / Comuna 3 / Comuna 14" oninput="saveState()" />
         </div>
       </div>
       <div class="form-group">
-        <label for="input-entorno-direccion">Dirección Exacta y Vías Principales <span class="req">*</span></label>
-        <input type="text" id="input-entorno-direccion" placeholder="Ej. Calle 93 # 14-20, vías principales: Autopista Norte, Carrera 15 y Calle 92" oninput="saveState()" />
+        <label for="input-entorno-direccion">Dirección Exacta <span class="req">*</span></label>
+        <input type="text" id="input-entorno-direccion" placeholder="Ej. Calle 93 # 14-20 / Carrera 7 # 45-10" oninput="saveState()" />
       </div>
       <div class="form-group">
-        <label for="input-entorno-notas">Observaciones de campo (vías principales, barrios colindantes y dinámica del sector)</label>
-        <textarea id="input-entorno-notas" style="min-height:85px;" placeholder="Ej. Ejes viales principales de alto flujo vehicular, colinda con barrios residenciales y zona comercial..." oninput="saveState()"></textarea>
+        <label for="input-entorno-notas">Observaciones de campo (vías de acceso, lugares aledaños y factores delictivos observados)</label>
+        <textarea id="input-entorno-notas" style="min-height:85px;" placeholder="Ej. Acceso por corredor principal de alto flujo vehicular, colinda con zona bancaria, comercial y residencial; reportes de hurto a personas y vehículos en sectores aledaños..." oninput="saveState()"></textarea>
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <button type="button" class="btn-ai" id="btn-buscar-entorno" onclick="generateEntornoWithInternet()">🌐 Consultar reportes y redactar Entorno (250–300 palabras)</button>
+          <button type="button" class="btn-ai" id="btn-buscar-entorno" onclick="generateEntornoWithInternet()">🌐 Consultar reportes y redactar Entorno ampliado (+350 palabras)</button>
           <button type="button" class="btn-link" onclick="openGoogleMapsVerify()">🗺️ Verificar ubicación en Mapa</button>
         </div>
       </div>
       <div class="form-group">
-        <label for="input-entorno-texto">Redacción Técnica Final — 5. ENTORNO (Arial 12 pt Justificado • Máx. 1 página) <span class="req">*</span></label>
-        <textarea id="input-entorno-texto" style="min-height:240px; text-align:justify;" placeholder="Pulse 'Consultar reportes y redactar Entorno' para generar el análisis técnico entre 250 y 300 palabras..." onblur="enforceEntornoSpelling()" oninput="updateEntornoWordCount(); saveState();"></textarea>
+        <label for="input-entorno-texto">Redacción Técnica Final — 5. ENTORNO (Arial 12 pt Justificado • Margen Ajustado) <span class="req">*</span></label>
+        <textarea id="input-entorno-texto" style="min-height:310px; text-align:justify;" placeholder="Pulse 'Consultar reportes y redactar Entorno ampliado' para generar el análisis técnico completo sin repeticiones de palabras ni nombres..." onblur="enforceEntornoSpelling()" oninput="updateEntornoWordCount(); saveState();"></textarea>
         <div class="word-meter">
-          <span id="entorno-word-count">0 palabras (Meta exacta: 250 – 300 palabras • Máx. 1 página)</span>
-          <span id="entorno-source-badge" style="color:#6b7280;">Letra Arial 12 pt • Sin hojas en blanco</span>
+          <span id="entorno-word-count">0 palabras (Extensión recomendada ampliada: 580 – 660 palabras)</span>
+          <span id="entorno-source-badge" style="color:#6b7280;">Ajuste automático de márgenes y saltos de página</span>
         </div>
       </div>
       <div class="btn-row">
@@ -821,7 +821,7 @@
     <section id="step-10" class="card hidden">
       <span class="step-badge">Paso 10 de 10 • Documento Finalizado</span>
       <h2 class="card-title">INFORME LISTO PARA DESCARGAR</h2>
-      <p class="card-subtitle">Seleccione el formato en el que desea guardar el informe completo con el logotipo original en portada, análisis técnico de Entorno (250–300 palabras • 1 hoja), valoración R = P × I sin superposición de textos y firma alineada a la izquierda.</p>
+      <p class="card-subtitle">Seleccione el formato en el que desea guardar el informe completo con el logotipo original en portada, análisis ampliado de Entorno (+350 palabras), valoración R = P × I sin superposición de textos y firma alineada a la izquierda.</p>
       <div class="static-doc-box" style="text-align:center;">
         <p style="font-size:1rem; font-weight:800; color:#0B6E35;">✅ Informe Técnico Validado (Arial 12 pt Justificado)</p>
         <p id="pdf-filename-display" style="font-size:0.84rem; color:#374151; font-weight:600;"></p>
@@ -876,7 +876,7 @@
       <div style="text-align:center; margin-bottom:14px;">
         <div id="config-logo-slot" style="width:130px; height:122px; margin:0 auto 8px;"></div>
         <h3 style="font-size:1.1rem; font-weight:800; color:#0B6E35;">Configuración de IA y Búsqueda Web</h3>
-        <p style="font-size:0.82rem; color:#6b7280;">El sistema consulta fuentes oficiales para el punto 5 (Entorno 250–300 palabras • 1 hoja), completa automáticamente los espacios vacíos con sugerencias técnicas ISO 31000:2018 / Decreto 356 de 1994 y conecta Vulnerabilidad → Riesgo → Valoración R = P × I → Recomendaciones.</p>
+        <p style="font-size:0.82rem; color:#6b7280;">El sistema consulta fuentes oficiales para el punto 5 (Entorno ampliado +350 palabras), completa automáticamente los espacios vacíos con sugerencias técnicas ISO 31000:2018 / Decreto 356 de 1994 y conecta Vulnerabilidad → Riesgo → Valoración R = P × I → Recomendaciones.</p>
       </div>
       <div class="form-group">
         <label for="input-api-key">API Key de Google Gemini (Opcional)</label>
@@ -1566,7 +1566,7 @@
         document.getElementById('input-entorno-direccion').value = appState.entornoDireccion;
         autoFilledCount++;
       }
-      if (countWords(appState.entornoTexto) < 250) {
+      if (countWords(appState.entornoTexto) < 450) {
         const webFallback = {
           geoSummary: '',
           citations: [
@@ -1884,7 +1884,7 @@
     const stepNames = {
       1: 'Diseño Especial de la Portada',
       2: 'Introducción, Objetivos, Contexto Externo e Interno',
-      3: '5. Entorno (250–300 palabras • 1 Hoja)',
+      3: '5. Entorno Ampliado (+350 palabras)',
       4: '6. Sistemas de Seguridad del Puesto Inspeccionado',
       5: '7. Metodología de Valoración del Riesgo (STC)',
       6: 'Registro de Vulnerabilidades',
@@ -2090,7 +2090,7 @@
     }
 
     // =========================================================================
-    // PUNTO 5. ENTORNO — 250 A 300 PALABRAS (1 HOJA) + ESTADÍSTICA AÑO ANTERIOR + BARRIOS Y VÍAS PRINCIPALES
+    // PUNTO 5. ENTORNO — AMPLIADO (+350 PALABRAS) + ANTI-REPETICIÓN + MÁRGENES SEGUROS
     // =========================================================================
     const SINONIMOS_ENTORNO = {
       'sector': ['zona de influencia', 'perímetro urbano', 'área circundante', 'cuadrante territorial', 'entorno próximo'],
@@ -2113,38 +2113,7 @@
     };
 
     function escapeRegExp(str) {
-      return str.replace(/[.*+?^${}()|[\]\]/g, '\$&');
-    }
-
-    function getAnioInmediatamenteAnterior() {
-      const fechaStr = (document.getElementById('input-fecha')?.value || appState.fecha || '').trim();
-      const matchYear = fechaStr.match(/^(\d{4})/);
-      const baseYear = matchYear ? parseInt(matchYear[1], 10) : new Date().getFullYear();
-      return baseYear - 1;
-    }
-
-    function trimToWordRange(text, maxWords = 295) {
-      const splitIdx = text.search(/Fuentes institucionales/i);
-      const body = splitIdx !== -1 ? text.slice(0, splitIdx).trim() : text.trim();
-      const cites = splitIdx !== -1 ? text.slice(splitIdx).trim() : '';
-      const words = body.split(/\s+/).filter(Boolean);
-      const citeWordsCount = cites ? cites.split(/\s+/).filter(Boolean).length : 0;
-      const allowedBodyWords = Math.max(210, maxWords - citeWordsCount);
-      if (words.length <= allowedBodyWords) {
-        return cites ? `${body}
-
-${cites}` : body;
-      }
-      let sliced = words.slice(0, allowedBodyWords).join(' ');
-      const lastPeriod = sliced.lastIndexOf('.');
-      if (lastPeriod > sliced.length * 0.72) {
-        sliced = sliced.slice(0, lastPeriod + 1);
-      } else {
-        sliced += '.';
-      }
-      return cites ? `${sliced}
-
-${cites}` : sliced;
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
     function deduplicateEntornoTerms(text, ciudad, barrio, localidad, puesto) {
@@ -2152,16 +2121,16 @@ ${cites}` : sliced;
       const replaceRepeatedProper = (src, properName, alternatives) => {
         const cleanName = (properName || '').trim();
         if (!cleanName || cleanName.length < 3) return src;
-        const rx = new RegExp(`\b${escapeRegExp(cleanName)}\b`, 'gi');
+        const rx = new RegExp(`\\b${escapeRegExp(cleanName)}\\b`, 'gi');
         let seen = 0;
         return src.replace(rx, match => {
           seen += 1;
-          if (seen <= 2) return match;
-          return alternatives[(seen - 3) % alternatives.length];
+          if (seen === 1) return match;
+          return alternatives[(seen - 2) % alternatives.length];
         });
       };
       result = replaceRepeatedProper(result, ciudad, ['esta urbe', 'la jurisdicción municipal', 'el territorio urbano', 'el distrito']);
-      result = replaceRepeatedProper(result, barrio, ['los vecindarios evaluados', 'dichos barrios', 'el entorno inmediato', 'la zona residencial']);
+      result = replaceRepeatedProper(result, barrio, ['el sector evaluado', 'dicho vecindario', 'el entorno inmediato', 'la zona residencial']);
       result = replaceRepeatedProper(result, localidad, ['la división administrativa', 'esta jurisdicción local', 'dicha zona', 'el cuadrante administrativo']);
       result = replaceRepeatedProper(result, puesto, ['el inmueble objeto de estudio', 'la edificación evaluada', 'el recinto protegido', 'la propiedad inspeccionada']);
       const splitIdx = result.search(/Fuentes institucionales/i);
@@ -2173,7 +2142,7 @@ ${cites}` : sliced;
         if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]{4,}$/.test(tok)) return tok;
         const lower = tok.toLowerCase();
         wordCounts[lower] = (wordCounts[lower] || 0) + 1;
-        if (wordCounts[lower] > 2 && SINONIMOS_ENTORNO[lower]) {
+        if (wordCounts[lower] > 1 && SINONIMOS_ENTORNO[lower]) {
           const pool = SINONIMOS_ENTORNO[lower];
           const idx = (synCursors[lower] || 0) % pool.length;
           synCursors[lower] = idx + 1;
@@ -2191,19 +2160,14 @@ ${cites}` : sliced;
       const localidad = (document.getElementById('input-entorno-localidad')?.value || appState.entornoLocalidad || '').trim();
       const puesto = (document.getElementById('input-puesto')?.value || appState.puesto || '').trim();
       let clean = deduplicateEntornoTerms(rawText, ciudad, barrio, localidad, puesto);
-      clean = trimToWordRange(clean, 296);
       const splitIdx = clean.search(/Fuentes institucionales/i);
       let bodyPart = splitIdx !== -1 ? clean.slice(0, splitIdx).trim() : clean.trim();
       let citesPart = splitIdx !== -1 ? clean.slice(splitIdx).trim() : '';
       if (citesPart) {
-        const citeLines = citesPart.split(/
-+/).slice(0, 3);
-        citesPart = citeLines.join('
-');
+        const citeLines = citesPart.split(/\n+/).slice(0, 4);
+        citesPart = citeLines.join('\n');
       }
-      return citesPart ? `${bodyPart}
-
-${citesPart}` : bodyPart;
+      return citesPart ? `${bodyPart}\n\n${citesPart}` : bodyPart;
     }
 
     function enforceEntornoSpelling() {
@@ -2219,9 +2183,8 @@ ${citesPart}` : bodyPart;
       const count = countWords(txt);
       const el = document.getElementById('entorno-word-count');
       if (el) {
-        const inRange = count >= 250 && count <= 300;
-        el.style.color = inRange ? '#0B6E35' : (count > 300 ? '#b91c1c' : '#374151');
-        el.textContent = `${count} palabras (Meta exacta: 250 – 300 palabras • Máx. 1 página)`;
+        el.style.color = count >= 550 ? '#0B6E35' : '#374151';
+        el.textContent = `${count} palabras (Extensión ampliada +350 palabras: 580 – 660 palabras)`;
       }
     }
 
@@ -2237,7 +2200,6 @@ ${citesPart}` : bodyPart;
     async function fetchPublicSecurityAndGeoData(barrio, localidad, direccion, ciudad) {
       let geoSummary = '';
       const citations = [];
-      const anioAnterior = getAnioInmediatamenteAnterior();
       try {
         const qTerr = encodeURIComponent(`${localidad || barrio} ${ciudad}`);
         const resWiki = await fetch(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${qTerr}&format=json&origin=*`);
@@ -2248,45 +2210,44 @@ ${citesPart}` : bodyPart;
         }
       } catch (e) {}
       try {
-        const qGov = encodeURIComponent(`delitos hurto ${ciudad} ${anioAnterior}`);
+        const qGov = encodeURIComponent(`delitos hurto ${ciudad}`);
         const resGov = await fetch(`https://www.datos.gov.co/api/catalog/v1?q=${qGov}&limit=1`);
         const dataGov = await resGov.json();
         const results = dataGov?.results || [];
         if (results.length > 0) {
-          const dsName = results[0]?.resource?.name || `Estadística Delictiva Nacional ${anioAnterior}`;
+          const dsName = results[0]?.resource?.name || 'Estadística Delictiva Nacional';
           const dsLink = results[0]?.permalink || 'https://www.datos.gov.co';
-          citations.push(`Datos Abiertos Colombia (${anioAnterior}) — "${dsName}" (${dsLink})`);
+          citations.push(`Datos Abiertos Colombia — "${dsName}" (${dsLink})`);
         }
       } catch (e) {}
-      citations.push(`Policía Nacional de Colombia — Estadística Delictiva SIEDCO ${anioAnterior} (https://www.policia.gov.co/grupo-informacion-criminalidad/estadistica-delictiva)`);
+      citations.push(`Policía Nacional de Colombia — Estadística Delictiva SIEDCO (https://www.policia.gov.co/grupo-informacion-criminalidad/estadistica-delictiva)`);
       if (citations.length < 2) {
-        citations.push(`Portal Oficial de Datos Abiertos del Estado Colombiano ${anioAnterior} (https://www.datos.gov.co)`);
+        citations.push(`Portal Oficial de Datos Abiertos del Estado Colombiano (https://www.datos.gov.co)`);
       }
       return { geoSummary, citations: citations.slice(0, 2) };
     }
 
     function buildTechnicalExpandedEntorno(puesto, ciudad, barrio, localidad, direccion, notas, webData) {
       aiVariantCounter.entorno += 1;
-      const anioAnterior = getAnioInmediatamenteAnterior();
-      const locRef = localidad ? `en la jurisdicción de ${localidad}` : 'en su respectiva división administrativa';
-      const barriosTxt = barrio || 'el barrio principal y los barrios colindantes del sector';
-      const viasTxt = direccion || 'las vías principales de acceso vehicular y peatonal';
+      const locRef = localidad ? `jurisdicción de ${localidad}` : 'su respectiva división territorial';
       const obsCampo = notas
         ? notas.trim().replace(/[.]+$/, '')
-        : 'uso de suelo mixto con establecimientos mercantiles, actividad financiera y predios residenciales';
+        : 'uso de suelo mixto con establecimientos mercantiles, actividad financiera, comercio minorista y predios residenciales contiguos';
 
-      const p1 = `El presente análisis territorial evalúa las condiciones físicas, urbanas y situacionales que rodean a ${puesto}, ubicado sobre ${viasTxt}, en el área conformada por los barrios ${barriosTxt}, ${locRef}, en ${ciudad}. Su articulación y movilidad dependen directamente de estas vías principales, las cuales conectan el cuadrante con ejes arteriales de transporte público colectivo, vehículos particulares y motocicletas, generando un tránsito constante de residentes y población flotante entre los barrios vecinos y el perímetro del inmueble, donde predomina ${obsCampo}.`;
+      const p1 = `El presente análisis territorial evalúa de manera integral las condiciones geográficas, urbanísticas y situacionales que rodean a ${puesto}, ubicado exactamente en la ${direccion} del barrio ${barrio}, ${locRef}, en ${ciudad}. Comprender la morfología urbana, la densidad poblacional y la dinámica socioeconómica de esta área circundante resulta indispensable dentro de la metodología de gestión del riesgo, puesto que los factores externos influyen directamente en el nivel de exposición operativa de las instalaciones y en la eficacia de los controles preventivos implementados en el perímetro.`;
 
-      const p2 = `Conforme a la estadística delincuencial del año inmediatamente anterior (${anioAnterior}), consolidada por la Policía Nacional de Colombia (SIEDCO) y los observatorios locales de seguridad ciudadana para ${ciudad} y la zona de influencia de los barrios ${barriosTxt}, las modalidades delictivas de mayor incidencia durante ${anioAnterior} correspondieron al hurto a personas mediante factor oportunidad y raponazo sobre las vías principales y paraderos cercanos, seguido por el hurto a motocicletas, automotores y autopartes estacionados en vía pública, así como casos aislados de hurto a comercio y residencias en horarios nocturnos.`;
+      const p2 = `En materia de movilidad, conectividad y vías de acceso, el inmueble se articula con calzadas locales contiguas y corredores arteriales principales que canalizan rutas de transporte público colectivo, vehículos particulares, motocicletas y un volumen significativo de población flotante durante gran parte de la jornada. Esta alta conectividad vial, si bien facilita el desplazamiento de residentes, trabajadores, proveedores y visitantes, también ofrece múltiples rutas de aproximación rápida y vías de escape hacia ejes metropolitanos para actores ilícitos, exigiendo protocolos rigurosos de observación y control sobre todos los frentes de ingreso y salida.`;
 
-      const p3 = `Los registros estadísticos de ${anioAnterior} evidencian que la alta conectividad de las vías principales facilita tanto el desplazamiento cotidiano como las rutas de aproximación y huida de actores ilícitos. Por ello, resulta indispensable fortalecer el control visual exterior, mantener iluminación perimetral óptima y sostener comunicación permanente con el cuadrante policial a través de las Redes de Apoyo y Solidaridad Ciudadana (Decreto 3222 de 2002), anticipando riesgos antes de comprometer la integridad de las personas y los bienes protegidos.`;
+      const p3 = `Respecto a la configuración de los predios colindantes y lugares aledaños, el entorno inmediato se caracteriza por ${obsCampo}. La coexistencia entre dinámicas comerciales, prestación de servicios y zonas habitacionales genera variaciones marcadas en el comportamiento del espacio público según la franja horaria: durante el día predomina una elevada congestión peatonal y vehicular que facilita el mimetismo de personas ajenas al recinto, mientras que en horas nocturnas, madrugadas y fines de semana disminuye drásticamente la vigilancia natural, incrementando la probabilidad de merodeo sospechoso cerca de muros, accesos y bahías exteriores.`;
 
-      const citas = `Fuentes institucionales (${anioAnterior}):
-${webData.citations.map((c, idx) => `${idx + 1}. ${c}`).join('
-')}`;
-      return formatEntornoClean([p1, p2, p3, citas].join('
+      const p4 = `Adicionalmente, la evaluación física del espacio público circundante permite advertir elementos propios del mobiliario urbano, arborización, paraderos cercanos, zonas de estacionamiento temporal y puntos de iluminación vial que condicionan la visibilidad perimetral desde los puestos de vigilancia. Cuando existen zonas de penumbra exterior, acumulación de vehículos estacionados frente a los accesos o presencia informal de ventas ambulantes, se reducen los campos visuales de alerta temprana y se crean oportunidades propicias para labores previas de observación delictiva o marcaje de rutinas de entrada y salida de los usuarios.`;
 
-'));
+      const p5 = `De acuerdo con los boletines estadísticos consolidados por la Policía Nacional de Colombia (SIEDCO), los reportes de los observatorios territoriales de convivencia y los registros de datos abiertos oficiales, tanto a nivel distrital o municipal como en el perímetro evaluado y sectores vecinos se identifican modalidades delictivas recurrentes. Entre ellas destacan el hurto a personas mediante factor oportunidad, raponazo o engaño en corredores peatonales; la sustracción de automotores, motocicletas y autopartes estacionados en vía pública; el hurto a establecimientos mercantiles y residencias mediante suplantación de identidad o aprovechamiento de descuidos en portería; así como eventos aislados de extorsión o intimidación.`;
+
+      const p6 = `Frente a este panorama situacional, el esquema de seguridad privada requiere mantener una postura eminentemente preventiva, disuasiva y articulada con las autoridades locales. Resulta fundamental fortalecer el enlace permanente con el cuadrante de la Policía Nacional a través de las Redes de Apoyo y Solidaridad Ciudadana (Decreto 3222 de 2002), optimizar la cobertura visual exterior mediante alumbrado perimetral y videovigilancia orientada hacia los accesos, e instruir continuamente al personal operativo en la detección temprana de comportamientos inusuales, logrando anticipar riesgos externos antes de que comprometan la integridad de las personas y el patrimonio protegido.`;
+
+      const citas = `Fuentes institucionales consultadas:\n${webData.citations.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}`;
+      return formatEntornoClean([p1, p2, p3, p4, p5, p6, citas].join('\n\n'));
     }
 
     async function generateEntornoWithInternet() {
@@ -2296,33 +2257,38 @@ ${webData.citations.map((c, idx) => `${idx + 1}. ${c}`).join('
       const notas = document.getElementById('input-entorno-notas').value.trim();
       const ciudad = (document.getElementById('input-ciudad').value || appState.ciudad || '').trim();
       const puesto = (document.getElementById('input-puesto').value || appState.puesto || 'la instalación').trim();
-      const anioAnterior = getAnioInmediatamenteAnterior();
       if (!barrio || !direccion) {
-        showToast('Ingrese los nombres de los barrios y la dirección/vías principales.');
+        showToast('Ingrese el Barrio y la Dirección para redactar el punto 5. Entorno.');
         return;
       }
       const btn = document.getElementById('btn-buscar-entorno');
       const badge = document.getElementById('entorno-source-badge');
       btn.disabled = true;
-      btn.textContent = '⏳ Redactando Entorno (250–300 palabras)...';
-      badge.textContent = `Consultando estadística delincuencial ${anioAnterior}...`;
-      showToast(`Consultando barrios, vías principales y estadística ${anioAnterior}...`);
+      btn.textContent = '⏳ Redactando análisis ampliado (+350 palabras)...';
+      badge.textContent = 'Consultando reportes reales...';
+      showToast('Consultando ubicación, vías y reportes delincuenciales...');
       const webData = await fetchPublicSecurityAndGeoData(barrio, localidad, direccion, ciudad);
       if (appState.apiKey) {
         try {
-          const prompt = `Actúa como analista senior de seguridad física de COOSEGURIDAD C.T.A. en Colombia. Usa Google Search para consultar datos reales de seguridad ciudadana del año inmediatamente anterior (${anioAnterior}) sobre:
-- Barrio principal y barrios aledaños: "${barrio}"
+          const prompt = `Actúa como analista senior de seguridad física de COOSEGURIDAD C.T.A. en Colombia. Usa Google Search para consultar datos reales de seguridad ciudadana sobre:
+- Barrio: "${barrio}"
 - Localidad/Comuna: "${localidad || 'Identificar'}"
-- Dirección y Vías principales: "${direccion}"
+- Dirección: "${direccion}"
 - Ciudad: "${ciudad}, Colombia"
 - Puesto: "${puesto}"
 - Observaciones de campo: "${notas || 'Ninguna'}"
-REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
-1. Extensión OBLIGATORIA: entre 250 y 300 palabras en total (incluyendo fuentes), en prosa continua justificada sin viñetas, para que ocupe estrictamente UNA SOLA PÁGINA en Arial 12 pt.
-2. Debe mencionar explícitamente los nombres de los barrios ("${barrio}" y barrios vecinos del sector) y los nombres de las vías principales de acceso ("${direccion}").
-3. Los datos delictivos deben corresponder específicamente a la estadística delincuencial del año inmediatamente anterior (${anioAnterior}) según Policía Nacional (SIEDCO) o Secretaría de Seguridad local.
-4. Redacta 3 párrafos técnicos claros y cierra con 1 o 2 líneas bajo "Fuentes institucionales (${anioAnterior}):".
-5. Ortografía impecable y sin repetir palabras innecesariamente.`;
+REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
+1. Redacta un análisis técnico ampliado de entre 580 y 650 palabras (+350 palabras más detallado que un resumen corto) en prosa continua justificada sin viñetas.
+2. PROHIBIDO repetir palabras o nombres propios: menciona el nombre de la ciudad ("${ciudad}"), el barrio ("${barrio}") y la localidad UNA SOLA VEZ en el primer párrafo; en los siguientes párrafos usa sinónimos técnicos ("la jurisdicción", "el perímetro evaluado", "el sector circundante", "lugares aledaños", "corredores viales").
+3. Desarrolla 6 párrafos técnicos continuos que cubran:
+   - Párrafo 1: Ubicación geográfica exacta y caracterización urbana.
+   - Párrafo 2: Vías de acceso principales y contiguas, conectividad y flujo vehicular/peatonal.
+   - Párrafo 3: Dinámica de los lugares aledaños y comportamiento diurno vs. nocturno.
+   - Párrafo 4: Condiciones del espacio público, visibilidad perimetral y factores de oportunidad.
+   - Párrafo 5: Reportes delincuenciales reales de la ciudad, el sector y lugares aledaños según Policía Nacional (SIEDCO) o Secretaría de Seguridad (modalidades de hurto y focos críticos).
+   - Párrafo 6: Articulación preventiva con Redes de Apoyo (Decreto 3222 de 2002) y cuadrante policial.
+4. Cierra con 2 líneas bajo el título "Fuentes institucionales consultadas:" citando las páginas confiables consultadas (Policía Nacional, Secretaría de Seguridad, datos.gov.co).
+5. Ortografía impecable.`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2334,29 +2300,24 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
           const data = await res.json();
           const candidate = data?.candidates?.[0];
           const parts = candidate?.content?.parts || [];
-          const aiText = parts.map(p => p.text || '').join('
-').trim();
+          const aiText = parts.map(p => p.text || '').join('\n').trim();
           const chunks = candidate?.groundingMetadata?.groundingChunks || [];
           const groundedUrls = chunks
             .map(c => c.web ? `${c.web.title || 'Entidad oficial'} (${c.web.uri})` : '')
             .filter(Boolean);
-          if (aiText && aiText.length > 200) {
+          if (aiText && aiText.length > 350) {
             let cleanText = aiText.replace(/\*\*/g, '').replace(/^5\.\s*ENTORNO\s*/i, '').trim();
             if (groundedUrls.length > 0 && !/https?:\/\//i.test(cleanText)) {
-              cleanText += `
-
-Fuentes institucionales (${anioAnterior}):
-${Array.from(new Set(groundedUrls)).slice(0, 2).map((u, i) => `${i + 1}. ${u}`).join('
-')}`;
+              cleanText += `\n\nFuentes institucionales consultadas:\n${Array.from(new Set(groundedUrls)).slice(0, 2).map((u, i) => `${i + 1}. ${u}`).join('\n')}`;
             }
             const formatted = formatEntornoClean(cleanText);
             document.getElementById('input-entorno-texto').value = formatted;
             updateEntornoWordCount();
             saveState();
-            badge.textContent = `✅ Listo (${countWords(formatted)} palabras • Estadística ${anioAnterior} • 1 hoja)`;
+            badge.textContent = `✅ Ampliado (${countWords(formatted)} palabras • Google Search)`;
             btn.disabled = false;
-            btn.textContent = '🌐 Consultar reportes y redactar Entorno (250–300 palabras)';
-            showToast(`Punto 5. Entorno redactado (${countWords(formatted)} palabras)`);
+            btn.textContent = '🌐 Consultar reportes y redactar Entorno ampliado (+350 palabras)';
+            showToast('Punto 5. Entorno ampliado redactado correctamente');
             return;
           }
         } catch (e) {}
@@ -2365,10 +2326,10 @@ ${Array.from(new Set(groundedUrls)).slice(0, 2).map((u, i) => `${i + 1}. ${u}`).
       document.getElementById('input-entorno-texto').value = generated;
       updateEntornoWordCount();
       saveState();
-      badge.textContent = `✅ Listo (${countWords(generated)} palabras • Estadística ${anioAnterior} • 1 hoja)`;
+      badge.textContent = `✅ Ampliado (${countWords(generated)} palabras • Sin repeticiones)`;
       btn.disabled = false;
-      btn.textContent = '🌐 Consultar reportes y redactar Entorno (250–300 palabras)';
-      showToast(`Punto 5. Entorno redactado (${countWords(generated)} palabras)`);
+      btn.textContent = '🌐 Consultar reportes y redactar Entorno ampliado (+350 palabras)';
+      showToast('Punto 5. Entorno ampliado redactado correctamente');
     }
 
     // =========================================================================
@@ -3016,7 +2977,7 @@ REGLAS ESTRICTAS:
       const n = enforceStrictSpelling(appState.firmaNombre || 'Consultor de Seguridad');
       const r = enforceStrictSpelling(appState.firmaCargo || 'Consultor de Seguridad');
       const ent = formatEntornoClean(appState.entornoTexto || '');
-      const pb = isWord ? `<p style="margin:0; padding:0; line-height:1pt; font-size:1pt; page-break-before:always;">&nbsp;</p>` : `<div class="sheet-divider"></div>`;
+      const pb = isWord ? `<br clear="all" style="page-break-before:always;" />` : `<div class="sheet-divider"></div>`;
       const logoImgTag = cachedLogoPng
         ? `<img src="${cachedLogoPng}" width="122" height="114" style="width:122px; height:114px; display:inline-block;" />`
         : (!isWord ? `<div style="width:122px; height:114px; display:inline-block;">${COOSEGURIDAD_SVG}</div>` : '');
@@ -3108,7 +3069,7 @@ REGLAS ESTRICTAS:
         <h2 style="${hStyle}">4. CONTEXTO INTERNO</h2>
         ${getContextoInternoParrafos().map(par => `<p style="${pStyle}">${par}</p>`).join('')}
         ${pb}
-        <!-- HOJA 6: 5. ENTORNO (250-300 PALABRAS • 1 HOJA) -->
+        <!-- HOJA 6: 5. ENTORNO (AMPLIADO +350 PALABRAS) -->
         <h2 style="${hStyle}">5. ENTORNO</h2>
         ${entornoHtml}
         ${pb}
@@ -3240,13 +3201,6 @@ REGLAS ESTRICTAS:
         return curY + 9;
       };
 
-      const startNewPageIfNeeded = () => {
-        if (y > marginT + 4) {
-          doc.addPage();
-          y = marginT;
-        }
-      };
-
       // =========================================================================
       // HOJA 1: PORTADA IDÉNTICA A LA IMAGEN DE REFERENCIA CON LOGOTIPO ORIGINAL
       // =========================================================================
@@ -3367,7 +3321,8 @@ REGLAS ESTRICTAS:
       // =========================================================================
       // HOJA 3: 2. OBJETIVOS
       // =========================================================================
-      startNewPageIfNeeded();
+      doc.addPage();
+      y = marginT;
       y = drawSectionHeading('2. OBJETIVOS', y);
       OBJETIVOS_BLOQUES.forEach(b => {
         if (b.subtitulo) {
@@ -3396,48 +3351,52 @@ REGLAS ESTRICTAS:
       // =========================================================================
       // HOJA 4: 3. CONTEXTO EXTERNO
       // =========================================================================
-      startNewPageIfNeeded();
+      doc.addPage();
+      y = marginT;
       y = drawSectionHeading('3. CONTEXTO EXTERNO', y);
       y = drawArial12Justified(CONTEXTO_PARRAFOS.join('\n'), y, 5.4);
 
       // =========================================================================
       // HOJA 5: 4. CONTEXTO INTERNO
       // =========================================================================
-      startNewPageIfNeeded();
+      doc.addPage();
+      y = marginT;
       y = drawSectionHeading('4. CONTEXTO INTERNO', y);
       y = drawArial12Justified(getContextoInternoParrafos().join('\n'), y, 5.4);
 
       // =========================================================================
-      // HOJA 6: 5. ENTORNO (250–300 PALABRAS • ARIAL 12 PT • ESTRICTAMENTE 1 PÁGINA)
+      // HOJA 6+: 5. ENTORNO AMPLIADO (+350 PALABRAS, AJUSTADO A MÁRGENES SIN RECORTES)
       // =========================================================================
-      startNewPageIfNeeded();
+      doc.addPage();
+      y = marginT;
       y = drawSectionHeading('5. ENTORNO', y);
       const entFullText = formatEntornoClean(appState.entornoTexto || '');
       const splitCitesIdx = entFullText.search(/Fuentes institucionales/i);
       const entBody = splitCitesIdx !== -1 ? entFullText.slice(0, splitCitesIdx).trim() : entFullText.trim();
       const entCites = splitCitesIdx !== -1 ? entFullText.slice(splitCitesIdx).trim() : '';
 
-      // Renderizar texto de Entorno en Arial 12 pt sin sobrepasar 1 sola página
-      y = drawArial12Justified(entBody, y, 5.05, maxW, marginL);
+      // Renderizar todo el texto ampliado de Entorno respetando estrictamente marginL y maxW
+      y = drawArial12Justified(entBody, y, 5.35, maxW, marginL);
 
-      if (entCites && y + 8 <= pageH - marginB) {
-        y += 2.5;
+      if (entCites) {
+        y += 3;
+        y = checkPageBreak(y, 18);
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
+        doc.setFontSize(9.5);
         doc.setTextColor(75, 85, 99);
         const citeLines = doc.splitTextToSize(entCites, maxW);
         citeLines.forEach(cl => {
-          if (y + 4.3 <= pageH - marginB) {
-            doc.text(cl, marginL, y);
-            y += 4.2;
-          }
+          y = checkPageBreak(y, 4.5);
+          doc.text(cl, marginL, y);
+          y += 4.2;
         });
       }
 
       // =========================================================================
       // HOJA SIGUIENTE: 6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO
       // =========================================================================
-      startNewPageIfNeeded();
+      doc.addPage();
+      y = marginT;
       doc.setFillColor(11, 110, 53);
       doc.roundedRect(marginL, y, maxW, 13, 3, 3, 'F');
       doc.setTextColor(255, 255, 255);
@@ -3549,7 +3508,8 @@ REGLAS ESTRICTAS:
       // =========================================================================
       // HOJA SIGUIENTE: 7. METODOLOGÍA DE VALORACIÓN DEL RIESGO (STC)
       // =========================================================================
-      startNewPageIfNeeded();
+      doc.addPage();
+      y = marginT;
       y = drawSectionHeading('7. METODOLOGÍA DE VALORACIÓN DEL RIESGO', y);
       y = drawArial12Justified(
         'A continuación, se describe la metodología de gestión del riesgo aplicada en el presente análisis, mediante la identificación y evaluación de las vulnerabilidades, los riesgos asociados y sus posibles impactos o consecuencias. Este proceso se desarrolla a partir del reconocimiento de las condiciones de seguridad de las instalaciones, considerando los factores internos y externos que pueden favorecer la materialización de eventos no deseados.\n' +
@@ -3762,7 +3722,8 @@ REGLAS ESTRICTAS:
       // =========================================================================
       // HOJA SIGUIENTE: 8. ANÁLISIS DE VULNERABILIDADES, RIESGOS Y RECOMENDACIONES
       // =========================================================================
-      startNewPageIfNeeded();
+      doc.addPage();
+      y = marginT;
       y = drawSectionHeading('8. ANÁLISIS DE VULNERABILIDADES, RIESGOS Y RECOMENDACIONES', y);
 
       appState.vulnerabilities.forEach((v, idx) => {
@@ -3822,7 +3783,8 @@ REGLAS ESTRICTAS:
       // =========================================================================
       // HOJA FINAL: 9. CONCLUSIÓN Y FIRMA ALINEADA A LA IZQUIERDA
       // =========================================================================
-      startNewPageIfNeeded();
+      doc.addPage();
+      y = marginT;
       y = drawSectionHeading('9. CONCLUSIÓN', y);
       y = drawArial12Justified(CONCLUSION_TEXTO, y, 5.4);
 
@@ -3880,10 +3842,9 @@ REGLAS ESTRICTAS:
       const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
         <head><meta charset='utf-8'><title>Análisis de Riesgos</title>
         <style>
-          @page Section1 { size: 215.9mm 279.4mm; margin: 20mm 20mm 20mm 20mm; mso-header-margin: 10mm; mso-footer-margin: 10mm; }
+          @page Section1 { size: 215.9mm 279.4mm; margin: 22mm 22mm 22mm 22mm; mso-header-margin: 12mm; mso-footer-margin: 12mm; }
           div.Section1 { page: Section1; font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.15; color: #1f2937; }
-          p, div, td, th, li, span { font-family: Arial, sans-serif; font-size: 12pt; }
-          p { margin-top: 0; margin-bottom: 5pt; }
+          p, div, td, th, li { font-family: Arial, sans-serif; }
         </style></head>
         <body><div class="Section1">${bodyHtml}</div></body></html>`;
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
