@@ -29,7 +29,7 @@
     .progress-area { margin-top: 12px; }
     .progress-meta { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 600; color: #e2f5ea; margin-bottom: 5px; }
     .progress-track { width: 100%; height: 7px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: #6ee7b7; border-radius: 999px; transition: width 0.3s ease; width: 12.5%; }
+    .progress-fill { height: 100%; background: #6ee7b7; border-radius: 999px; transition: width 0.3s ease; width: 11.1%; }
     main { max-width: 780px; width: 100%; margin: 18px auto 36px; padding: 0 14px; flex: 1; }
     .card { background: #ffffff; border-radius: 20px; padding: 22px 20px; box-shadow: 0 6px 24px rgba(11, 110, 53, 0.08); border: 1px solid #e5ece8; }
     .step-badge { display: inline-block; background: var(--green-light); color: var(--green-main); font-size: 0.72rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
@@ -76,7 +76,7 @@
     .sheet-tag { display: inline-block; background: #e8f5ee; color: #0B6E35; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
     .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .word-meter { font-size: 0.76rem; font-weight: 700; color: #0B6E35; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .context-ref-pill { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; color: #065f46; margin-bottom: 12px; line-height: 1.45; max-height: 155px; overflow-y: auto; }
+    .context-ref-pill { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; color: #065f46; margin-bottom: 12px; line-height: 1.45; max-height: 165px; overflow-y: auto; }
     .clarification-banner { background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 5px solid #d97706; border-radius: 12px; padding: 11px 13px; font-size: 0.82rem; color: #92400e; margin-top: 8px; line-height: 1.45; }
 
     /* Estilos especiales de portada (Diseño exacto de referencia) */
@@ -100,6 +100,23 @@
     .facade-preview-wrap img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; border: 2px solid var(--green-main); display: block; }
     .facade-remove-btn { position: absolute; top: 8px; right: 8px; background: rgba(220,38,38,0.92); color: #fff; border: none; border-radius: 999px; padding: 5px 10px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
     .cover-city-date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+
+    /* Estilos Punto 6: Sistemas de Seguridad del Puesto Inspeccionado */
+    .sec-sys-banner { background: #0B6E35; color: #ffffff; border-radius: 14px; padding: 12px 16px; text-align: center; font-weight: 800; font-size: 1.02rem; letter-spacing: 0.4px; margin-bottom: 14px; line-height: 1.3; text-transform: uppercase; }
+    .sec-sys-table-wrap { overflow-x: auto; border: 2px solid #0B6E35; border-radius: 14px; background: #ffffff; }
+    .sec-sys-table { width: 100%; border-collapse: collapse; min-width: 540px; }
+    .sec-sys-table th { background: #0B6E35; color: #ffffff; font-size: 0.85rem; font-weight: 800; padding: 11px 8px; text-align: center; border-right: 1px solid rgba(255,255,255,0.35); }
+    .sec-sys-table th:first-child { text-align: left; padding-left: 14px; }
+    .sec-sys-table th:last-child { border-right: none; }
+    .sec-sys-table td { border-top: 1.5px solid #0B6E35; border-right: 1.5px solid #0B6E35; padding: 9px 8px; vertical-align: middle; }
+    .sec-sys-table td:last-child { border-right: none; }
+    .sec-sys-name-cell { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.88rem; color: #111827; padding-left: 4px; }
+    .sec-sys-icon { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .sec-sys-qty-input { width: 78px !important; margin: 0 auto !important; display: block !important; text-align: center !important; padding: 7px 6px !important; border: 1.8px solid #0B6E35 !important; border-radius: 8px !important; font-weight: 800 !important; font-size: 0.92rem !important; background: #ffffff !important; }
+    .sec-sys-status-btn { width: 30px; height: 30px; margin: 0 auto; border: 2px solid #0B6E35; border-radius: 7px; background: #ffffff; color: #0B6E35; font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; }
+    .sec-sys-status-btn.active { background: #0B6E35; color: #ffffff; }
+    .sec-sys-dash { text-align: center; font-weight: 900; color: #0B6E35; font-size: 1.2rem; letter-spacing: 1px; }
+
     @media (max-width: 520px) {
       .cover-city-date-grid, .two-col-grid { grid-template-columns: 1fr; }
       .cover-org-text { font-size: 0.94rem; }
@@ -129,8 +146,8 @@
       </div>
       <div class="progress-area">
         <div class="progress-meta">
-          <span id="step-label">Paso 1 de 8: Diseño Especial de la Portada</span>
-          <span id="step-percent">13%</span>
+          <span id="step-label">Paso 1 de 9: Diseño Especial de la Portada</span>
+          <span id="step-percent">11%</span>
         </div>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
@@ -205,7 +222,7 @@
 
     <!-- PASO 2: HOJAS 2, 3, 4 Y 5 (MARCO INSTITUCIONAL) -->
     <section id="step-2" class="card hidden">
-      <span class="step-badge">Paso 2 de 8 • Marco Institucional (Hojas 2, 3, 4 y 5)</span>
+      <span class="step-badge">Paso 2 de 9 • Marco Institucional (Hojas 2, 3, 4 y 5)</span>
       <h2 class="card-title">MARCO INSTITUCIONAL DEL INFORME</h2>
       <p class="card-subtitle">Después de la portada (Hoja 1), cada sección ocupará una hoja independiente del documento final en letra Arial 12 pt justificada.</p>
 
@@ -243,7 +260,7 @@
 
     <!-- PASO 3: HOJA 6 (5. ENTORNO - EXACTAMENTE 1 PÁGINA EN ARIAL 12 PT JUSTIFICADO SIN REPETICIONES) -->
     <section id="step-3" class="card hidden">
-      <span class="step-badge">Paso 3 de 8 • Hoja 6 Exacta (1 Sola Página • Arial 12 pt Justificado)</span>
+      <span class="step-badge">Paso 3 de 9 • Hoja 6 Exacta (1 Sola Página • Arial 12 pt Justificado)</span>
       <h2 class="card-title">5. ENTORNO</h2>
       <p class="card-subtitle">Indique el <strong>Barrio</strong>, <strong>Comuna / Localidad</strong> y la <strong>Dirección</strong>. La IA redactará un análisis técnico sin repeticiones de palabras ni nombres, cubriendo ubicación, vías de acceso y reportes delincuenciales reales de la ciudad, el sector y lugares aledaños, ajustado exactamente a <strong>una sola página</strong>.</p>
 
@@ -283,28 +300,62 @@
 
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="goStep(2)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(4)">CONTINUAR A PUNTO 6 →</button>
+      </div>
+    </section>
+
+    <!-- PASO 4: HOJA 7 (6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO - 1 SOLA PÁGINA) -->
+    <section id="step-4" class="card hidden">
+      <span class="step-badge">Paso 4 de 9 • Hoja 7 Exacta (1 Sola Página • Arial 12 pt)</span>
+      <h2 class="card-title">6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO</h2>
+      <p class="card-subtitle">Ingrese manualmente la <strong>cantidad</strong> y marque el estado (<strong>Bueno</strong>, <strong>Regular</strong> o <strong>Malo</strong>) de cada sistema observado en el puesto. Este cuadro ocupará exactamente la <strong>Hoja 7</strong> (justo debajo de 5. Entorno y antes de los Hallazgos).</p>
+
+      <div class="sec-sys-banner">SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO</div>
+
+      <div class="sec-sys-table-wrap">
+        <table class="sec-sys-table">
+          <thead>
+            <tr>
+              <th style="width:44%;">Sistema de seguridad</th>
+              <th style="width:17%;">Cantidad</th>
+              <th style="width:13%;">Bueno</th>
+              <th style="width:13%;">Regular</th>
+              <th style="width:13%;">Malo</th>
+            </tr>
+          </thead>
+          <tbody id="sec-sys-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="form-group" style="margin-top:14px;">
+        <label for="input-secsys-otros-detalle">Detalle o especificación de "Otros" (opcional)</label>
+        <input type="text" id="input-secsys-otros-detalle" placeholder="Ej. Reflectores perimetrales, talanquera vehicular, control biométrico..." oninput="saveState()" />
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="goStep(3)">← ATRÁS</button>
         <button type="button" class="btn btn-primary" onclick="startVulnerabilityFlow()">CONTINUAR A HALLAZGOS →</button>
       </div>
     </section>
 
-    <!-- PASO 4: REGISTRO DE VULNERABILIDADES (HOJA 7 EN ADELANTE) -->
-    <section id="step-4" class="card hidden">
+    <!-- PASO 5: REGISTRO DE VULNERABILIDADES (HOJA 8 EN ADELANTE) -->
+    <section id="step-5" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
         <span class="step-badge" id="vuln-counter-badge">Hallazgo N.° 1</span>
         <span style="font-size:0.78rem; font-weight:700; color:#0B6E35;" id="vuln-substep-indicator">Bloque 1 de 4: Condición vulnerable</span>
       </div>
 
-      <!-- BLOQUE 4A: VULNERABILIDAD (MÍNIMO 80 PALABRAS) -->
+      <!-- BLOQUE 5A: VULNERABILIDAD (MÍNIMO 80 PALABRAS) -->
       <div id="substep-4a">
         <h2 class="card-title">1. Vulnerabilidad – Análisis y Descripción Técnica</h2>
-        <p class="card-subtitle">Ingrese la vulnerabilidad observada en campo. La IA analizará estrictamente lo reportado (sin inventar daños ni hechos no mencionados) y redactará una descripción técnica y argumentativa de <strong>mínimo 80 palabras</strong> explicando qué es el elemento/sistema/procedimiento, la deficiencia observada y cómo disminuye la capacidad de prevención, protección, detección o respuesta.</p>
+        <p class="card-subtitle">Ingrese la vulnerabilidad observada en campo. La IA analizará estrictamente lo reportado (sin inventar daños ni hechos no mencionados) y redactará una descripción técnica y argumentativa de <strong>mínimo 80 palabras</strong>, la cual servirá de base directa para el análisis del Riesgo y las Recomendaciones.</p>
         <div class="form-group">
           <label for="input-vuln-desc">Detalle de la condición vulnerable (Mínimo 80 palabras al generar) <span class="req">*</span></label>
-          <textarea id="input-vuln-desc" style="min-height:165px; text-align:justify;" placeholder="Ej. Cerramiento perimetral del costado norte con malla eslabonada deteriorada y oxidada / Cámaras del circuito cerrado de televisión en portería vehicular fuera de servicio / Ausencia de registro y verificación de visitantes en recepción..." onblur="autoEnhanceField('desc')" oninput="updateVulnFieldWordCount('desc')"></textarea>
+          <textarea id="input-vuln-desc" style="min-height:165px; text-align:justify;" placeholder="Ej. Cerramiento perimetral del costado norte con malla eslabonada deteriorada y oxidada / Cámaras del circuito cerrado de televisión en portería vehicular fuera de servicio / Ausencia de registro y verificación de visitantes en recepción..." onblur="autoEnhanceField('desc')" oninput="syncVulnFieldInput('desc')"></textarea>
           <div id="clarification-desc" class="clarification-banner hidden"></div>
           <div class="word-meter">
             <span id="wc-desc">0 palabras (Mínimo requerido: 80 palabras)</span>
-            <span style="color:#6b7280;">Fidelidad al hallazgo • Sin alucinación</span>
+            <span style="color:#6b7280;">Conectada con Riesgo y Recomendaciones</span>
           </div>
           <div>
             <button type="button" class="btn-ai" id="btn-ai-desc" onclick="manualEnhanceField('desc')">✨ Analizar y redactar descripción técnica (mín. 80 palabras)</button>
@@ -312,12 +363,12 @@
           </div>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="goStep(3)">← ATRÁS</button>
+          <button type="button" class="btn btn-secondary" onclick="goStep(4)">← ATRÁS</button>
           <button type="button" class="btn btn-primary" onclick="nextSubstep('4b')">CONTINUAR →</button>
         </div>
       </div>
 
-      <!-- BLOQUE 4B: EVIDENCIA FOTOGRÁFICA -->
+      <!-- BLOQUE 5B: EVIDENCIA FOTOGRÁFICA -->
       <div id="substep-4b" class="hidden">
         <h2 class="card-title">2. Evidencia Fotográfica de la Condición Vulnerable</h2>
         <p class="card-subtitle">Adjunte una o varias fotografías; se organizarán en gran tamaño inmediatamente debajo de la condición vulnerable.</p>
@@ -332,20 +383,20 @@
         </div>
       </div>
 
-      <!-- BLOQUE 4C: RIESGO – ANÁLISIS DE MATERIALIZACIÓN, IMPACTO Y DETRIMENTO (MÍNIMO 150 PALABRAS) -->
+      <!-- BLOQUE 5C: RIESGO – ANÁLISIS DE MATERIALIZACIÓN, IMPACTO Y DETRIMENTO (MÍNIMO 150 PALABRAS) -->
       <div id="substep-4c" class="hidden">
         <h2 class="card-title">3. Riesgo – Materialización, Impacto y Detrimento Patrimonial</h2>
-        <p class="card-subtitle">Análisis prospectivo conectado directamente con la vulnerabilidad descrita, detallando cómo podría materializarse una amenaza pertinente, sus impactos y el posible <strong>detrimento patrimonial</strong> (<strong>mínimo 150 palabras</strong>, letra Arial 12 pt justificada).</p>
+        <p class="card-subtitle">Análisis prospectivo conectado directamente con la vulnerabilidad descrita arriba, detallando cómo podría materializarse una amenaza pertinente, sus impactos y el posible <strong>detrimento patrimonial</strong> (<strong>mínimo 150 palabras</strong>, letra Arial 12 pt justificada).</p>
         <div id="ref-vuln-for-risk" class="context-ref-pill"></div>
         <div class="form-group">
           <label for="input-vuln-risk">Riesgo, impacto y detrimento patrimonial (Mínimo 150 palabras) <span class="req">*</span></label>
-          <textarea id="input-vuln-risk" style="min-height:210px; text-align:justify;" placeholder="La IA desarrollará el análisis prospectivo de materialización del riesgo, impactos y detrimento patrimonial a partir de la vulnerabilidad..." onblur="autoEnhanceField('risk')" oninput="updateVulnFieldWordCount('risk')"></textarea>
+          <textarea id="input-vuln-risk" style="min-height:210px; text-align:justify;" placeholder="La IA desarrollará el análisis prospectivo de materialización del riesgo, impactos y detrimento patrimonial a partir de la vulnerabilidad..." onblur="autoEnhanceField('risk')" oninput="syncVulnFieldInput('risk')"></textarea>
           <div class="word-meter">
             <span id="wc-risk">0 palabras (Mínimo requerido: 150 palabras)</span>
-            <span style="color:#6b7280;">ISO 31000:2018 • Análisis prospectivo</span>
+            <span style="color:#6b7280;">ISO 31000:2018 • Conectado a Vulnerabilidad</span>
           </div>
           <div>
-            <button type="button" class="btn-ai" id="btn-ai-risk" onclick="manualEnhanceField('risk')">✨ Generar análisis de Riesgo e Impacto (mín. 150 palabras)</button>
+            <button type="button" class="btn-ai" id="btn-ai-risk" onclick="manualEnhanceField('risk')">✨ Analizar Riesgo desde la Vulnerabilidad (mín. 150 palabras)</button>
             <button type="button" class="btn-link hidden" id="restore-risk" onclick="restoreOriginalField('risk')">Restaurar original</button>
           </div>
         </div>
@@ -355,20 +406,20 @@
         </div>
       </div>
 
-      <!-- BLOQUE 4D: RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL RIESGO (MÍNIMO 200 PALABRAS) -->
+      <!-- BLOQUE 5D: RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL RIESGO (MÍNIMO 200 PALABRAS) -->
       <div id="substep-4d" class="hidden">
         <h2 class="card-title">4. Recomendaciones – Tratamiento y Mitigación del Riesgo</h2>
-        <p class="card-subtitle">Medidas concretas (qué hacer, para qué hacerlo y cómo mitiga el riesgo) diferenciando las funciones preventivas de <strong>Cooseguridad C.T.A.</strong> de las responsabilidades del cliente/administración (<strong>mínimo 200 palabras</strong>, letra Arial 12 pt justificada).</p>
+        <p class="card-subtitle">Medidas concretas conectadas directamente con la <strong>Vulnerabilidad</strong> y el <strong>Riesgo</strong> analizados arriba, diferenciando las funciones preventivas de <strong>Cooseguridad C.T.A.</strong> de las responsabilidades del cliente/administración (<strong>mínimo 200 palabras</strong>, letra Arial 12 pt justificada).</p>
         <div id="ref-vuln-risk-for-rec" class="context-ref-pill"></div>
         <div class="form-group">
           <label for="input-vuln-rec">Recomendación técnica, preventiva y correctiva (Mínimo 200 palabras) <span class="req">*</span></label>
-          <textarea id="input-vuln-rec" style="min-height:245px; text-align:justify;" placeholder="La IA formulará las medidas concretas de tratamiento y mitigación del riesgo diferenciando roles y controles..." onblur="autoEnhanceField('rec')" oninput="updateVulnFieldWordCount('rec')"></textarea>
+          <textarea id="input-vuln-rec" style="min-height:245px; text-align:justify;" placeholder="La IA formulará las medidas concretas de tratamiento y mitigación del riesgo diferenciando roles y controles..." onblur="autoEnhanceField('rec')" oninput="syncVulnFieldInput('rec')"></textarea>
           <div class="word-meter">
             <span id="wc-rec">0 palabras (Mínimo requerido: 200 palabras)</span>
-            <span style="color:#6b7280;">Decreto Ley 356/1994 • ISO 31000:2018</span>
+            <span style="color:#6b7280;">Conectado a Vulnerabilidad y Riesgo</span>
           </div>
           <div>
-            <button type="button" class="btn-ai" id="btn-ai-rec" onclick="manualEnhanceField('rec')">✨ Generar Recomendaciones técnicas (mín. 200 palabras)</button>
+            <button type="button" class="btn-ai" id="btn-ai-rec" onclick="manualEnhanceField('rec')">✨ Generar Recomendaciones desde Vulnerabilidad y Riesgo (mín. 200 palabras)</button>
             <button type="button" class="btn-link hidden" id="restore-rec" onclick="restoreOriginalField('rec')">Restaurar original</button>
           </div>
         </div>
@@ -378,21 +429,21 @@
         </div>
       </div>
 
-      <!-- BLOQUE 4E: CONFIRMACIÓN -->
+      <!-- BLOQUE 5E: CONFIRMACIÓN -->
       <div id="substep-4e" class="hidden">
         <h2 class="card-title">¿DESEA REGISTRAR OTRA VULNERABILIDAD?</h2>
         <p class="card-subtitle">El hallazgo ha sido guardado correctamente con ortografía verificada y formato justificado.</p>
         <div id="saved-vulns-list" style="margin-bottom:16px;"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-secondary" onclick="addAnotherVulnerability()">+ CONTINUAR (Agregar otra)</button>
-          <button type="button" class="btn btn-primary" onclick="goStep(5)">TERMINAR REGISTRO →</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(6)">TERMINAR REGISTRO →</button>
         </div>
       </div>
     </section>
 
-    <!-- PASO 5: CONCLUSIÓN -->
-    <section id="step-5" class="card hidden">
-      <span class="step-badge">Paso 5 de 8 • Cierre Técnico Estático</span>
+    <!-- PASO 6: CONCLUSIÓN -->
+    <section id="step-6" class="card hidden">
+      <span class="step-badge">Paso 6 de 9 • Cierre Técnico Estático</span>
       <h2 class="card-title">CONCLUSIÓN DEL INFORME</h2>
       <p class="card-subtitle">Texto institucional estático no modificable en letra Arial 12 pt justificada que antecede a la firma del responsable.</p>
       <div class="static-doc-box">
@@ -401,13 +452,13 @@
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="backToDecision()">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(6)">CONTINUAR →</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(7)">CONTINUAR →</button>
       </div>
     </section>
 
-    <!-- PASO 6: ATENTAMENTE Y FIRMA -->
-    <section id="step-6" class="card hidden">
-      <span class="step-badge">Paso 6 de 8 • Suscripción del Informe</span>
+    <!-- PASO 7: ATENTAMENTE Y FIRMA -->
+    <section id="step-7" class="card hidden">
+      <span class="step-badge">Paso 7 de 9 • Suscripción del Informe</span>
       <h2 class="card-title">ATENTAMENTE</h2>
       <p class="card-subtitle">Ingrese su nombre completo y cargo; su firma manuscrita se generará automáticamente en letra cursiva.</p>
       <div class="form-group">
@@ -432,29 +483,29 @@
         <div id="live-printed-role" class="signature-role-label">Consultor de Seguridad • COOSEGURIDAD C.T.A.</div>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="goStep(5)">← ATRÁS</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(7)">REVISAR INFORME →</button>
+        <button type="button" class="btn btn-secondary" onclick="goStep(6)">← ATRÁS</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(8)">REVISAR INFORME →</button>
       </div>
     </section>
 
-    <!-- PASO 7: REVISIÓN GENERAL -->
-    <section id="step-7" class="card hidden">
-      <span class="step-badge">Paso 7 de 8 • Verificación</span>
+    <!-- PASO 8: REVISIÓN GENERAL -->
+    <section id="step-8" class="card hidden">
+      <span class="step-badge">Paso 8 de 9 • Verificación</span>
       <h2 class="card-title">REVISIÓN GENERAL DEL DOCUMENTO</h2>
-      <p class="card-subtitle">Verifique que todas las hojas (Portada, Introducción, Objetivos, Contexto Externo, Contexto Interno, Entorno en 1 sola página, Hallazgos en Arial 12 pt justificado, Conclusión y Firma) estén completas antes de descargar.</p>
+      <p class="card-subtitle">Verifique que todas las hojas (Portada, Introducción, Objetivos, Contexto Externo, Contexto Interno, Entorno en 1 sola página, Sistemas de Seguridad en 1 sola página, Hallazgos en Arial 12 pt justificado, Conclusión y Firma) estén completas antes de descargar.</p>
       <div id="final-review-summary" class="static-doc-box"></div>
       <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="goStep(6)">← ATRÁS</button>
+        <button type="button" class="btn btn-secondary" onclick="goStep(7)">← ATRÁS</button>
         <button type="button" class="btn btn-secondary" onclick="openPreviewModal()">👁️ VISTA PREVIA</button>
-        <button type="button" class="btn btn-primary" onclick="goStep(8)">GENERAR INFORME →</button>
+        <button type="button" class="btn btn-primary" onclick="goStep(9)">GENERAR INFORME →</button>
       </div>
     </section>
 
-    <!-- PASO 8: DESCARGA FINAL -->
-    <section id="step-8" class="card hidden">
-      <span class="step-badge">Paso 8 de 8 • Documento Finalizado</span>
+    <!-- PASO 9: DESCARGA FINAL -->
+    <section id="step-9" class="card hidden">
+      <span class="step-badge">Paso 9 de 9 • Documento Finalizado</span>
       <h2 class="card-title">INFORME LISTO PARA DESCARGAR</h2>
-      <p class="card-subtitle">Seleccione el formato en el que desea guardar el informe con la portada oficial de COOSEGURIDAD C.T.A., el punto 5. Entorno ajustado a una sola hoja y todo el contenido en letra Arial 12 pt justificada.</p>
+      <p class="card-subtitle">Seleccione el formato en el que desea guardar el informe con la portada oficial de COOSEGURIDAD C.T.A., el punto 5. Entorno y el punto 6. Sistemas de Seguridad ajustados a una sola hoja cada uno, y todo el contenido en letra Arial 12 pt justificada.</p>
       <div class="static-doc-box" style="text-align:center;">
         <p style="font-size:1rem; font-weight:800; color:#0B6E35;">✅ Informe Técnico Validado (Arial 12 pt Justificado)</p>
         <p id="pdf-filename-display" style="font-size:0.84rem; color:#374151; font-weight:600;"></p>
@@ -464,7 +515,7 @@
         <button type="button" class="btn btn-word" onclick="generateFinalWord()">📝 DESCARGAR WORD</button>
       </div>
       <div class="btn-row" style="margin-top:10px;">
-        <button type="button" class="btn btn-secondary" onclick="goStep(7)">← ATRÁS</button>
+        <button type="button" class="btn btn-secondary" onclick="goStep(8)">← ATRÁS</button>
         <button type="button" class="btn btn-secondary" onclick="generateFinalPDF('share')">📤 COMPARTIR</button>
       </div>
     </section>
@@ -479,7 +530,7 @@
       <div id="preview-document-body" style="font-family:Arial, sans-serif; font-size:12pt; line-height:1.5; color:#1f2937;"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" onclick="closePreviewModal()">CERRAR VISTA PREVIA</button>
-        <button type="button" class="btn btn-primary" onclick="closePreviewModal(); goStep(8);">IR A DESCARGAR →</button>
+        <button type="button" class="btn btn-primary" onclick="closePreviewModal(); goStep(9);">IR A DESCARGAR →</button>
       </div>
     </div>
   </div>
@@ -489,7 +540,7 @@
       <div style="text-align:center; margin-bottom:14px;">
         <div id="config-logo-slot" style="width:130px; height:122px; margin:0 auto 8px;"></div>
         <h3 style="font-size:1.1rem; font-weight:800; color:#0B6E35;">Configuración de IA y Búsqueda Web</h3>
-        <p style="font-size:0.82rem; color:#6b7280;">El sistema consulta fuentes oficiales en internet para el punto 5 (Entorno) ajustado a una sola hoja sin repeticiones de palabras ni nombres, y redacta vulnerabilidades (mín. 80 palabras), riesgos (mín. 150 palabras) y recomendaciones (mín. 200 palabras) bajo ISO 31000:2018 y Decreto Ley 356 de 1994.</p>
+        <p style="font-size:0.82rem; color:#6b7280;">El sistema consulta fuentes oficiales en internet para el punto 5 (Entorno) ajustado a una sola hoja sin repeticiones de palabras ni nombres, incluye el punto 6 (Sistemas de Seguridad) en su propia hoja y conecta directamente Vulnerabilidad (mín. 80 palabras) → Riesgo (mín. 150 palabras) → Recomendaciones (mín. 200 palabras) bajo ISO 31000:2018 y Decreto Ley 356 de 1994.</p>
       </div>
       <div class="form-group">
         <label for="input-api-key">API Key de Google Gemini (Opcional)</label>
@@ -505,7 +556,66 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const COOSEGURIDAD_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 282" width="100%" height="100%"><defs><path id="left-edge" d="M 46,214 L 132,64" /><path id="right-edge" d="M 168,64 L 254,214" /></defs><path d="M 122,22 Q 150,-14 178,22 L 288,214 Q 312,256 264,256 L 36,256 Q -12,256 12,214 Z" fill="#FFFFFF" stroke="#0B6E35" stroke-width="11" stroke-linejoin="round" /><path d="M 134,76 Q 150,52 166,76 L 234,196 Q 246,218 220,218 L 80,218 Q 54,218 66,196 Z" fill="#0B6E35" /><circle cx="150" cy="160" r="47" fill="#FFFFFF" /><g fill="#0B6E35"><polygon points="129,122 108,173 150,173" /><rect x="125" y="173" width="8" height="27" /><polygon points="171,122 150,173 192,173" /><rect x="167" y="173" width="8" height="27" /></g><text x="150" y="52" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5">DE</text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#left-edge" startOffset="50%" text-anchor="middle">COOPERATIVA</textPath></text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#right-edge" startOffset="50%" text-anchor="middle">VIGILANCIA</textPath></text><text x="150" y="246" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25.5" letter-spacing="0.6">COOSEGURIDAD C.T.A.</text></svg>`;
+    const COOSEGURIDAD_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 282" width="100%" height="100%"><defs><path id="left-edge" d="M 46,214 L 132,64" /><path id="right-edge" d="M 168,64 L 254,214" /></defs><path d="M 122,22 Q 150,-14 178,22 L 288,214 Q 312,256 264,256 L 36,256 Q -12,256 12,214 Z" fill="#FFFFFF" stroke="#0B6E35" stroke-width="11" stroke-linejoin="round" /><path d="M 134,76 Q 150,52 166,76 L 234,196 Q 246,218 220,218 L 80,218 Q 54,218 66,196 Z" fill="#0B6E35" /><circle cx="150" cy="160" r="47" fill="#FFFFFF" /><g fill="#0B6E35"><polygon points="129,122 108,173 150,173" /><rect x="125" y="173" width="8" height="27" /><polygon points="171,122 150,173 192,173" /><rect x="167" y="173" width="8" height="27" /></g><text x="150" y="52" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5">DE</text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#left-edge" startOffset="50%" text-anchor="middle">COOPERATIVA</textPath></text><text fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="23.5" letter-spacing="0.8"><textPath href="#right-edge" startOffset="50%" text-anchor="middle">VIGILANCIA</textPath></text><text x="150" y="246" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25.5" letter-spacing="0.6">COOSEGURIDAD C.T.A.</text></text></svg>`;
+
+    const SISTEMAS_SEGURIDAD_CATALOGO = [
+      {
+        id: 'cctv',
+        label: 'Cámaras de seguridad (CCTV)',
+        hasStatus: true,
+        svg: `<svg viewBox="0 0 36 36" width="28" height="28"><path d="M5 11 C5 7 31 7 31 11 L29 15 L7 15 Z" fill="#0B6E35"/><circle cx="18" cy="21" r="8" fill="#ffffff" stroke="#0B6E35" stroke-width="2.5"/><circle cx="18" cy="21" r="4" fill="#0B6E35"/><circle cx="19.5" cy="19.5" r="1.2" fill="#ffffff"/></svg>`
+      },
+      {
+        id: 'alarma',
+        label: 'Sistemas de alarma',
+        hasStatus: true,
+        svg: `<svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 3 L30 8 V17 C30 25 24.5 30.5 18 33 C11.5 30.5 6 25 6 17 V8 Z" fill="#0B6E35"/><path d="M18 10 C15 10 13 12 13 15 V19 L11 21 V22 H25 V21 L23 19 V15 C23 12 21 10 18 10 Z" fill="#ffffff"/><circle cx="18" cy="24.2" r="1.7" fill="#ffffff"/></svg>`
+      },
+      {
+        id: 'cercado',
+        label: 'Cercado eléctrico',
+        hasStatus: true,
+        svg: `<svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="7" width="2.5" height="22" fill="#0B6E35"/><rect x="14" y="7" width="2.5" height="22" fill="#0B6E35"/><line x1="3" y1="11" x2="22" y2="11" stroke="#0B6E35" stroke-width="1.8"/><line x1="3" y1="17" x2="20" y2="17" stroke="#0B6E35" stroke-width="1.8"/><line x1="3" y1="23" x2="18" y2="23" stroke="#0B6E35" stroke-width="1.8"/><polygon points="25,11 34,27 16,27" fill="#16a34a" stroke="#064e24" stroke-width="1.2"/><polygon points="25.5,15 22.5,21 25,21 24,25.5 28,19.5 25.5,19.5" fill="#ffffff"/></svg>`
+      },
+      {
+        id: 'sensores',
+        label: 'Sensores de movimiento',
+        hasStatus: true,
+        svg: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="13" cy="8" r="3" fill="#0B6E35"/><path d="M12 12 L9 19 L6 27 M12 12 L17 16 L21 15 M11 19 L16 23 L17 29" stroke="#0B6E35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M23 11 C25.5 13.5 25.5 18.5 23 21" stroke="#16a34a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M27 8 C31 12 31 20 27 24" stroke="#16a34a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'accesos',
+        label: 'Accesos',
+        hasStatus: true,
+        svg: `<svg viewBox="0 0 36 36" width="28" height="28"><rect x="7" y="5" width="16" height="26" rx="1.5" fill="#0B6E35"/><rect x="9.5" y="7.5" width="11" height="21" fill="#ffffff"/><polygon points="10,8 19,10.5 19,25.5 10,28" fill="#0B6E35"/><circle cx="17.2" cy="18" r="1.2" fill="#ffffff"/><path d="M23 18 H31 M28 15 L31.5 18 L28 21" stroke="#16a34a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 'panico',
+        label: 'Botones de pánico',
+        hasStatus: true,
+        svg: `<svg viewBox="0 0 36 36" width="28" height="28"><ellipse cx="18" cy="25" rx="12" ry="5.5" fill="#16a34a" stroke="#064e24" stroke-width="1.5"/><rect x="9" y="13" width="18" height="10" rx="4" fill="#dc2626"/><ellipse cx="18" cy="13" rx="9" ry="4" fill="#f87171"/></svg>`
+      },
+      {
+        id: 'vigilancia',
+        label: 'Vigilancia humana – Cantidad de servicios',
+        hasStatus: false,
+        svg: `<svg viewBox="0 0 36 36" width="28" height="28"><path d="M11 9 L18 6 L25 9 L23 12 H13 Z" fill="#0B6E35"/><circle cx="18" cy="15" r="4.2" fill="#0B6E35"/><path d="M8 30 C8 23.5 12 21 18 21 C24 21 28 23.5 28 30 Z" fill="#0B6E35"/><rect x="20.5" y="24.5" width="3.5" height="2.2" rx="0.5" fill="#ffffff"/></svg>`
+      },
+      {
+        id: 'otros',
+        label: 'Otros',
+        hasStatus: true,
+        svg: `<svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="10" width="28" height="16" rx="8" fill="#16a34a"/><circle cx="12" cy="18" r="2.2" fill="#ffffff"/><circle cx="18" cy="18" r="2.2" fill="#ffffff"/><circle cx="24" cy="18" r="2.2" fill="#ffffff"/></svg>`
+      }
+    ];
+
+    function defaultSistemasSeguridadState() {
+      const obj = {};
+      SISTEMAS_SEGURIDAD_CATALOGO.forEach(item => {
+        obj[item.id] = { cantidad: '', estado: '' };
+      });
+      return obj;
+    }
 
     const INTRO_PARRAFOS = [
       "La seguridad de las personas, las instalaciones, los bienes y la información constituye un aspecto fundamental para la continuidad y el adecuado desarrollo de las actividades de cualquier organización. Sin embargo, las condiciones de seguridad pueden verse afectadas por diferentes amenazas, vulnerabilidades y situaciones propias del entorno, que requieren ser identificadas y evaluadas oportunamente.",
@@ -616,7 +726,7 @@
       renderSvgLogoToPng().then(png => { cachedLogoPng = png; });
     }
 
-    const STORAGE_KEY = 'cooseguridad_informe_v10';
+    const STORAGE_KEY = 'cooseguridad_informe_v12';
     let appState = {
       currentStep: 1,
       substep: '4a',
@@ -629,8 +739,19 @@
       entornoDireccion: '',
       entornoNotas: '',
       entornoTexto: '',
+      sistemasSeguridad: defaultSistemasSeguridadState(),
+      sistemasSeguridadOtrosDetalle: '',
       vulnerabilities: [],
-      currentVuln: { desc: '', risk: '', rec: '', photos: [], orig: {}, seedTopic: '' },
+      currentVuln: {
+        desc: '',
+        risk: '',
+        rec: '',
+        photos: [],
+        orig: {},
+        seedTopic: '',
+        riskLinkedToDesc: '',
+        recLinkedToSignature: ''
+      },
       firmaNombre: '',
       firmaCargo: 'Consultor de Seguridad',
       apiKey: ''
@@ -646,12 +767,23 @@
       appState.entornoDireccion = document.getElementById('input-entorno-direccion')?.value || '';
       appState.entornoNotas = document.getElementById('input-entorno-notas')?.value || '';
       appState.entornoTexto = document.getElementById('input-entorno-texto')?.value || '';
+      appState.sistemasSeguridadOtrosDetalle = document.getElementById('input-secsys-otros-detalle')?.value || '';
+      const dEl = document.getElementById('input-vuln-desc');
+      const rEl = document.getElementById('input-vuln-risk');
+      const cEl = document.getElementById('input-vuln-rec');
+      if (dEl) appState.currentVuln.desc = dEl.value;
+      if (rEl) appState.currentVuln.risk = rEl.value;
+      if (cEl) appState.currentVuln.rec = cEl.value;
       appState.firmaNombre = document.getElementById('input-firma-nombre').value;
       appState.firmaCargo = document.getElementById('input-firma-cargo').value;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
     }
     function loadState() {
       try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) appState = { ...appState, ...JSON.parse(raw) }; } catch (e) {}
+      if (!appState.sistemasSeguridad) appState.sistemasSeguridad = defaultSistemasSeguridadState();
+      SISTEMAS_SEGURIDAD_CATALOGO.forEach(item => {
+        if (!appState.sistemasSeguridad[item.id]) appState.sistemasSeguridad[item.id] = { cantidad: '', estado: '' };
+      });
       document.getElementById('input-puesto').value = appState.puesto || '';
       document.getElementById('input-ciudad').value = appState.ciudad || '';
       document.getElementById('input-fecha').value = appState.fecha || new Date().toISOString().split('T')[0];
@@ -660,14 +792,180 @@
       document.getElementById('input-entorno-direccion').value = appState.entornoDireccion || '';
       document.getElementById('input-entorno-notas').value = appState.entornoNotas || '';
       document.getElementById('input-entorno-texto').value = appState.entornoTexto || '';
+      document.getElementById('input-secsys-otros-detalle').value = appState.sistemasSeguridadOtrosDetalle || '';
       document.getElementById('input-firma-nombre').value = appState.firmaNombre || '';
       document.getElementById('input-firma-cargo').value = appState.firmaCargo || 'Consultor de Seguridad';
       document.getElementById('input-api-key').value = appState.apiKey || '';
+      renderSistemasSeguridadTable();
       updateFechaPreview();
       updateSignaturePreview();
       updateFacadeUI();
       updateEntornoWordCount();
       renderStaticPreliminarySections();
+    }
+
+    // =========================================================================
+    // PUNTO 6: SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO (UI + HTML + PDF)
+    // =========================================================================
+    function renderSistemasSeguridadTable() {
+      const tbody = document.getElementById('sec-sys-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = SISTEMAS_SEGURIDAD_CATALOGO.map(item => {
+        const rowData = appState.sistemasSeguridad[item.id] || { cantidad: '', estado: '' };
+        const statusCells = item.hasStatus
+          ? ['Bueno', 'Regular', 'Malo'].map(st => {
+              const isSelected = rowData.estado === st;
+              return `<td><button type="button" class="sec-sys-status-btn ${isSelected ? 'active' : ''}" onclick="toggleSecSysStatus('${item.id}', '${st}')" title="${st}">${isSelected ? '✓' : ''}</button></td>`;
+            }).join('')
+          : `<td class="sec-sys-dash">—</td><td class="sec-sys-dash">—</td><td class="sec-sys-dash">—</td>`;
+
+        return `
+          <tr>
+            <td>
+              <div class="sec-sys-name-cell">
+                <span class="sec-sys-icon">${item.svg}</span>
+                <span>${item.label}</span>
+              </div>
+            </td>
+            <td>
+              <input type="text" class="sec-sys-qty-input" value="${(rowData.cantidad || '').replace(/"/g, '&quot;')}" placeholder="0" oninput="updateSecSysQty('${item.id}', this.value)" />
+            </td>
+            ${statusCells}
+          </tr>`;
+      }).join('');
+    }
+
+    function updateSecSysQty(id, val) {
+      if (!appState.sistemasSeguridad[id]) appState.sistemasSeguridad[id] = { cantidad: '', estado: '' };
+      appState.sistemasSeguridad[id].cantidad = val;
+      saveState();
+    }
+
+    function toggleSecSysStatus(id, estado) {
+      if (!appState.sistemasSeguridad[id]) appState.sistemasSeguridad[id] = { cantidad: '', estado: '' };
+      appState.sistemasSeguridad[id].estado = (appState.sistemasSeguridad[id].estado === estado) ? '' : estado;
+      renderSistemasSeguridadTable();
+      saveState();
+    }
+
+    function countFilledSistemasSeguridad() {
+      let total = 0;
+      SISTEMAS_SEGURIDAD_CATALOGO.forEach(item => {
+        const d = appState.sistemasSeguridad?.[item.id];
+        if (d && ((d.cantidad || '').trim() !== '' || (d.estado || '').trim() !== '')) total += 1;
+      });
+      return total;
+    }
+
+    function buildSistemasSeguridadHtml(isWord) {
+      const detalleOtros = (appState.sistemasSeguridadOtrosDetalle || '').trim();
+      const rowsHtml = SISTEMAS_SEGURIDAD_CATALOGO.map(item => {
+        const d = appState.sistemasSeguridad?.[item.id] || { cantidad: '', estado: '' };
+        const qtyText = (d.cantidad || '').trim();
+        const labelTxt = item.id === 'otros' && detalleOtros
+          ? `Otros (${enforceStrictSpelling(detalleOtros)})`
+          : item.label;
+
+        const boxCell = (st) => {
+          const checked = d.estado === st;
+          return `<td style="border-top:1.5px solid #0B6E35; border-right:1.5px solid #0B6E35; padding:7pt 4pt; text-align:center; vertical-align:middle; font-family:Arial, sans-serif; font-size:12pt;">
+            <span style="display:inline-block; width:18pt; height:18pt; line-height:18pt; border:1.5pt solid #0B6E35; border-radius:4pt; font-weight:bold; color:${checked ? '#ffffff' : '#0B6E35'}; background:${checked ? '#0B6E35' : '#ffffff'}; text-align:center;">${checked ? '✓' : '&nbsp;'}</span>
+          </td>`;
+        };
+
+        const statusCols = item.hasStatus
+          ? `${boxCell('Bueno')}${boxCell('Regular')}${boxCell('Malo')}`
+          : `<td style="border-top:1.5px solid #0B6E35; border-right:1.5px solid #0B6E35; padding:7pt 4pt; text-align:center; font-weight:bold; color:#0B6E35; font-family:Arial, sans-serif; font-size:12pt;">—</td>
+             <td style="border-top:1.5px solid #0B6E35; border-right:1.5px solid #0B6E35; padding:7pt 4pt; text-align:center; font-weight:bold; color:#0B6E35; font-family:Arial, sans-serif; font-size:12pt;">—</td>
+             <td style="border-top:1.5px solid #0B6E35; padding:7pt 4pt; text-align:center; font-weight:bold; color:#0B6E35; font-family:Arial, sans-serif; font-size:12pt;">—</td>`;
+
+        return `
+          <tr>
+            <td style="border-top:1.5px solid #0B6E35; border-right:1.5px solid #0B6E35; padding:7pt 10pt; font-family:Arial, sans-serif; font-size:12pt; font-weight:bold; color:#111827; text-align:left; vertical-align:middle;">
+              ${!isWord ? `<span style="display:inline-block; vertical-align:middle; margin-right:8px;">${item.svg}</span>` : ''}
+              <span style="vertical-align:middle;">${labelTxt}</span>
+            </td>
+            <td style="border-top:1.5px solid #0B6E35; border-right:1.5px solid #0B6E35; padding:7pt 6pt; text-align:center; vertical-align:middle; font-family:Arial, sans-serif; font-size:12pt;">
+              <div style="border:1.5pt solid #0B6E35; border-radius:5pt; padding:3pt 6pt; min-width:48pt; display:inline-block; font-weight:bold; color:#111827; background:#ffffff;">${qtyText || '&nbsp;'}</div>
+            </td>
+            ${statusCols}
+          </tr>`;
+      }).join('');
+
+      return `
+        <div style="background:#0B6E35; color:#ffffff; border-radius:8pt; padding:10pt 12pt; text-align:center; font-family:Arial, sans-serif; font-size:13pt; font-weight:bold; margin:8pt 0 12pt 0; letter-spacing:0.3pt;">
+          SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO
+        </div>
+        <table style="width:100%; border-collapse:collapse; border:2pt solid #0B6E35; font-family:Arial, sans-serif; font-size:12pt;">
+          <thead>
+            <tr style="background:#0B6E35; color:#ffffff;">
+              <th style="padding:8pt 10pt; text-align:left; border-right:1pt solid #ffffff; font-family:Arial, sans-serif; font-size:12pt;">Sistema de seguridad</th>
+              <th style="padding:8pt 6pt; text-align:center; border-right:1pt solid #ffffff; font-family:Arial, sans-serif; font-size:12pt; width:16%;">Cantidad</th>
+              <th style="padding:8pt 6pt; text-align:center; border-right:1pt solid #ffffff; font-family:Arial, sans-serif; font-size:12pt; width:13%;">Bueno</th>
+              <th style="padding:8pt 6pt; text-align:center; border-right:1pt solid #ffffff; font-family:Arial, sans-serif; font-size:12pt; width:13%;">Regular</th>
+              <th style="padding:8pt 6pt; text-align:center; font-family:Arial, sans-serif; font-size:12pt; width:13%;">Malo</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>`;
+    }
+
+    function drawSystemRowIconPdf(doc, id, cx, cy) {
+      doc.setDrawColor(11, 110, 53);
+      doc.setFillColor(11, 110, 53);
+      doc.setLineWidth(0.45);
+      if (id === 'cctv') {
+        doc.roundedRect(cx - 3.6, cy - 3.2, 7.2, 2.2, 0.8, 0.8, 'F');
+        doc.circle(cx, cy + 1.2, 2.6, 'S');
+        doc.circle(cx, cy + 1.2, 1.2, 'F');
+      } else if (id === 'alarma') {
+        doc.roundedRect(cx - 3.0, cy - 3.2, 6.0, 6.4, 1.5, 1.5, 'F');
+        doc.setFillColor(255, 255, 255);
+        doc.circle(cx, cy - 0.3, 1.5, 'F');
+        doc.rect(cx - 1.9, cy + 0.6, 3.8, 1.1, 'F');
+      } else if (id === 'cercado') {
+        doc.line(cx - 3.2, cy - 3.2, cx - 3.2, cy + 3.2);
+        doc.line(cx - 0.5, cy - 3.2, cx - 0.5, cy + 3.2);
+        doc.line(cx - 3.8, cy - 1.8, cx + 1.5, cy - 1.8);
+        doc.line(cx - 3.8, cy + 0.2, cx + 1.5, cy + 0.2);
+        doc.line(cx - 3.8, cy + 2.2, cx + 1.5, cy + 2.2);
+        doc.triangle(cx + 2.2, cy - 2.2, cx + 0.2, cy + 2.8, cx + 4.2, cy + 2.8, 'F');
+      } else if (id === 'sensores') {
+        doc.circle(cx - 1.8, cy - 2.4, 1.0, 'F');
+        doc.line(cx - 1.8, cy - 1.2, cx - 2.6, cy + 1.4);
+        doc.line(cx - 2.6, cy + 1.4, cx - 3.6, cy + 3.4);
+        doc.line(cx - 2.0, cy + 1.2, cx - 0.6, cy + 3.4);
+        doc.line(cx + 1.2, cy - 1.6, cx + 1.2, cy + 1.6);
+        doc.line(cx + 2.8, cy - 2.4, cx + 2.8, cy + 2.4);
+      } else if (id === 'accesos') {
+        doc.rect(cx - 3.2, cy - 3.3, 4.4, 6.6, 'S');
+        doc.rect(cx - 2.5, cy - 2.6, 3.0, 5.2, 'F');
+        doc.line(cx + 1.8, cy, cx + 4.0, cy);
+        doc.line(cx + 3.1, cy - 1.0, cx + 4.0, cy);
+        doc.line(cx + 3.1, cy + 1.0, cx + 4.0, cy);
+      } else if (id === 'panico') {
+        doc.ellipse(cx, cy + 2.0, 3.6, 1.3, 'S');
+        doc.setFillColor(220, 38, 38);
+        doc.roundedRect(cx - 2.6, cy - 1.6, 5.2, 3.2, 1.0, 1.0, 'F');
+      } else if (id === 'vigilancia') {
+        doc.circle(cx, cy - 1.6, 1.5, 'F');
+        doc.roundedRect(cx - 3.2, cy + 0.4, 6.4, 3.2, 1.2, 1.2, 'F');
+      } else {
+        doc.roundedRect(cx - 3.6, cy - 2.0, 7.2, 4.0, 2.0, 2.0, 'F');
+        doc.setFillColor(255, 255, 255);
+        doc.circle(cx - 1.7, cy, 0.55, 'F');
+        doc.circle(cx, cy, 0.55, 'F');
+        doc.circle(cx + 1.7, cy, 0.55, 'F');
+      }
+    }
+
+    function drawCheckMarkPdf(doc, cx, cy) {
+      doc.setDrawColor(255, 255, 255);
+      doc.setLineWidth(0.75);
+      doc.line(cx - 1.5, cy + 0.1, cx - 0.3, cy + 1.4);
+      doc.line(cx - 0.3, cy + 1.4, cx + 1.8, cy - 1.3);
     }
 
     function handleFacadeUpload(event) {
@@ -717,11 +1015,12 @@
       1: 'Diseño Especial de la Portada',
       2: 'Introducción, Objetivos, Contexto Externo e Interno',
       3: '5. Entorno (1 Sola Página • Sin Repeticiones)',
-      4: 'Registro de Vulnerabilidades',
-      5: 'Conclusión',
-      6: 'Atentamente y Firma',
-      7: 'Revisión Final',
-      8: 'Descarga Word / PDF'
+      4: '6. Sistemas de Seguridad del Puesto Inspeccionado (1 Página)',
+      5: 'Registro de Vulnerabilidades',
+      6: 'Conclusión',
+      7: 'Atentamente y Firma',
+      8: 'Revisión Final',
+      9: 'Descarga Word / PDF'
     };
 
     function goStep(step) {
@@ -740,15 +1039,16 @@
         if (!entTexto) { showToast('Redacte o genere con IA el análisis del punto 5. Entorno antes de continuar.'); return; }
         entEl.value = fitEntornoToSinglePage(entTexto);
         updateEntornoWordCount();
+        renderSistemasSeguridadTable();
         saveState();
       }
-      if (step === 5) { if (appState.vulnerabilities.length === 0) { showToast('Debe registrar al menos una vulnerabilidad.'); return; } }
-      if (step === 7) { if (!document.getElementById('input-firma-nombre').value.trim()) { showToast('Ingrese el nombre del responsable en Atentamente.'); return; } renderFinalReview(); }
-      if (step === 8) { const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_'); document.getElementById('pdf-filename-display').textContent = `Archivo: Analisis_Riesgos_${safeName} (.pdf / .doc)`; }
+      if (step === 6) { if (appState.vulnerabilities.length === 0) { showToast('Debe registrar al menos una vulnerabilidad.'); return; } }
+      if (step === 8) { if (!document.getElementById('input-firma-nombre').value.trim()) { showToast('Ingrese el nombre del responsable en Atentamente.'); return; } renderFinalReview(); }
+      if (step === 9) { const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_'); document.getElementById('pdf-filename-display').textContent = `Archivo: Analisis_Riesgos_${safeName} (.pdf / .doc)`; }
       appState.currentStep = step; saveState();
-      for (let i = 1; i <= 8; i++) document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
-      const pct = Math.round((step / 8) * 100);
-      document.getElementById('step-label').textContent = `Paso ${step} de 8: ${stepNames[step]}`;
+      for (let i = 1; i <= 9; i++) document.getElementById(`step-${i}`).classList.toggle('hidden', i !== step);
+      const pct = Math.round((step / 9) * 100);
+      document.getElementById('step-label').textContent = `Paso ${step} de 9: ${stepNames[step]}`;
       document.getElementById('step-percent').textContent = `${pct}%`;
       document.getElementById('progress-fill').style.width = `${pct}%`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1163,28 +1463,26 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
     }
 
     // =========================================================================
-    // MOTOR TÉCNICO ESPECIALIZADO DE VULNERABILIDAD (MÍN. 80w), RIESGO (MÍN. 150w)
-    // Y RECOMENDACIONES (MÍN. 200w) — FIDELIDAD AL HALLAZGO, SIN ALUCINACIÓN,
-    // LENGUAJE PROSPECTIVO Y NORMATIVIDAD ISO 31000:2018 + DECRETO LEY 356 DE 1994
+    // MOTOR TÉCNICO CONECTADO: VULNERABILIDAD (MÍN. 80w) → RIESGO (MÍN. 150w) → RECOMENDACIONES (MÍN. 200w)
     // =========================================================================
     const TEMAS_VULNERABILIDAD = [
       {
-        keys: ['barrera', 'perimetr', 'reja', 'malla', 'muro', 'cerramiento', 'cerco', 'pared', 'concertina', 'porton', 'portón', 'puerta'],
-        elementoNombre: 'cerramiento o barrera perimetral',
+        keys: ['barrera', 'perimetr', 'reja', 'malla', 'muro', 'cerramiento', 'cerco', 'pared', 'concertina', 'porton', 'portón', 'puerta', 'cerradura', 'chapa', 'ventana', 'vidrio'],
+        elementoNombre: 'elemento de cierre, acceso físico o barrera perimetral',
         funcion: [
-          'En el esquema de seguridad física de las instalaciones, el cerramiento perimetral constituye el primer anillo de contención y delimitación territorial, cuya función técnica es establecer una barrera física continua entre el espacio exterior y las áreas internas, disuadir aproximaciones indebidas y canalizar el tránsito exclusivamente hacia los puntos de control autorizados.',
-          'Dentro de la arquitectura de protección física, la estructura de delimitación perimetral cumple el propósito fundamental de resguardar el contorno del predio, restringir el paso libre desde el exterior y proporcionar una línea de defensa pasiva que retarde cualquier intento de traspaso no autorizado.'
+          'En el esquema de seguridad física de las instalaciones, los elementos de cierre y delimitación física cumplen la función técnica de establecer una barrera material continua entre el exterior y las áreas internas o restringidas, impedir el paso no autorizado, disuadir aproximaciones indebidas y canalizar la circulación exclusivamente hacia los puntos controlados.',
+          'Dentro de la arquitectura de protección física, la estructura de cerramiento o aseguramiento cumple el propósito fundamental de resguardar el recinto, restringir el acceso libre hacia áreas sensibles y proporcionar una línea de defensa pasiva que retarde cualquier intento de traspaso.'
         ],
         capacidad: [
-          'Esta condición disminuye directamente la capacidad de prevención y protección física del perímetro, reduce el tiempo de retardo ante una eventual aproximación externa y limita la eficacia disuasiva del esquema general de vigilancia.',
-          'Dicha debilidad compromete la integridad del primer anillo de seguridad, debilitando la función de contención pasiva y reduciendo el margen de detección temprana y respuesta oportuna frente a novedades en el lindero.'
+          'Esta condición disminuye directamente la capacidad de prevención y protección física del punto evaluado, reduce el tiempo de retardo ante una eventual aproximación externa y limita la eficacia disuasiva del esquema general de vigilancia.',
+          'Dicha debilidad compromete la integridad de la barrera física, debilitando la función de contención pasiva y reduciendo el margen de detección temprana y respuesta oportuna frente a novedades en el sector.'
         ],
         riesgos: [
-          'A partir de la debilidad descrita en la barrera perimetral, la instalación estaría expuesta a que actores externos dedicados al hurto o al vandalismo aprovechen la pérdida de continuidad física del lindero para intentar ingresar de manera clandestina sin atravesar los filtros regulares de portería. Este escenario podría materializarse especialmente durante franjas horarias de baja circulación o visibilidad reducida, facilitando el traspaso silencioso hacia zonas internas, bodegas, áreas comunes o sectores de almacenamiento. De concretarse dicha amenaza, se podría generar un detrimento patrimonial significativo derivado de la sustracción de equipos, herramientas, mercancías, vehículos o bienes pertenecientes a la organización y a sus usuarios, además de eventuales daños materiales adicionales sobre la infraestructura física. En el plano humano y operacional, una intrusión no detectada a tiempo incrementaría la posibilidad de confrontaciones directas que comprometan la integridad física de trabajadores, residentes y personal de vigilancia, ocasionando interrupciones en la continuidad de las actividades, costos imprevistos de reparación o reposición y posibles afectaciones reputacionales o reclamaciones administrativas por debilidades en la protección preventiva del recinto.',
-          'La deficiencia reportada en el elemento de delimitación perimetral facilitaría que delincuentes comunes u organizados utilicen el punto debilitado como ruta de penetración o de evasión rápida tras cometer un ilícito, eludiendo los controles establecidos en los accesos principales. La materialización de este riesgo podría ocurrir mediante el aprovechamiento de la vulnerabilidad física existente para acceder sin autorización a zonas sensibles o de parqueo. Como consecuencia, la organización enfrentaría un posible detrimento patrimonial representado en la pérdida, hurto o menoscabo de activos institucionales, insumos operativos y pertenencias de terceros bajo custodia. Adicionalmente, la exposición del perímetro podría propiciar actos de vandalismo o sabotaje contra instalaciones técnicas esenciales, afectando la normalidad operativa, generando sobrecostos financieros por atención de emergencias y comprometiendo la confianza de los usuarios y clientes respecto a las condiciones de seguridad del inmueble.'
+          'A partir de la vulnerabilidad descrita específicamente respecto a "${HALLAZGO_CORTO}", la instalación estaría expuesta a que actores externos dedicados al hurto o al vandalismo aprovechen esta pérdida de aseguramiento o continuidad física para intentar ingresar de manera clandestina sin atravesar los filtros regulares de control. Este escenario podría materializarse especialmente durante franjas horarias de baja circulación, cambios de turno o visibilidad reducida, facilitando el traspaso silencioso hacia zonas internas, oficinas, cuartos técnicos, áreas comunes o sectores de almacenamiento. De concretarse dicha amenaza, se podría generar un detrimento patrimonial significativo derivado de la sustracción de equipos, herramientas, mercancías, vehículos o bienes pertenecientes a la organización y a sus usuarios, además de eventuales daños materiales adicionales sobre la infraestructura física. En el plano humano y operacional, una intrusión no detectada a tiempo incrementaría la posibilidad de confrontaciones directas que comprometan la integridad física de trabajadores, residentes y personal de vigilancia, ocasionando interrupciones en la continuidad de las actividades, costos imprevistos de reparación o reposición y posibles afectaciones reputacionales o reclamaciones administrativas por debilidades en la protección preventiva del recinto.',
+          'La deficiencia reportada en torno a "${HALLAZGO_CORTO}" facilitaría que delincuentes comunes u organizados utilicen el punto debilitado como ruta de penetración o de evasión rápida tras cometer un ilícito, eludiendo los controles establecidos en los accesos principales. La materialización de este riesgo podría ocurrir mediante el aprovechamiento directo de la condición física observada para acceder sin autorización a zonas sensibles o de parqueo. Como consecuencia, la organización enfrentaría un posible detrimento patrimonial representado en la pérdida, hurto o menoscabo de activos institucionales, insumos operativos y pertenencias de terceros bajo custodia. Adicionalmente, la exposición del punto afectado podría propiciar actos de vandalismo o sabotaje contra instalaciones técnicas esenciales, afectando la normalidad operativa, generando sobrecostos financieros por atención de emergencias y comprometiendo la confianza de los usuarios y clientes respecto a las condiciones de seguridad del inmueble.'
         ],
         recomendaciones: [
-          'Considerando la vulnerabilidad evidenciada en el cerramiento perimetral y el riesgo de intrusión y detrimento patrimonial analizado, se recomienda a la administración o propietarios del inmueble gestionar de manera prioritaria una intervención correctiva de carácter físico orientada a restablecer la integridad estructural y la continuidad del lindero afectado. Para ello, se debe realizar una inspección técnica detallada del tramo reportado con el fin de reparar, reforzar o sustituir las secciones deterioradas utilizando materiales de adecuada resistencia mecánica, asegurando su correcto anclaje y eliminando cualquier abertura o punto débil que facilite el traspaso. Esta medida tiene como finalidad eliminar directamente la vulnerabilidad física observada y restablecer la capacidad de retardo y disuasión del primer anillo de seguridad. Complementariamente, en el ámbito administrativo y preventivo, se sugiere establecer un cronograma periódico de inspección y mantenimiento preventivo del perímetro, despejando vegetación u objetos cercanos que puedan servir de apoyo para el escalamiento, lo cual reduce la probabilidad de materialización del riesgo y evita pérdidas patrimoniales futuras. En coherencia con los lineamientos de gestión del riesgo de la norma ISO 31000:2018 y el marco del Decreto Ley 356 de 1994, corresponde al cliente aprobar y ejecutar las obras civiles o locativas requeridas, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. mantendrá funciones preventivas de observación constante durante las rondas, verificación del estado del sector y comunicación inmediata a la administración y a las autoridades competentes ante cualquier novedad, documentando el seguimiento en la minuta del servicio hasta verificar el cierre efectivo de la condición.'
+          'Considerando la vulnerabilidad evidenciada respecto a "${HALLAZGO_CORTO}" y el riesgo de intrusión, hurto y detrimento patrimonial analizado, se recomienda a la administración o propietarios del inmueble gestionar de manera prioritaria una intervención correctiva de carácter físico orientada a restablecer la integridad estructural, el cierre efectivo y la continuidad del elemento afectado. Para ello, se debe realizar una inspección técnica detallada del punto reportado con el fin de reparar, reforzar, instalar dispositivos de cierre adecuados o sustituir las secciones deterioradas utilizando materiales de adecuada resistencia mecánica, asegurando su correcto anclaje y eliminando cualquier abertura o punto débil que facilite el traspaso. Esta medida tiene como finalidad eliminar directamente la vulnerabilidad física observada y restablecer la capacidad de retardo y disuasión del esquema de seguridad. Complementariamente, en el ámbito administrativo y preventivo, se sugiere establecer un cronograma periódico de inspección y mantenimiento preventivo de cerramientos, puertas y accesos, despejando objetos cercanos que puedan facilitar la vulneración, lo cual reduce la probabilidad de materialización del riesgo y evita pérdidas patrimoniales futuras. En coherencia con los lineamientos de gestión del riesgo de la norma ISO 31000:2018 y el marco del Decreto Ley 356 de 1994, corresponde al cliente aprobar y ejecutar las obras civiles, de cerrajería o locativas requeridas, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. mantendrá funciones preventivas de observación constante durante las rondas, verificación del estado del sector y comunicación inmediata a la administración y a las autoridades competentes ante cualquier novedad, documentando el seguimiento en la minuta del servicio hasta verificar el cierre efectivo de la condición.'
         ]
       },
       {
@@ -1199,30 +1497,30 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
           'Dicha falencia tecnológica debilita el control preventivo y disuasivo del inmueble, reduciendo la visibilidad permanente sobre puntos sensibles y dificultando el seguimiento continuo de movimientos en las áreas protegidas.'
         ],
         riesgos: [
-          'La deficiencia reportada en el sistema de videovigilancia incrementaría la posibilidad de que personas externas o internas ejecuten conductas ilícitas aprovechando la ausencia de cobertura visual o de registro fílmico en el área afectada. Esta situación podría materializarse en eventos como hurto de bienes, sustracción de elementos de trabajo, daños intencionales o accesos indebidos sin que el personal de monitoreo logre advertir la novedad de manera oportuna. De concretarse este escenario, se generaría un detrimento patrimonial directo para la organización o sus usuarios debido a la pérdida o deterioro de activos sin contar con soporte audiovisual que facilite la identificación de los responsables o el esclarecimiento de los hechos. En el ámbito operacional y legal, la carencia de registro fílmico confiable dificultaría los procesos internos de verificación, las reclamaciones ante aseguradoras y la entrega de elementos materiales probatorios a las autoridades competentes, afectando la capacidad de respuesta preventiva, incrementando los costos derivados de incidentes no esclarecidos y debilitando la percepción de control y respaldo tecnológico en las instalaciones.',
-          'Ante la pérdida de operatividad o cobertura del recurso de videovigilancia descrito, el inmueble estaría expuesto a una reducción significativa en su capacidad de alerta temprana frente a intrusiones, hurtos por factor oportunidad o manipulaciones no autorizadas. La materialización de este riesgo podría presentarse cuando actores delictivos identifiquen puntos sin observación electrónica y actúen de forma encubierta en zonas comunes, accesos o áreas de almacenamiento. Como consecuencia, podría producirse un detrimento patrimonial representado en la sustracción de recursos físicos, equipos o mercancías, así como daños a la infraestructura sin trazabilidad visual. Asimismo, esta condición impactaría negativamente la gestión operativa de la seguridad al obligar a depender exclusivamente de la observación presencial intermitente, retrasando la toma de decisiones durante una emergencia y limitando la capacidad institucional para documentar y sustentar hechos ante instancias administrativas o judiciales.'
+          'La deficiencia reportada específicamente frente a "${HALLAZGO_CORTO}" incrementaría la posibilidad de que personas externas o internas ejecuten conductas ilícitas aprovechando la ausencia de cobertura visual o de registro fílmico en el área afectada. Esta situación podría materializarse en eventos como hurto de bienes, sustracción de elementos de trabajo, daños intencionales o accesos indebidos sin que el personal de monitoreo logre advertir la novedad de manera oportuna. De concretarse este escenario, se generaría un detrimento patrimonial directo para la organización o sus usuarios debido a la pérdida o deterioro de activos sin contar con soporte audiovisual que facilite la identificación de los responsables o el esclarecimiento de los hechos. En el ámbito operacional y legal, la carencia de registro fílmico confiable dificultaría los procesos internos de verificación, las reclamaciones ante aseguradoras y la entrega de elementos materiales probatorios a las autoridades competentes, afectando la capacidad de respuesta preventiva, incrementando los costos derivados de incidentes no esclarecidos y debilitando la percepción de control y respaldo tecnológico en las instalaciones.',
+          'Ante la condición evidenciada respecto a "${HALLAZGO_CORTO}", el inmueble estaría expuesto a una reducción significativa en su capacidad de alerta temprana frente a intrusiones, hurtos por factor oportunidad o manipulaciones no autorizadas. La materialización de este riesgo podría presentarse cuando actores delictivos identifiquen puntos sin observación electrónica y actúen de forma encubierta en zonas comunes, accesos o áreas de almacenamiento. Como consecuencia, podría producirse un detrimento patrimonial representado en la sustracción de recursos físicos, equipos o mercancías, así como daños a la infraestructura sin trazabilidad visual. Asimismo, esta condición impactaría negativamente la gestión operativa de la seguridad al obligar a depender exclusivamente de la observación presencial intermitente, retrasando la toma de decisiones durante una emergencia y limitando la capacidad institucional para documentar y sustentar hechos ante instancias administrativas o judiciales.'
         ],
         recomendaciones: [
-          'En atención a la vulnerabilidad identificada en el sistema de videovigilancia y al riesgo de pérdida de detección y detrimento patrimonial analizado, se recomienda a la administración o propietarios contratar soporte técnico especializado para ejecutar el diagnóstico y mantenimiento correctivo sobre los equipos o puntos afectados, restableciendo su operatividad, enfoque, transmisión y almacenamiento continuo. Esta acción tiene como propósito eliminar la brecha de supervisión electrónica y recuperar la capacidad de alerta temprana y respaldo probatorio del CCTV. De manera preventiva y tecnológica, se sugiere revisar la orientación de las cámaras existentes para minimizar ángulos muertos en el sector reportado y verificar la capacidad de almacenamiento y respaldo eléctrico del equipo grabador, asegurando la conservación íntegra de las grabaciones para reducir tanto la probabilidad de materialización del riesgo como el impacto económico ante eventuales investigaciones. En el plano administrativo, resulta conveniente implementar una lista de chequeo diaria de verificación funcional del sistema y un plan de mantenimiento preventivo periódico. De acuerdo con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, la inversión, reparación técnica y adecuación tecnológica corresponden al cliente, mientras que los guardas y operadores de Cooseguridad C.T.A. ejercerán labores de monitoreo preventivo conforme a las consignas del puesto, reportando de forma inmediata cualquier caída de señal o falla visual en la bitácora y realizando seguimiento conjunto con la administración hasta comprobar la normalización del servicio.'
+          'En atención a la vulnerabilidad identificada respecto a "${HALLAZGO_CORTO}" y al riesgo de pérdida de detección y detrimento patrimonial analizado, se recomienda a la administración o propietarios contratar soporte técnico especializado para ejecutar el diagnóstico y mantenimiento correctivo sobre los equipos o puntos afectados, restableciendo su operatividad, enfoque, transmisión y almacenamiento continuo. Esta acción tiene como propósito eliminar la brecha de supervisión electrónica y recuperar la capacidad de alerta temprana y respaldo probatorio del CCTV. De manera preventiva y tecnológica, se sugiere revisar la orientación de las cámaras existentes para minimizar ángulos muertos en el sector reportado y verificar la capacidad de almacenamiento y respaldo eléctrico del equipo grabador, asegurando la conservación íntegra de las grabaciones para reducir tanto la probabilidad de materialización del riesgo como el impacto económico ante eventuales investigaciones. En el plano administrativo, resulta conveniente implementar una lista de chequeo diaria de verificación funcional del sistema y un plan de mantenimiento preventivo periódico. De acuerdo con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, la inversión, reparación técnica y adecuación tecnológica corresponden al cliente, mientras que los guardas y operadores de Cooseguridad C.T.A. ejercerán labores de monitoreo preventivo conforme a las consignas del puesto, reportando de forma inmediata cualquier caída de señal o falla visual en la bitácora y realizando seguimiento conjunto con la administración hasta comprobar la normalización del servicio.'
         ]
       },
       {
-        keys: ['acceso', 'peatonal', 'vehicular', 'porteria', 'portería', 'ingreso', 'registro', 'visitante', 'control', 'talanquera', 'torniquete', 'minuta', 'identificacion', 'identificación'],
-        elementoNombre: 'control de acceso peatonal y/o vehicular',
+        keys: ['acceso', 'peatonal', 'vehicular', 'porteria', 'portería', 'ingreso', 'registro', 'visitante', 'control', 'talanquera', 'torniquete', 'minuta', 'identificacion', 'identificación', 'radiocomunicacion', 'comunicacion', 'radio', 'celular'],
+        elementoNombre: 'control operativo, de acceso o de comunicación',
         funcion: [
-          'Dentro del sistema integral de seguridad, el control de acceso constituye el filtro físico y procedimental encargado de verificar la identidad, validar la autorización previa y registrar el ingreso y salida de visitantes, contratistas, usuarios y vehículos, garantizando trazabilidad y restricción hacia zonas internas.',
-          'Como barrera operativa y física de primer contacto, el mecanismo de control de ingreso cumple la función de regular la circulación hacia el interior de las instalaciones, impedir el paso de personas no autorizadas y mantener control permanente sobre quién ingresa y permanece en el recinto.'
+          'Dentro del sistema integral de seguridad, los controles de acceso y medios operativos cumplen la función técnica de verificar la identidad, validar la autorización previa, registrar el ingreso y salida de personas o vehículos y asegurar la coordinación oportuna ante cualquier novedad en el servicio.',
+          'Como barrera operativa de primer contacto, el procedimiento o recurso de control evaluado cumple el propósito de regular la circulación hacia el interior de las instalaciones, impedir el paso de personas no autorizadas y mantener trazabilidad y reacción preventiva.'
         ],
         capacidad: [
-          'Esta debilidad disminuye la capacidad de prevención y control en el punto de ingreso, facilita el paso sin validación rigurosa y reduce la trazabilidad operativa necesaria para detectar y contener oportunamente a personas no autorizadas.',
-          'Dicha condición compromete la eficacia del filtro de portería o recepción, debilitando la barrera preventiva frente a ingresos indebidos y limitando la capacidad de respuesta oportuna ante novedades en los puntos de circulación.'
+          'Esta debilidad disminuye la capacidad de prevención y control en el punto operativo, facilita el paso o actuación sin validación rigurosa y reduce la trazabilidad necesaria para detectar y contener oportunamente a personas no autorizadas.',
+          'Dicha condición compromete la eficacia del filtro operativo, debilitando la barrera preventiva frente a ingresos indebidos y limitando la capacidad de respuesta oportuna ante novedades en los puntos de circulación.'
         ],
         riesgos: [
-          'La vulnerabilidad evidenciada en el control de acceso facilitaría que personas ajenas a la instalación ingresen bajo modalidades de engaño, suplantación o aprovechamiento de la ausencia de verificación, accediendo sin autorización a oficinas, áreas residenciales, bodegas o zonas de parqueo. La materialización de este riesgo podría ocurrir durante horas de alta afluencia o cambios de turno, cuando actores delictivos se hagan pasar por visitantes, domiciliarios o prestadores de servicios sin ser debidamente anunciados ni registrados. De concretarse dicha amenaza, se generaría un detrimento patrimonial significativo por el hurto de equipos electrónicos, dinero, herramientas, vehículos o pertenencias de los ocupantes, además de posibles accesos indebidos a información sensible o áreas restringidas. En el ámbito humano y legal, la falta de trazabilidad confiable sobre las personas que ingresan incrementaría la exposición de trabajadores y residentes frente a agresiones, extorsiones o estafas internas, dificultando la individualización de responsables ante las autoridades y generando posibles cuestionamientos administrativos por debilidades en los protocolos preventivos de control.',
-          'Ante la deficiencia reportada en los mecanismos o procedimientos de control de ingreso, el recinto estaría expuesto a una pérdida de dominio sobre la circulación interna, incrementando la probabilidad de intrusiones encubiertas y hurto continuado. Este escenario podría materializarse mediante el ingreso simultáneo de personas no autorizadas detrás de usuarios habituales o mediante la omisión del anuncio previo en portería. Como consecuencia, la organización y sus usuarios podrían sufrir un detrimento patrimonial derivado de la sustracción de bienes muebles, mercancías o activos institucionales, así como daños en instalaciones internas. Adicionalmente, la ausencia de registros completos afectaría la continuidad y el orden operacional, retrasando la atención de emergencias al desconocerse con exactitud el aforo y la ubicación de visitantes dentro del inmueble, y comprometiendo la confianza de la comunidad en la efectividad de los controles de seguridad.'
+          'La vulnerabilidad evidenciada específicamente en torno a "${HALLAZGO_CORTO}" facilitaría que personas ajenas a la instalación ingresen bajo modalidades de engaño, suplantación o aprovechamiento de la ausencia de verificación, accediendo sin autorización a oficinas, áreas residenciales, bodegas o zonas de parqueo. La materialización de este riesgo podría ocurrir durante horas de alta afluencia o cambios de turno, cuando actores delictivos aprovechen la falencia descrita para eludir los filtros regulares sin ser debidamente anunciados ni registrados. De concretarse dicha amenaza, se generaría un detrimento patrimonial significativo por el hurto de equipos electrónicos, dinero, herramientas, vehículos o pertenencias de los ocupantes, además de posibles accesos indebidos a información sensible o áreas restringidas. En el ámbito humano y legal, la falta de trazabilidad o reacción oportuna incrementaría la exposición de trabajadores y residentes frente a agresiones, extorsiones o estafas internas, dificultando la individualización de responsables ante las autoridades y generando posibles cuestionamientos administrativos por debilidades en los protocolos preventivos de control.',
+          'Ante la deficiencia reportada respecto a "${HALLAZGO_CORTO}", el recinto estaría expuesto a una pérdida de dominio sobre la circulación y supervisión operativa, incrementando la probabilidad de intrusiones encubiertas y hurto continuado. Este escenario podría materializarse mediante el aprovechamiento directo de la falla descrita en el puesto o punto de control. Como consecuencia, la organización y sus usuarios podrían sufrir un detrimento patrimonial derivado de la sustracción de bienes muebles, mercancías o activos institucionales, así como daños en instalaciones internas. Adicionalmente, la ausencia de controles o medios adecuados afectaría la continuidad y el orden operacional, retrasando la atención de emergencias y comprometiendo la confianza de la comunidad en la efectividad del esquema de seguridad.'
         ],
         recomendaciones: [
-          'Con base en la vulnerabilidad detectada en el control de acceso y el riesgo de intrusión, suplantación y detrimento patrimonial analizado, se recomienda a la administración o propietarios fortalecer de manera inmediata los controles físicos y procedimentales en el punto de ingreso reportado. En concreto, se debe formalizar y hacer cumplir un protocolo estricto de anuncio previo, verificación de identidad y registro obligatorio de todo visitante, contratista o domiciliario antes de autorizar su paso, complementado con el mantenimiento o adecuación de los dispositivos físicos de cierre y retención existentes para evitar el ingreso libre o por arrastre. Estas medidas buscan eliminar la debilidad en el filtro de entrada y disminuir la probabilidad de materialización del riesgo mediante trazabilidad verificable. Asimismo, en el plano administrativo, se recomienda socializar las normas de acceso con todos los usuarios internos para evitar excepciones informales y asignar escarapelas visibles que faciliten la identificación dentro del predio, mitigando así el impacto ante cualquier novedad. Conforme a la norma ISO 31000:2018 y al Decreto Ley 356 de 1994, corresponde al cliente establecer las políticas internas y suministrar los medios físicos o tecnológicos necesarios, mientras que el personal de vigilancia de Cooseguridad C.T.A. ejecutará rigurosamente las consignas preventivas de control, anuncio, registro y reporte inmediato de cualquier intento de ingreso no autorizado, verificando diariamente el cumplimiento del procedimiento mediante supervisión operativa.'
+          'Con base en la vulnerabilidad detectada respecto a "${HALLAZGO_CORTO}" y el riesgo de intrusión, suplantación y detrimento patrimonial analizado, se recomienda a la administración o propietarios junto con la supervisión operativa fortalecer de manera inmediata los controles procedimentales y operativos en el punto reportado. En concreto, se debe formalizar y hacer cumplir un protocolo estricto de anuncio previo, verificación de identidad y registro obligatorio antes de autorizar cualquier ingreso, complementado con la dotación o mantenimiento de los dispositivos físicos o de comunicación necesarios para evitar omisiones operativas. Estas medidas buscan eliminar directamente la debilidad identificada y disminuir la probabilidad de materialización del riesgo mediante trazabilidad verificable. Asimismo, en el plano administrativo, se recomienda socializar las normas de acceso con todos los usuarios internos para evitar excepciones informales y asignar identificaciones visibles dentro del predio, mitigando así el impacto ante cualquier novedad. Conforme a la norma ISO 31000:2018 y al Decreto Ley 356 de 1994, corresponde al cliente establecer las políticas internas y suministrar la infraestructura física o tecnológica requerida, mientras que Cooseguridad C.T.A. garantizará el cumplimiento de las consignas preventivas, la supervisión al personal operativo y el reporte inmediato de cualquier novedad hasta verificar la plena eficacia del control.'
         ]
       },
       {
@@ -1237,11 +1535,11 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
           'Dicha falencia lumínica debilita el control visual del sector durante la noche, generando zonas de sombra que favorecen el ocultamiento y reducen la eficacia de los recorridos preventivos.'
         ],
         riesgos: [
-          'La deficiencia reportada en la iluminación del sector incrementaría la posibilidad de que actores delictivos aprovechen la baja visibilidad nocturna para acercarse de manera sigilosa al perímetro, ocultarse cerca de accesos o parqueaderos y ejecutar conductas ilícitas sin ser advertidos oportuna y claramente por el personal de vigilancia. Este escenario podría materializarse en eventos de hurto a personas al ingresar o salir de las instalaciones, sustracción de autopartes, vehículos o bienes ubicados en áreas exteriores, así como intentos de intrusión o vandalismo sobre la infraestructura. De concretarse dicha amenaza, se produciría un detrimento patrimonial directo para la organización o sus usuarios por la pérdida o deterioro de bienes y equipos, sumado a posibles costos por daños materiales. En el plano humano y operacional, la oscuridad en zonas de tránsito también aumentaría la probabilidad de caídas, tropiezos o accidentes laborales y de visitantes, comprometiendo la integridad física de las personas, dificultando la identificación de sospechosos y exponiendo a la administración a eventuales reclamaciones por condiciones locativas inseguras.',
-          'Ante la ausencia o insuficiencia de alumbrado funcional en el punto evaluado, las instalaciones estarían expuestas a una pérdida significativa de disuasión visual durante horarios nocturnos o de escasa iluminación natural. La materialización de este riesgo podría ocurrir cuando delincuentes utilicen las zonas en penumbra como punto de observación o escondite para planear hurtos, daños a cerramientos o agresiones contra usuarios y guardas en ronda. Como consecuencia, podría generarse un detrimento patrimonial representado en la sustracción de activos institucionales o pertenencias de terceros, además de afectaciones a la continuidad de las actividades nocturnas y disminución en la calidad probatoria de las cámaras de seguridad que dependan de dicha iluminación.'
+          'La deficiencia reportada específicamente respecto a "${HALLAZGO_CORTO}" incrementaría la posibilidad de que actores delictivos aprovechen la baja visibilidad nocturna para acercarse de manera sigilosa al perímetro, ocultarse cerca de accesos o parqueaderos y ejecutar conductas ilícitas sin ser advertidos oportuna y claramente por el personal de vigilancia. Este escenario podría materializarse en eventos de hurto a personas al ingresar o salir de las instalaciones, sustracción de autopartes, vehículos o bienes ubicados en áreas exteriores, así como intentos de intrusión o vandalismo sobre la infraestructura. De concretarse dicha amenaza, se produciría un detrimento patrimonial directo para la organización o sus usuarios por la pérdida o deterioro de bienes y equipos, sumado a posibles costos por daños materiales. En el plano humano y operacional, la oscuridad en zonas de tránsito también aumentaría la probabilidad de caídas, tropiezos o accidentes laborales y de visitantes, comprometiendo la integridad física de las personas, dificultando la identificación de sospechosos y exponiendo a la administración a eventuales reclamaciones por condiciones locativas inseguras.',
+          'Ante la condición descrita en torno a "${HALLAZGO_CORTO}", las instalaciones estarían expuestas a una pérdida significativa de disuasión visual durante horarios nocturnos o de escasa iluminación natural. La materialización de este riesgo podría ocurrir cuando delincuentes utilicen las zonas en penumbra como punto de observación o escondite para planear hurtos, daños a cerramientos o agresiones contra usuarios y guardas en ronda. Como consecuencia, podría generarse un detrimento patrimonial representado en la sustracción de activos institucionales o pertenencias de terceros, además de afectaciones a la continuidad de las actividades nocturnas y disminución en la calidad probatoria de las cámaras de seguridad que dependan de dicha iluminación.'
         ],
         recomendaciones: [
-          'Considerando la vulnerabilidad evidenciada en el sistema de iluminación y los riesgos de ocultamiento, hurto, intrusión y detrimento patrimonial analizados, se recomienda a la administración o propietarios gestionar el mantenimiento eléctrico correctivo inmediato sobre el punto afectado, reparando circuitos averiados o reponiendo las luminarias y reflectores inoperantes por unidades de adecuada potencia lumínica y eficiencia energética. Esta medida tiene como finalidad eliminar directamente las zonas de penumbra y restablecer la visibilidad y disuasión nocturna en el área reportada. De forma preventiva y administrativa, se sugiere incorporar la revisión del alumbrado exterior e interior dentro del cronograma periódico de mantenimiento locativo, despejar ramas u objetos que obstruyan la proyección de luz y verificar el encendido automático en horas nocturnas, lo cual reduce la probabilidad de materialización del riesgo y mitiga tanto pérdidas patrimoniales como accidentes por baja visibilidad. Conforme a la norma ISO 31000:2018 y al Decreto Ley 356 de 1994, corresponde al cliente ejecutar las reparaciones eléctricas y la reposición de luminarias, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. mantendrá rondas preventivas con linterna de dotación, reportará en minuta cualquier luminaria apagada o intermitente y realizará seguimiento continuo junto con la administración hasta verificar la plena restitución del alumbrado.'
+          'Considerando la vulnerabilidad evidenciada respecto a "${HALLAZGO_CORTO}" y los riesgos de ocultamiento, hurto, intrusión y detrimento patrimonial analizados, se recomienda a la administración o propietarios gestionar el mantenimiento eléctrico correctivo inmediato sobre el punto afectado, reparando circuitos averiados o reponiendo las luminarias y reflectores inoperantes por unidades de adecuada potencia lumínica y eficiencia energética. Esta medida tiene como finalidad eliminar directamente las zonas de penumbra y restablecer la visibilidad y disuasión nocturna en el área reportada. De forma preventiva y administrativa, se sugiere incorporar la revisión del alumbrado exterior e interior dentro del cronograma periódico de mantenimiento locativo, despejar ramas u objetos que obstruyan la proyección de luz y verificar el encendido automático en horas nocturnas, lo cual reduce la probabilidad de materialización del riesgo y mitiga tanto pérdidas patrimoniales como accidentes por baja visibilidad. Conforme a la norma ISO 31000:2018 y al Decreto Ley 356 de 1994, corresponde al cliente ejecutar las reparaciones eléctricas y la reposición de luminarias, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. mantendrá rondas preventivas con linterna de dotación, reportará en minuta cualquier luminaria apagada o intermitente y realizará seguimiento continuo junto con la administración hasta verificar la plena restitución del alumbrado.'
         ]
       }
     ];
@@ -1257,11 +1555,11 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         'Dicha debilidad compromete la eficacia del esquema preventivo existente, generando una brecha que limita la supervisión continua y eleva la exposición del recinto frente a factores de riesgo.'
       ],
       riesgos: [
-        'A partir de la vulnerabilidad reportada y estrictamente en relación con la debilidad descrita, la instalación estaría expuesta a que actores externos o internos aprovechen dicha falencia para intentar vulnerar los controles establecidos en el sector afectado. Este escenario podría materializarse en incidentes como sustracción de bienes, accesos no autorizados, daños materiales o alteraciones en el desarrollo normal de las actividades, dependiendo de la exposición directa del punto evaluado. De concretarse esta situación, se generaría un detrimento patrimonial representado en la pérdida, deterioro o menoscabo de equipos, recursos físicos o pertenencias de la organización y de sus usuarios, además de costos imprevistos derivados de la atención de la novedad. En el ámbito humano y operacional, la persistencia de esta condición incrementaría la posibilidad de afectar la tranquilidad y seguridad de trabajadores, visitantes o residentes, interrumpir procesos internos y debilitar la eficacia disuasiva y preventiva del servicio de seguridad, pudiendo derivar en reclamaciones administrativas por ausencia de tratamiento oportuno del riesgo.',
-        'La deficiencia identificada facilitaría que, ante la presencia de una amenaza oportunista, se reduzca la capacidad de contención o alerta temprana en el punto específico evaluado. La materialización de este riesgo podría presentarse mediante el aprovechamiento directo de la condición insegura observada, desencadenando pérdidas de activos, afectaciones a la infraestructura o fallas en la trazabilidad operativa. Como consecuencia, la organización enfrentaría un posible detrimento patrimonial por reposición de bienes o reparación de daños, así como impactos operacionales y reputacionales asociados a la ocurrencia de eventos prevenibles.'
+        'A partir de la vulnerabilidad reportada específicamente respecto a "${HALLAZGO_CORTO}", la instalación estaría expuesta a que actores externos o internos aprovechen dicha falencia para intentar vulnerar los controles establecidos en el sector afectado. Este escenario podría materializarse en incidentes como sustracción de bienes, accesos no autorizados, daños materiales o alteraciones en el desarrollo normal de las actividades, dependiendo de la exposición directa del punto evaluado. De concretarse esta situación, se generaría un detrimento patrimonial representado en la pérdida, deterioro o menoscabo de equipos, recursos físicos o pertenencias de la organización y de sus usuarios, además de costos imprevistos derivados de la atención de la novedad. En el ámbito humano y operacional, la persistencia de esta condición incrementaría la posibilidad de afectar la tranquilidad y seguridad de trabajadores, visitantes o residentes, interrumpir procesos internos y debilitar la eficacia disuasiva y preventiva del servicio de seguridad, pudiendo derivar en reclamaciones administrativas por ausencia de tratamiento oportuno del riesgo.',
+        'La deficiencia identificada en torno a "${HALLAZGO_CORTO}" facilitaría que, ante la presencia de una amenaza oportunista, se reduzca la capacidad de contención o alerta temprana en el punto específico evaluado. La materialización de este riesgo podría presentarse mediante el aprovechamiento directo de la condición insegura observada, desencadenando pérdidas de activos, afectaciones a la infraestructura o fallas en la trazabilidad operativa. Como consecuencia, la organización enfrentaría un posible detrimento patrimonial por reposición de bienes o reparación de daños, así como impactos operacionales y reputacionales asociados a la ocurrencia de eventos prevenibles.'
       ],
       recomendaciones: [
-        'Teniendo en cuenta la vulnerabilidad identificada y el riesgo de materialización y detrimento patrimonial previamente analizado, se recomienda a la administración o propietarios gestionar de manera prioritaria las acciones correctivas técnicas, físicas u operativas necesarias para subsanar directamente la deficiencia observada en el punto reportado. Para ello, se debe realizar una verificación detallada de la condición actual, asignar responsables y ejecutar la reparación, ajuste o fortalecimiento del control correspondiente con el fin de eliminar la brecha existente y restablecer la capacidad de prevención y protección del área. De manera complementaria y preventiva, se sugiere incorporar este elemento dentro de las rutinas periódicas de inspección y mantenimiento, formalizar las instrucciones operativas aplicables y establecer un mecanismo de seguimiento documentado que permita comprobar la implementación y efectividad de la mejora, reduciendo así la probabilidad de ocurrencia del riesgo y evitando pérdidas o detrimentos patrimoniales. En coherencia con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, corresponde al cliente autorizar y ejecutar las adecuaciones estructurales, tecnológicas o administrativas requeridas, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. cumplirá funciones preventivas de observación, detección temprana, registro en minuta y comunicación inmediata ante cualquier novedad, efectuando seguimiento conjunto hasta verificar el cierre efectivo del hallazgo.'
+        'Teniendo en cuenta la vulnerabilidad identificada respecto a "${HALLAZGO_CORTO}" y el riesgo de materialización y detrimento patrimonial previamente analizado, se recomienda a la administración o propietarios gestionar de manera prioritaria las acciones correctivas técnicas, físicas u operativas necesarias para subsanar directamente la deficiencia observada en el punto reportado. Para ello, se debe realizar una verificación detallada de la condición actual, asignar responsables y ejecutar la reparación, ajuste o fortalecimiento del control correspondiente con el fin de eliminar la brecha existente y restablecer la capacidad de prevención y protección del área. De manera complementaria y preventiva, se sugiere incorporar este elemento dentro de las rutinas periódicas de inspección y mantenimiento, formalizar las instrucciones operativas aplicables y establecer un mecanismo de seguimiento documentado que permita comprobar la implementación y efectividad de la mejora, reduciendo así la probabilidad de ocurrencia del riesgo y evitando pérdidas o detrimentos patrimoniales. En coherencia con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, corresponde al cliente autorizar y ejecutar las adecuaciones estructurales, tecnológicas o administrativas requeridas, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. cumplirá funciones preventivas de observación, detección temprana, registro en minuta y comunicación inmediata ante cualquier novedad, efectuando seguimiento conjunto hasta verificar el cierre efectivo del hallazgo.'
       ]
     };
 
@@ -1271,6 +1569,20 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         if (tema.keys.some(k => norm.includes(k))) return tema;
       }
       return TEMA_GENERICO;
+    }
+
+    function extractHallazgoCorePhrase(vulnFullOrShort) {
+      const clean = enforceStrictSpelling(vulnFullOrShort || '').replace(/[.!?]+$/, '');
+      const matchObs = clean.match(/siguiente condición:\s*([^.]+)/i) || clean.match(/se evidenció que\s*([^.]+)/i);
+      if (matchObs && matchObs[1]) {
+        return matchObs[1].trim();
+      }
+      const words = clean.split(/\s+/).filter(Boolean);
+      if (words.length <= 24) {
+        return clean.charAt(0).toLowerCase() + clean.slice(1);
+      }
+      const firstSentence = (clean.split(/[.!?]/)[0] || clean).trim();
+      return firstSentence.charAt(0).toLowerCase() + firstSentence.slice(1);
     }
 
     function checkInputAmbiguity(rawText) {
@@ -1309,7 +1621,9 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
 
     function buildRiskFromVuln(vulnText, variantIndex) {
       const tema = detectVulnerabilityTopic(vulnText);
-      const base = tema.riesgos[variantIndex % tema.riesgos.length];
+      const hallazgoCorto = extractHallazgoCorePhrase(appState.currentVuln.seedTopic || vulnText);
+      const template = tema.riesgos[variantIndex % tema.riesgos.length];
+      const base = template.replace(/\$\{HALLAZGO_CORTO\}/g, hallazgoCorto);
       const paddings = [
         'Por lo tanto, bajo los criterios de análisis prospectivo de la gestión del riesgo, la permanencia de esta condición sin intervención oportuna mantendría elevada la exposición de las instalaciones, incrementando la posibilidad de eventos adversos con consecuencias humanas, operacionales y económicas para la organización.'
       ];
@@ -1318,11 +1632,27 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
 
     function buildRecFromVulnAndRisk(vulnText, riskText, variantIndex) {
       const tema = detectVulnerabilityTopic(`${vulnText} ${riskText}`);
-      const base = tema.recomendaciones[variantIndex % tema.recomendaciones.length];
+      const hallazgoCorto = extractHallazgoCorePhrase(appState.currentVuln.seedTopic || vulnText);
+      const template = tema.recomendaciones[variantIndex % tema.recomendaciones.length];
+      const base = template.replace(/\$\{HALLAZGO_CORTO\}/g, hallazgoCorto);
       const paddings = [
         'Finalmente, se recomienda dejar constancia documental de las acciones ejecutadas y realizar una reevaluación posterior del punto intervenido con el acompañamiento técnico de Cooseguridad C.T.A., garantizando la sostenibilidad de los controles implementados y el fortalecimiento continuo de las condiciones de protección.'
       ];
       return ensureMinimumWords(base, 205, paddings);
+    }
+
+    function syncVulnFieldInput(field) {
+      const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
+      const el = document.getElementById(map[field]);
+      if (!el) return;
+      appState.currentVuln[field] = el.value;
+      if (field === 'desc') {
+        if (countWords(el.value) < 35) {
+          appState.currentVuln.seedTopic = enforceStrictSpelling(el.value);
+        }
+      }
+      updateVulnFieldWordCount(field);
+      saveState();
     }
 
     function updateVulnFieldWordCount(field) {
@@ -1352,7 +1682,7 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
     }
 
     function startVulnerabilityFlow() {
-      goStep(4);
+      goStep(5);
       if (appState.vulnerabilities.length > 0 && !appState.currentVuln.desc) showDecisionScreen();
       else { loadCurrentVulnIntoInputs(); nextSubstep('4a'); }
     }
@@ -1370,7 +1700,7 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       renderPhotoGrid();
     }
 
-    function nextSubstep(sub) {
+    async function nextSubstep(sub) {
       if (sub === '4b') {
         const descEl = document.getElementById('input-vuln-desc');
         const rawDesc = descEl.value.trim();
@@ -1385,60 +1715,66 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         }
         clarEl.classList.add('hidden');
         if (!appState.currentVuln.orig.desc) appState.currentVuln.orig.desc = rawDesc;
-        if (!appState.currentVuln.seedTopic) appState.currentVuln.seedTopic = enforceStrictSpelling(rawDesc);
         if (countWords(rawDesc) < 80) {
-          aiVariantCounter.desc += 1;
-          descEl.value = buildProfessionalVulnerabilityText(rawDesc, aiVariantCounter.desc);
-          document.getElementById('restore-desc').classList.remove('hidden');
+          appState.currentVuln.seedTopic = enforceStrictSpelling(rawDesc);
+          await manualEnhanceField('desc');
         } else {
           descEl.value = enforceStrictSpelling(rawDesc);
+          appState.currentVuln.desc = descEl.value;
         }
-        appState.currentVuln.desc = descEl.value;
         updateVulnFieldWordCount('desc');
       }
 
       if (sub === '4c') {
+        const currentDesc = enforceStrictSpelling(document.getElementById('input-vuln-desc').value || appState.currentVuln.desc);
+        appState.currentVuln.desc = currentDesc;
         const refRisk = document.getElementById('ref-vuln-for-risk');
-        if (refRisk) refRisk.innerHTML = `<strong>1. Vulnerabilidad analizada (referencia obligatoria):</strong> ${appState.currentVuln.desc}`;
+        if (refRisk) refRisk.innerHTML = `<strong>1. Vulnerabilidad analizada (referencia obligatoria):</strong> ${currentDesc}`;
+
         const riskEl = document.getElementById('input-vuln-risk');
-        if (!riskEl.value.trim()) {
-          aiVariantCounter.risk += 1;
-          riskEl.value = buildRiskFromVuln(appState.currentVuln.desc, aiVariantCounter.risk);
-          riskEl.dataset.enhanced = 'true';
+        const vulnChanged = appState.currentVuln.riskLinkedToDesc !== currentDesc;
+        if (!riskEl.value.trim() || vulnChanged) {
+          await manualEnhanceField('risk');
+          appState.currentVuln.riskLinkedToDesc = currentDesc;
         } else {
           riskEl.value = ensureMinimumWords(riskEl.value, 150, [
             'La materialización de este escenario podría generar un detrimento patrimonial significativo y comprometer la continuidad operativa y la seguridad de las personas en las instalaciones.'
           ]);
+          appState.currentVuln.risk = riskEl.value;
         }
         updateVulnFieldWordCount('risk');
       }
 
       if (sub === '4d') {
+        const currentDesc = enforceStrictSpelling(document.getElementById('input-vuln-desc').value || appState.currentVuln.desc);
         const riskEl = document.getElementById('input-vuln-risk');
-        const risk = riskEl.value.trim();
-        if (!risk) { showToast('Indique el riesgo e impacto antes de continuar.'); return; }
-        if (countWords(risk) < 150) {
+        const currentRisk = enforceStrictSpelling(riskEl.value.trim());
+        if (!currentRisk) { showToast('Indique el riesgo e impacto antes de continuar.'); return; }
+        if (countWords(currentRisk) < 150) {
           showToast('El análisis de Riesgo debe tener mínimo 150 palabras. Puede ampliarlo o pulsar el botón de IA.');
           return;
         }
-        riskEl.value = enforceStrictSpelling(risk);
-        appState.currentVuln.risk = riskEl.value;
+        riskEl.value = currentRisk;
+        appState.currentVuln.desc = currentDesc;
+        appState.currentVuln.risk = currentRisk;
         updateVulnFieldWordCount('risk');
 
         const refRec = document.getElementById('ref-vuln-risk-for-rec');
         if (refRec) {
-          refRec.innerHTML = `<strong>1. Vulnerabilidad:</strong> ${appState.currentVuln.desc}<br><strong style="display:inline-block; margin-top:6px;">2. Riesgo e impacto:</strong> ${appState.currentVuln.risk}`;
+          refRec.innerHTML = `<strong>1. Vulnerabilidad:</strong> ${currentDesc}<br><strong style="display:inline-block; margin-top:6px;">2. Riesgo e impacto:</strong> ${currentRisk}`;
         }
 
+        const pairSignature = `${currentDesc}|||${currentRisk}`;
         const recEl = document.getElementById('input-vuln-rec');
-        if (!recEl.value.trim()) {
-          aiVariantCounter.rec += 1;
-          recEl.value = buildRecFromVulnAndRisk(appState.currentVuln.desc, appState.currentVuln.risk, aiVariantCounter.rec);
-          recEl.dataset.enhanced = 'true';
+        const upstreamChanged = appState.currentVuln.recLinkedToSignature !== pairSignature;
+        if (!recEl.value.trim() || upstreamChanged) {
+          await manualEnhanceField('rec');
+          appState.currentVuln.recLinkedToSignature = pairSignature;
         } else {
           recEl.value = ensureMinimumWords(recEl.value, 200, [
             'En coherencia con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, corresponde al cliente ejecutar las adecuaciones requeridas mientras Cooseguridad C.T.A. mantiene funciones preventivas de observación, reporte y seguimiento documentado.'
           ]);
+          appState.currentVuln.rec = recEl.value;
         }
         updateVulnFieldWordCount('rec');
       }
@@ -1467,8 +1803,8 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       }
       recEl.value = enforceStrictSpelling(rec);
       appState.currentVuln.rec = recEl.value;
-      appState.currentVuln.desc = enforceStrictSpelling(appState.currentVuln.desc);
-      appState.currentVuln.risk = enforceStrictSpelling(appState.currentVuln.risk);
+      appState.currentVuln.desc = enforceStrictSpelling(document.getElementById('input-vuln-desc').value || appState.currentVuln.desc);
+      appState.currentVuln.risk = enforceStrictSpelling(document.getElementById('input-vuln-risk').value || appState.currentVuln.risk);
 
       appState.vulnerabilities.push({
         desc: appState.currentVuln.desc,
@@ -1476,7 +1812,16 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         rec: appState.currentVuln.rec,
         photos: [...appState.currentVuln.photos]
       });
-      appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {}, seedTopic: '' };
+      appState.currentVuln = {
+        desc: '',
+        risk: '',
+        rec: '',
+        photos: [],
+        orig: {},
+        seedTopic: '',
+        riskLinkedToDesc: '',
+        recLinkedToSignature: ''
+      };
       saveState();
       showDecisionScreen();
     }
@@ -1494,7 +1839,16 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
     }
 
     function addAnotherVulnerability() {
-      appState.currentVuln = { desc: '', risk: '', rec: '', photos: [], orig: {}, seedTopic: '' };
+      appState.currentVuln = {
+        desc: '',
+        risk: '',
+        rec: '',
+        photos: [],
+        orig: {},
+        seedTopic: '',
+        riskLinkedToDesc: '',
+        recLinkedToSignature: ''
+      };
       loadCurrentVulnIntoInputs();
       nextSubstep('4a');
     }
@@ -1506,7 +1860,7 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       else showDecisionScreen();
     }
 
-    function backToDecision() { goStep(4); showDecisionScreen(); }
+    function backToDecision() { goStep(5); showDecisionScreen(); }
 
     function handlePhotoUpload(event) {
       Array.from(event.target.files || []).forEach(file => {
@@ -1567,7 +1921,7 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         }
         clarEl.classList.add('hidden');
         if (!appState.currentVuln.orig.desc) appState.currentVuln.orig.desc = ortografiaCorregida;
-        if (!appState.currentVuln.seedTopic) appState.currentVuln.seedTopic = ortografiaCorregida;
+        if (countWords(ortografiaCorregida) < 40) appState.currentVuln.seedTopic = ortografiaCorregida;
         if (el.dataset.enhanced !== 'true' && countWords(ortografiaCorregida) < 80) {
           aiVariantCounter.desc += 1;
           el.value = buildProfessionalVulnerabilityText(ortografiaCorregida, aiVariantCounter.desc);
@@ -1593,6 +1947,9 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
       const btn = document.getElementById(btnMap[field]);
       const raw = el.value.trim();
 
+      const liveDesc = enforceStrictSpelling((document.getElementById('input-vuln-desc')?.value || appState.currentVuln.desc || '').trim());
+      const liveRisk = enforceStrictSpelling((document.getElementById('input-vuln-risk')?.value || appState.currentVuln.risk || '').trim());
+
       if (field === 'desc') {
         if (!raw) {
           showToast('Ingrese primero la vulnerabilidad observada.');
@@ -1609,8 +1966,13 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
         clarEl.classList.add('hidden');
       }
 
-      if ((field === 'risk' || field === 'rec') && !appState.currentVuln.desc && !raw) {
+      if (field === 'risk' && !liveDesc) {
         showToast('Registre primero la condición vulnerable.');
+        return;
+      }
+
+      if (field === 'rec' && (!liveDesc || !liveRisk)) {
+        showToast('Complete primero la Vulnerabilidad y el Riesgo para generar las Recomendaciones.');
         return;
       }
 
@@ -1626,13 +1988,13 @@ REGLAS ESTRICTAS DE EXTENSIÓN Y ESTILO PARA EL CAPÍTULO "5. ENTORNO":
 
       aiVariantCounter[field] += 1;
       const intento = aiVariantCounter[field];
-      const temaUsuario = appState.currentVuln.seedTopic || appState.currentVuln.orig.desc || rawCorregido;
+      const temaUsuario = appState.currentVuln.seedTopic || appState.currentVuln.orig.desc || liveDesc || rawCorregido;
 
       if (btn) btn.disabled = true;
 
       if (appState.apiKey) {
         try {
-          showToast(`Redactando análisis técnico #${intento} con IA...`);
+          showToast(`Analizando cadena técnica #${intento} con IA...`);
           let prompt = '';
           if (field === 'desc') {
             prompt = `Actúa como analista senior de riesgos de vigilancia y seguridad privada de COOSEGURIDAD C.T.A. en Colombia (marco ISO 31000:2018 y Decreto Ley 356 de 1994).
@@ -1647,7 +2009,7 @@ INSTRUCCIONES OBLIGATORIAS (1. VULNERABILIDAD – ANÁLISIS Y DESCRIPCIÓN AUTOM
 - Ortografía y gramática 100% impecables en español.`;
           } else if (field === 'risk') {
             prompt = `Actúa como analista senior de riesgos de COOSEGURIDAD C.T.A. en Colombia (marco ISO 31000:2018 y Decreto Ley 356 de 1994).
-Descripción de la vulnerabilidad (referencia obligatoria): "${appState.currentVuln.desc}"
+Descripción de la vulnerabilidad (referencia obligatoria): "${liveDesc}"
 
 INSTRUCCIONES OBLIGATORIAS (2. RIESGO – ANÁLISIS DE MATERIALIZACIÓN, IMPACTO Y DETRIMENTO):
 - Redacta un análisis técnico y prospectivo de MÍNIMO 155 palabras (entre 155 y 210 palabras) sin viñetas ni copiar/pegar el texto de la vulnerabilidad.
@@ -1658,8 +2020,8 @@ INSTRUCCIONES OBLIGATORIAS (2. RIESGO – ANÁLISIS DE MATERIALIZACIÓN, IMPACTO
 - Ortografía y gramática 100% impecables en español.`;
           } else if (field === 'rec') {
             prompt = `Actúa como analista senior de riesgos de COOSEGURIDAD C.T.A. en Colombia (marco ISO 31000:2018 y Decreto Ley 356 de 1994, sin inventar artículos no verificados).
-1. Vulnerabilidad analizada: "${appState.currentVuln.desc}"
-2. Riesgo e impacto analizado: "${appState.currentVuln.risk}"
+1. Vulnerabilidad analizada: "${liveDesc}"
+2. Riesgo e impacto analizado: "${liveRisk}"
 
 INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL RIESGO):
 - Redacta recomendaciones técnicas, preventivas y correctivas de MÍNIMO 205 palabras (entre 205 y 270 palabras) en prosa técnica continua (sin viñetas ni listas).
@@ -1689,10 +2051,12 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
               finalAi = ensureMinimumWords(finalAi, 150, [
                 'De materializarse este escenario prospectivo, se produciría un detrimento patrimonial significativo por pérdida o daño de activos y afectación a la continuidad operativa.'
               ]);
+              appState.currentVuln.riskLinkedToDesc = liveDesc;
             } else if (field === 'rec') {
               finalAi = ensureMinimumWords(finalAi, 200, [
                 'En coherencia con la ISO 31000:2018 y el Decreto Ley 356 de 1994, corresponde al cliente ejecutar las adecuaciones requeridas mientras Cooseguridad C.T.A. mantiene funciones preventivas de observación, reporte y seguimiento documentado.'
               ]);
+              appState.currentVuln.recLinkedToSignature = `${liveDesc}|||${liveRisk}`;
             }
             el.value = finalAi;
             el.dataset.enhanced = 'true';
@@ -1701,7 +2065,7 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
             updateVulnFieldWordCount(field);
             saveState();
             if (btn) btn.disabled = false;
-            showToast(`Redacción técnica generada (${countWords(finalAi)} palabras)`);
+            showToast(`Análisis conectado generado (${countWords(finalAi)} palabras)`);
             return;
           }
         } catch (e) {}
@@ -1711,9 +2075,14 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
       if (field === 'desc') {
         localResult = buildProfessionalVulnerabilityText(temaUsuario, intento);
       } else if (field === 'risk') {
-        localResult = buildRiskFromVuln(appState.currentVuln.desc || temaUsuario, intento);
+        appState.currentVuln.desc = liveDesc;
+        localResult = buildRiskFromVuln(liveDesc, intento);
+        appState.currentVuln.riskLinkedToDesc = liveDesc;
       } else if (field === 'rec') {
-        localResult = buildRecFromVulnAndRisk(appState.currentVuln.desc || temaUsuario, appState.currentVuln.risk || '', intento);
+        appState.currentVuln.desc = liveDesc;
+        appState.currentVuln.risk = liveRisk;
+        localResult = buildRecFromVulnAndRisk(liveDesc, liveRisk, intento);
+        appState.currentVuln.recLinkedToSignature = `${liveDesc}|||${liveRisk}`;
       }
 
       el.value = localResult;
@@ -1723,7 +2092,7 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
       updateVulnFieldWordCount(field);
       saveState();
       if (btn) btn.disabled = false;
-      showToast(`Redacción técnica generada (${countWords(localResult)} palabras)`);
+      showToast(`Análisis conectado generado (${countWords(localResult)} palabras)`);
     }
 
     function restoreOriginalField(field) {
@@ -1752,13 +2121,15 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
 
     function renderFinalReview() {
       const entWords = countWords(appState.entornoTexto);
+      const sysCount = countFilledSistemasSeguridad();
       document.getElementById('final-review-summary').innerHTML = `
         <p><strong>Hoja 1 (Portada):</strong> ANÁLISIS DE RIESGOS — ${appState.puesto.toUpperCase()}</p>
         <p><strong>Fotografía de fachada:</strong> ${appState.facadePhoto ? '✅ Adjunta en portada' : '⚠️ Sin fotografía de fachada'}</p>
         <p><strong>Ciudad y Fecha:</strong> ${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</p>
         <p><strong>Hojas 2 a 5:</strong> 1. Introducción • 2. Objetivos • 3. Contexto Externo • 4. Contexto Interno (Arial 12 pt Justificado)</p>
         <p><strong>Hoja 6 (5. Entorno):</strong> ${appState.entornoBarrio || 'Sin barrio'} (${appState.entornoLocalidad || 'Sin localidad'}) — ${appState.entornoDireccion || 'Sin dirección'} (${entWords} palabras • 1 sola hoja exacta)</p>
-        <p><strong>Vulnerabilidades registradas:</strong> ${appState.vulnerabilities.length} (Ortografía verificada • Arial 12 pt Justificado)</p>
+        <p><strong>Hoja 7 (6. Sistemas de Seguridad):</strong> ${sysCount} de ${SISTEMAS_SEGURIDAD_CATALOGO.length} sistemas diligenciados (1 sola hoja exacta)</p>
+        <p><strong>Hoja 8 en adelante (Vulnerabilidades):</strong> ${appState.vulnerabilities.length} registradas (Ortografía verificada • Arial 12 pt Justificado)</p>
         <p><strong>Suscrito por:</strong> ${appState.firmaNombre} (${appState.firmaCargo})</p>`;
     }
 
@@ -1812,6 +2183,7 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
       const ctxIntHtml = getContextoInternoParrafos().map(p => `<p style="${pStyle}">${p}</p>`).join('');
       const entornoParrafos = fitEntornoToSinglePage(appState.entornoTexto || '').split(/\n+/).filter(Boolean);
       const entornoHtml = entornoParrafos.map(p => `<p style="${pStyle}">${p}</p>`).join('');
+      const secSysHtml = buildSistemasSeguridadHtml(false);
 
       const vulnsHtml = appState.vulnerabilities.map((v, idx) => `
         <div style="border:1px solid #d1d5db; border-left:4px solid #0B6E35; border-radius:10px; padding:14px; margin:16px 0; background:#f8faf9; font-family:Arial, sans-serif; font-size:12pt;">
@@ -1874,7 +2246,12 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
           ${entornoHtml}
         </div>
         <div class="sheet-divider" style="font-family:Arial, sans-serif; font-size:12pt;">
-          <span class="sheet-tag">HOJA 7 EN ADELANTE • ARIAL 12 PT JUSTIFICADO</span>
+          <span class="sheet-tag">HOJA 7 • 1 SOLA PÁGINA • ARIAL 12 PT</span>
+          <p style="font-weight:800; color:#0B6E35; font-family:Arial, sans-serif; font-size:12pt;">6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO</p>
+          ${secSysHtml}
+        </div>
+        <div class="sheet-divider" style="font-family:Arial, sans-serif; font-size:12pt;">
+          <span class="sheet-tag">HOJA 8 EN ADELANTE • ARIAL 12 PT JUSTIFICADO</span>
           ${vulnsHtml}
         </div>
         <p style="margin-top:18px; font-weight:800; color:#0B6E35; font-family:Arial, sans-serif; font-size:12pt;">CONCLUSIÓN</p>
@@ -1919,7 +2296,7 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
     }
 
     // =========================================================================
-    // GENERACIÓN DE PDF (HOJA 6 ENTORNO BLINDADA A 1 SOLA PÁGINA EN 12 PT JUSTIFICADO)
+    // GENERACIÓN DE PDF (HOJA 6 ENTORNO + HOJA 7 SISTEMAS DE SEGURIDAD + HOJA 8 HALLAZGOS)
     // =========================================================================
     async function generateFinalPDF(mode) {
       if (!window.jspdf) { showToast('Cargando motor PDF, intente de nuevo...'); return; }
@@ -2160,7 +2537,133 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
           }
         });
 
-        // HOJA 7 EN ADELANTE: HALLAZGOS (12 PT JUSTIFICADO)
+        // HOJA 7: 6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO (1 SOLA PÁGINA EN 12 PT)
+        doc.addPage();
+        drawInnerHeader();
+        y = 52;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.setTextColor(11, 110, 53);
+        doc.text('6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO', margin, y);
+        y += 6;
+
+        // Banner verde institucional
+        doc.setFillColor(11, 110, 53);
+        doc.roundedRect(margin, y, contentW, 14, 3, 3, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.setTextColor(255, 255, 255);
+        doc.text('SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO', pageW / 2, y + 8.8, { align: 'center' });
+        y += 17;
+
+        const c1W = contentW * 0.45;
+        const c2W = contentW * 0.16;
+        const c3W = contentW * 0.13;
+        const c4W = contentW * 0.13;
+        const c5W = contentW * 0.13;
+        const colWidths = [c1W, c2W, c3W, c4W, c5W];
+        const colStarts = [
+          margin,
+          margin + c1W,
+          margin + c1W + c2W,
+          margin + c1W + c2W + c3W,
+          margin + c1W + c2W + c3W + c4W
+        ];
+        const headerH = 11;
+        const rowH = 18.5;
+
+        // Cabecera de tabla
+        doc.setFillColor(11, 110, 53);
+        doc.rect(margin, y, contentW, headerH, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.setTextColor(255, 255, 255);
+        doc.text('Sistema de seguridad', colStarts[0] + 4, y + 7.2);
+        doc.text('Cantidad', colStarts[1] + c2W / 2, y + 7.2, { align: 'center' });
+        doc.text('Bueno', colStarts[2] + c3W / 2, y + 7.2, { align: 'center' });
+        doc.text('Regular', colStarts[3] + c4W / 2, y + 7.2, { align: 'center' });
+        doc.text('Malo', colStarts[4] + c5W / 2, y + 7.2, { align: 'center' });
+
+        doc.setDrawColor(255, 255, 255);
+        doc.setLineWidth(0.4);
+        for (let c = 1; c < 5; c++) {
+          doc.line(colStarts[c], y, colStarts[c], y + headerH);
+        }
+        y += headerH;
+
+        const detalleOtrosPdf = (appState.sistemasSeguridadOtrosDetalle || '').trim();
+        SISTEMAS_SEGURIDAD_CATALOGO.forEach(item => {
+          const d = appState.sistemasSeguridad?.[item.id] || { cantidad: '', estado: '' };
+          doc.setDrawColor(11, 110, 53);
+          doc.setLineWidth(0.5);
+          doc.rect(margin, y, contentW, rowH, 'S');
+          for (let c = 1; c < 5; c++) {
+            doc.line(colStarts[c], y, colStarts[c], y + rowH);
+          }
+
+          drawSystemRowIconPdf(doc, item.id, colStarts[0] + 6.5, y + rowH / 2);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.setTextColor(17, 24, 39);
+          const lbl = item.id === 'otros' && detalleOtrosPdf
+            ? `Otros (${enforceStrictSpelling(detalleOtrosPdf)})`
+            : item.label;
+          const wrappedLbl = doc.splitTextToSize(lbl, c1W - 15);
+          if (wrappedLbl.length === 1) {
+            doc.text(wrappedLbl[0], colStarts[0] + 13, y + rowH / 2 + 1.5);
+          } else {
+            doc.text(wrappedLbl[0], colStarts[0] + 13, y + rowH / 2 - 1.5);
+            doc.text(wrappedLbl[1], colStarts[0] + 13, y + rowH / 2 + 4.2);
+          }
+
+          // Casilla Cantidad
+          const qtyBoxW = c2W - 7;
+          const qtyBoxH = 9.5;
+          const qtyBoxX = colStarts[1] + 3.5;
+          const qtyBoxY = y + (rowH - qtyBoxH) / 2;
+          doc.setDrawColor(11, 110, 53);
+          doc.setLineWidth(0.55);
+          doc.roundedRect(qtyBoxX, qtyBoxY, qtyBoxW, qtyBoxH, 2, 2, 'S');
+          if ((d.cantidad || '').trim()) {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12);
+            doc.setTextColor(17, 24, 39);
+            doc.text(String(d.cantidad).trim(), colStarts[1] + c2W / 2, y + rowH / 2 + 1.5, { align: 'center' });
+          }
+
+          // Columnas Bueno / Regular / Malo
+          if (item.hasStatus) {
+            ['Bueno', 'Regular', 'Malo'].forEach((st, sIdx) => {
+              const colIdx = 2 + sIdx;
+              const boxSize = 7.5;
+              const bx = colStarts[colIdx] + (colWidths[colIdx] - boxSize) / 2;
+              const by = y + (rowH - boxSize) / 2;
+              const isSelected = d.estado === st;
+              doc.setDrawColor(11, 110, 53);
+              doc.setLineWidth(0.55);
+              if (isSelected) {
+                doc.setFillColor(11, 110, 53);
+                doc.roundedRect(bx, by, boxSize, boxSize, 1.5, 1.5, 'FD');
+                drawCheckMarkPdf(doc, bx + boxSize / 2, by + boxSize / 2);
+              } else {
+                doc.roundedRect(bx, by, boxSize, boxSize, 1.5, 1.5, 'S');
+              }
+            });
+          } else {
+            [2, 3, 4].forEach(colIdx => {
+              doc.setDrawColor(11, 110, 53);
+              doc.setLineWidth(0.75);
+              const cx = colStarts[colIdx] + colWidths[colIdx] / 2;
+              const cy = y + rowH / 2;
+              doc.line(cx - 3.2, cy, cx + 3.2, cy);
+            });
+          }
+
+          y += rowH;
+        });
+
+        // HOJA 8 EN ADELANTE: HALLAZGOS (12 PT JUSTIFICADO)
         doc.addPage();
         drawInnerHeader();
         y = 52;
@@ -2319,6 +2822,7 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
         const ctxWordHtml = CONTEXTO_PARRAFOS.map(p => `<p style="${pWordStyle}">${p}</p>`).join('');
         const ctxIntWordHtml = getContextoInternoParrafos().map(p => `<p style="${pWordStyle}">${p}</p>`).join('');
         const entornoWordHtml = fitEntornoToSinglePage(appState.entornoTexto || '').split(/\n+/).filter(Boolean).map(p => `<p style="${pWordStyle}">${p}</p>`).join('');
+        const secSysWordHtml = buildSistemasSeguridadHtml(true);
 
         const vulnsHtml = appState.vulnerabilities.map((v, i) => `
           <div style="border:1px solid #b7dec7; border-left:4px solid #0B6E35; padding:14px; margin-bottom:18px; background:#f8faf9; font-family:Arial, sans-serif; font-size:12pt; text-align:justify;">
@@ -2398,7 +2902,12 @@ INSTRUCCIONES OBLIGATORIAS (3. RECOMENDACIONES – TRATAMIENTO Y MITIGACIÓN DEL
           <h2 style="${h2WordStyle}">5. ENTORNO</h2>
           ${entornoWordHtml}
 
-          <!-- HOJA 7 EN ADELANTE: HALLAZGOS + CONCLUSIÓN + FIRMA (ARIAL 12 PT JUSTIFICADO) -->
+          <!-- HOJA 7: 6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO (1 SOLA PÁGINA • ARIAL 12 PT) -->
+          <br clear="all" style="page-break-before:always;" />
+          <h2 style="${h2WordStyle}">6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO</h2>
+          ${secSysWordHtml}
+
+          <!-- HOJA 8 EN ADELANTE: HALLAZGOS + CONCLUSIÓN + FIRMA (ARIAL 12 PT JUSTIFICADO) -->
           <br clear="all" style="page-break-before:always;" />
           ${vulnsHtml}
           <h2 style="${h2WordStyle} margin-top:16pt;">CONCLUSIÓN</h2>
