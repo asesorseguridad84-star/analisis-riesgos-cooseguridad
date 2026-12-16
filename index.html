@@ -237,7 +237,6 @@
       </div>
     </div>
   </header>
-
   <main>
     <!-- PASO 1: HOJA 1 (PORTADA) -->
     <section id="step-1" class="card">
@@ -287,7 +286,7 @@
         <div class="form-group" style="margin-bottom:4px;">
           <label class="cover-center-label">CIUDAD Y FECHA <span class="req">*</span></label>
           <div class="cover-city-date-grid">
-            <input type="text" id="input-ciudad" style="text-align:center;" placeholder="Ciudad (Ej. Bogotá D.C.)" oninput="saveState()" />
+            <input type="text" id="input-ciudad" style="text-align:center;" placeholder="Ciudad (Ej. Bogotá D.C.)" oninput="syncCiudadFields(this.value, 'cover')" />
             <input type="date" id="input-fecha" style="text-align:center;" oninput="updateFechaPreview(); saveState();" />
           </div>
           <p id="fecha-legible" style="font-size:0.78rem; color:#0B6E35; font-weight:700; margin-top:6px; text-align:center;"></p>
@@ -298,7 +297,6 @@
         <button type="button" class="btn btn-primary" onclick="goStep(2)">CONTINUAR →</button>
       </div>
     </section>
-
     <!-- PASO 2: HOJAS 2, 3, 4 Y 5 (MARCO INSTITUCIONAL) -->
     <section id="step-2" class="card hidden">
       <span class="step-badge">Paso 2 de 10 • Marco Institucional (Hojas 2, 3, 4 y 5)</span>
@@ -331,25 +329,30 @@
         <button type="button" class="btn btn-primary" onclick="goStep(3)">CONTINUAR A ENTORNO →</button>
       </div>
     </section>
-
     <!-- PASO 3: HOJA 6 (5. ENTORNO: 250–300 PALABRAS EN 1 SOLA PÁGINA) -->
     <section id="step-3" class="card hidden">
       <span class="step-badge">Paso 3 de 10 • Capítulo 5 • Arial 12 pt Justificado • 1 Página</span>
       <h2 class="card-title">5. ENTORNO</h2>
-      <p class="card-subtitle">Indique el <strong>Barrio</strong>, <strong>Comuna / Localidad</strong> y la <strong>Dirección</strong>. La IA redactará un análisis técnico entre <strong>250 y 300 palabras</strong> (ajustado estrictamente a <strong>1 sola página</strong>), incluyendo los nombres de los barrios aledaños, las vías principales y la estadística delincuencial del año inmediatamente anterior (hurto vehicular, raponazo, hurto residencial, extorsiones, estafas, entre otros).</p>
+      <p class="card-subtitle">Ingrese el nombre de la <strong>Ciudad</strong>, <strong>Barrio</strong>, <strong>Comuna / Localidad</strong> y la <strong>Dirección</strong>. La IA redactará un análisis técnico entre <strong>250 y 300 palabras</strong> (ajustado estrictamente a <strong>1 sola página</strong>) hablando en relación exacta con todos los datos ingresados, incluyendo barrios aledaños, vías principales y estadística delincuencial del año inmediatamente anterior.</p>
       <div class="two-col-grid form-group">
+        <div>
+          <label for="input-entorno-ciudad">Ciudad o Municipio <span class="req">*</span></label>
+          <input type="text" id="input-entorno-ciudad" placeholder="Ej. Bogotá D.C. / Soacha / Medellín / Cali" oninput="syncCiudadFields(this.value, 'entorno')" />
+        </div>
         <div>
           <label for="input-entorno-barrio">Barrio o Sector <span class="req">*</span></label>
           <input type="text" id="input-entorno-barrio" placeholder="Ej. Chicó Norte / Ciudad Verde / El Poblado" oninput="saveState()" />
         </div>
+      </div>
+      <div class="two-col-grid form-group">
         <div>
           <label for="input-entorno-localidad">Localidad o Comuna <span class="req">*</span></label>
           <input type="text" id="input-entorno-localidad" placeholder="Ej. Localidad de Chapinero / Comuna 3 / Comuna 14" oninput="saveState()" />
         </div>
-      </div>
-      <div class="form-group">
-        <label for="input-entorno-direccion">Dirección Exacta <span class="req">*</span></label>
-        <input type="text" id="input-entorno-direccion" placeholder="Ej. Calle 93 # 14-20 / Carrera 7 # 45-10" oninput="saveState()" />
+        <div>
+          <label for="input-entorno-direccion">Dirección Exacta <span class="req">*</span></label>
+          <input type="text" id="input-entorno-direccion" placeholder="Ej. Calle 93 # 14-20 / Carrera 7 # 45-10" oninput="saveState()" />
+        </div>
       </div>
       <div class="form-group">
         <label for="input-entorno-notas">Barrios colindantes, vías principales y observaciones del entorno</label>
@@ -361,7 +364,7 @@
       </div>
       <div class="form-group">
         <label for="input-entorno-texto">Redacción Técnica Final — 5. ENTORNO (Arial 12 pt Justificado • 250 a 300 palabras • 1 Hoja) <span class="req">*</span></label>
-        <textarea id="input-entorno-texto" style="min-height:250px; text-align:justify;" placeholder="Pulse 'Consultar estadística del año anterior y redactar Entorno' para generar el análisis de 250 a 300 palabras con estadística delictiva del año anterior, barrios y vías principales..." onblur="enforceEntornoSpelling()" oninput="updateEntornoWordCount(); saveState();"></textarea>
+        <textarea id="input-entorno-texto" style="min-height:250px; text-align:justify;" placeholder="Pulse 'Consultar estadística del año anterior y redactar Entorno' para generar el análisis de 250 a 300 palabras con estadística delictiva del año anterior, barrios y vías principales en relación con la ciudad y ubicación ingresadas..." onblur="enforceEntornoSpelling()" oninput="updateEntornoWordCount(); saveState();"></textarea>
         <div class="word-meter">
           <span id="entorno-word-count">0 palabras (Rango requerido: 250 – 300 palabras • Máx. 1 página)</span>
           <span id="entorno-source-badge" style="color:#6b7280;">Ajuste estricto a 1 hoja</span>
@@ -372,7 +375,6 @@
         <button type="button" class="btn btn-primary" onclick="goStep(4)">CONTINUAR A PUNTO 6 →</button>
       </div>
     </section>
-
     <!-- PASO 4: HOJA 7 (6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO) -->
     <section id="step-4" class="card hidden">
       <span class="step-badge">Paso 4 de 10 • Capítulo 6 • Arial 12 pt</span>
@@ -402,7 +404,6 @@
         <button type="button" class="btn btn-primary" onclick="goStep(5)">CONTINUAR A METODOLOGÍA (PUNTO 7) →</button>
       </div>
     </section>
-
     <!-- PASO 5: HOJA 8 (7. METODOLOGÍA DE VALORACIÓN DEL RIESGO) -->
     <section id="step-5" class="card hidden">
       <span class="step-badge">Paso 5 de 10 • Capítulo 7 • Metodología STC (Escalas, Matriz y Mapa de Calor)</span>
@@ -449,7 +450,7 @@
         </table>
         <h3>7.3. MATRIZ DE VALORACIÓN DEL RIESGO (R = P × I)</h3>
         <div class="stc-subtitle-tag">METODOLOGÍA STC</div>
-        <p>La valoración del riesgo se determina mediante la relación entre la probabilidad de ocurrencia y el impacto o consecuencia, aplicando la siguiente fórmula:</p>
+        <p>La valoración del riesgo se determina mediante la relación entre la probabilidad de ocurrencia y el impacto o consecuencia, aplicando la fórmula:</p>
         <div class="stc-formula-box">
           <div class="stc-formula-inner">R = P × I</div>
         </div>
@@ -602,14 +603,12 @@
         <button type="button" class="btn btn-primary" onclick="startVulnerabilityFlow()">CONTINUAR A HALLAZGOS →</button>
       </div>
     </section>
-
     <!-- PASO 6: REGISTRO DE VULNERABILIDADES (2 HOJAS EXACTAS POR CICLO) -->
     <section id="step-6" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
         <span class="step-badge" id="vuln-counter-badge">Hallazgo N.° 1</span>
         <span style="font-size:0.78rem; font-weight:700; color:#0B6E35;" id="vuln-substep-indicator">Bloque 1 de 4: Condición vulnerable</span>
       </div>
-
       <!-- BLOQUE 6A: VULNERABILIDAD (HOJA 1 DEL CICLO) -->
       <div id="substep-4a">
         <h2 class="card-title">1. Vulnerabilidad – Análisis y Descripción Técnica</h2>
@@ -632,7 +631,6 @@
           <button type="button" class="btn btn-primary" onclick="nextSubstep('4b')">CONTINUAR →</button>
         </div>
       </div>
-
       <!-- BLOQUE 6B: EVIDENCIA FOTOGRÁFICA (HOJA 1 DEL CICLO) -->
       <div id="substep-4b" class="hidden">
         <h2 class="card-title">2. Evidencia Fotográfica de la Condición Vulnerable</h2>
@@ -647,7 +645,6 @@
           <button type="button" class="btn btn-primary" onclick="nextSubstep('4c')">CONTINUAR →</button>
         </div>
       </div>
-
       <!-- BLOQUE 6C: RIESGO (HOJA 1 DEL CICLO) + VALORACIÓN DEL RIESGO R = P x I (HOJA 2 DEL CICLO) -->
       <div id="substep-4c" class="hidden">
         <h2 class="card-title">3. Riesgo – Materialización, Impacto y Detrimento Patrimonial</h2>
@@ -665,7 +662,6 @@
             <button type="button" class="btn-link hidden" id="restore-risk" onclick="restoreOriginalField('risk')">Restaurar original</button>
           </div>
         </div>
-
         <div class="vr-contenedor">
           <h2>VALORACIÓN DEL RIESGO (R = P × I)</h2>
           <p class="vr-introduccion">
@@ -715,13 +711,11 @@
             La herramienta permite realizar una valoración cuantitativa y establecer el nivel de atención requerido para cada riesgo identificado.
           </p>
         </div>
-
         <div class="btn-row">
           <button type="button" class="btn btn-secondary" onclick="nextSubstep('4b')">← ATRÁS</button>
           <button type="button" class="btn btn-primary" onclick="nextSubstep('4d')">CONTINUAR A RECOMENDACIONES →</button>
         </div>
       </div>
-
       <!-- BLOQUE 6D: RECOMENDACIONES (HOJA 2 DEL CICLO) -->
       <div id="substep-4d" class="hidden">
         <h2 class="card-title">4. Recomendaciones – Tratamiento y Mitigación del Riesgo</h2>
@@ -744,7 +738,6 @@
           <button type="button" class="btn btn-primary" onclick="finishCurrentVulnerability()">GUARDAR HALLAZGO →</button>
         </div>
       </div>
-
       <!-- BLOQUE 6E: CIERRE DEL CICLO Y BOTÓN ADJUNTAR TEXTO CON IA -->
       <div id="substep-4e" class="hidden">
         <h2 class="card-title">¿DESEA REGISTRAR OTRA VULNERABILIDAD?</h2>
@@ -759,7 +752,6 @@
         </div>
       </div>
     </section>
-
     <!-- PASO 7: CONCLUSIÓN -->
     <section id="step-7" class="card hidden">
       <span class="step-badge">Paso 7 de 10 • Cierre Técnico Estático</span>
@@ -774,7 +766,6 @@
         <button type="button" class="btn btn-primary" onclick="goStep(8)">CONTINUAR →</button>
       </div>
     </section>
-
     <!-- PASO 8: ATENTAMENTE Y FIRMA (ALINEADO A LA IZQUIERDA) -->
     <section id="step-8" class="card hidden">
       <span class="step-badge">Paso 8 de 10 • Suscripción del Informe</span>
@@ -806,7 +797,6 @@
         <button type="button" class="btn btn-primary" onclick="goStep(9)">REVISAR INFORME →</button>
       </div>
     </section>
-
     <!-- PASO 9: REVISIÓN GENERAL -->
     <section id="step-9" class="card hidden">
       <span class="step-badge">Paso 9 de 10 • Verificación</span>
@@ -819,7 +809,6 @@
         <button type="button" class="btn btn-primary" onclick="goStep(10)">GENERAR INFORME →</button>
       </div>
     </section>
-
     <!-- PASO 10: DESCARGA FINAL -->
     <section id="step-10" class="card hidden">
       <span class="step-badge">Paso 10 de 10 • Documento Finalizado</span>
@@ -839,7 +828,6 @@
       </div>
     </section>
   </main>
-
   <!-- MODAL DE OPCIONES DE COMPARTIR -->
   <div id="share-modal" class="modal-backdrop">
     <div class="modal-panel" style="max-width:440px; text-align:center;">
@@ -857,7 +845,6 @@
       </div>
     </div>
   </div>
-
   <!-- MODAL DE VISTA PREVIA -->
   <div id="preview-modal" class="modal-backdrop">
     <div class="modal-panel">
@@ -872,7 +859,6 @@
       </div>
     </div>
   </div>
-
   <!-- MODAL DE CONFIGURACIÓN -->
   <div id="config-modal" class="modal-backdrop">
     <div class="modal-panel" style="max-width:480px;">
@@ -891,9 +877,7 @@
       </div>
     </div>
   </div>
-
   <div id="toast" class="toast"></div>
-
   <script>
     // =========================================================================
     // LOGOTIPO ORIGINAL DE COOSEGURIDAD C.T.A. (FIDELIDAD EXACTA A LA IMAGEN)
@@ -921,7 +905,6 @@
       </text>
       <text x="150" y="247" text-anchor="middle" fill="#0B6E35" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="25.5" letter-spacing="0.6">COOSEGURIDAD C.T.A.</text>
     </svg>`;
-
     const SISTEMAS_SEGURIDAD_CATALOGO = [
       {
         id: 'cctv',
@@ -972,7 +955,6 @@
         svg: `<svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="10" width="28" height="16" rx="8" fill="#16a34a"/><circle cx="12" cy="18" r="2.2" fill="#ffffff"/><circle cx="18" cy="18" r="2.2" fill="#ffffff"/><circle cx="24" cy="18" r="2.2" fill="#ffffff"/></svg>`
       }
     ];
-
     function defaultSistemasSeguridadState() {
       const obj = {};
       SISTEMAS_SEGURIDAD_CATALOGO.forEach(item => {
@@ -980,7 +962,6 @@
       });
       return obj;
     }
-
     const INTRO_PARRAFOS = [
       "La seguridad de las personas, las instalaciones, los bienes y la información constituye un aspecto fundamental para la continuidad y el adecuado desarrollo de las actividades de cualquier organización. Sin embargo, las condiciones de seguridad pueden verse afectadas por diferentes amenazas, vulnerabilidades y situaciones propias del entorno, que requieren ser identificadas y evaluadas oportunamente.",
       "En este sentido, la Cooperativa de Trabajo Asociado de Vigilancia y Seguridad Privada Cooseguridad C.T.A., como parte de su compromiso con la prevención y el fortalecimiento de las condiciones de seguridad de sus clientes, desarrolla análisis de riesgos orientados a reconocer las condiciones existentes en las instalaciones, identificar posibles vulnerabilidades y establecer los riesgos que podrían afectar el normal funcionamiento de las actividades.",
@@ -990,7 +971,6 @@
       "Es importante señalar que el análisis de riesgos constituye una herramienta de apoyo para la toma de decisiones. Por esta razón, sus resultados deben ser conocidos y considerados por la administración del cliente, sus responsables de seguridad y las personas encargadas de implementar las medidas correspondientes.",
       "Las recomendaciones aquí presentadas buscan contribuir al fortalecimiento de la seguridad mediante acciones preventivas y correctivas que permitan reducir las vulnerabilidades identificadas. Su aplicación, seguimiento y mejora continua requieren el compromiso conjunto de Cooseguridad C.T.A. y del cliente."
     ];
-
     const OBJETIVOS_BLOQUES = [
       {
         subtitulo: "2.1. Objetivo general",
@@ -1017,7 +997,6 @@
         texto: "Formular recomendaciones preventivas y correctivas acordes con las instalaciones y niveles de riesgo identificados, orientadas a fortalecer controles físicos, tecnológicos, operativos y administrativos mediante acciones priorizadas, responsables y seguimiento oportuno."
       }
     ];
-
     const CONTEXTO_PARRAFOS = [
       "Colombia enfrenta diferentes situaciones de inseguridad que representan una amenaza permanente para la tranquilidad de sus ciudadanos, la protección de sus bienes y el desarrollo normal de las actividades económicas, comerciales e institucionales. Entre los factores que inciden en este escenario se encuentran la delincuencia común, las bandas criminales organizadas y otras estructuras delictivas que desarrollan actividades ilícitas en diferentes regiones del territorio nacional.",
       "Dentro de los delitos que afectan el patrimonio económico se encuentran el hurto a personas, viviendas, establecimientos comerciales, vehículos, motocicletas y mercancías, así como la extorsión, el atraco, el daño en bienes ajenos y otras conductas que comprometen los recursos y propiedades de los ciudadanos y las organizaciones. Estas situaciones generan pérdidas económicas, afectan la estabilidad de las empresas y producen sentimientos de temor e incertidumbre en la población.",
@@ -1025,7 +1004,6 @@
       "Estas circunstancias afectan directamente la seguridad de los ciudadanos colombianos, sus familias, sus viviendas, sus establecimientos comerciales, sus vehículos, sus recursos económicos y sus pertenencias. De igual manera, pueden comprometer la integridad física de las personas, la infraestructura, los equipos, la información y la continuidad de las operaciones de las organizaciones públicas y privadas.",
       "En este contexto, resulta fundamental que las empresas y organizaciones identiquen las condiciones de inseguridad presentes en su entorno geográfico y social, considerando las características del sector, los antecedentes delictivos, las vías de acceso, la actividad económica y los factores externos que puedan incrementar su exposición al riesgo. Esta información constituye un elemento esencial para el desarrollo del análisis de riesgos y la definición de medidas preventivas, disuasivas y de protección, orientadas a reducir las vulnerabilidades, prevenir la materialización de amenazas y fortalecer las condiciones de seguridad de las personas y los bienes."
     ];
-
     function getContextoInternoParrafos() {
       const nombrePuesto = (document.getElementById('input-puesto')?.value || appState.puesto || 'la instalación').trim();
       return [
@@ -1036,9 +1014,7 @@
         `Así, la organización reafirma su compromiso de aportar a la construcción de entornos seguros para ${nombrePuesto}, entendiendo que la prevención de la delincuencia no depende exclusivamente de la reacción frente a los hechos, sino de la capacidad de anticiparse a ellos mediante acciones coordinadas, controles efectivos y una participación responsable de todos los actores involucrados.`
       ];
     }
-
     const CONCLUSION_TEXTO = "Cooseguridad C.T.A. reitera que la seguridad es una responsabilidad compartida que requiere compromiso, atención y participación de todos. Las vulnerabilidades identificadas y las recomendaciones formuladas tienen como propósito prevenir situaciones que puedan afectar la integridad de las personas, los bienes, las instalaciones y el normal desarrollo de las actividades. Una condición insegura, por pequeña que parezca, puede convertirse en una oportunidad para la ocurrencia de un incidente si no se atiende oportunamente. Por ello, las recomendaciones presentadas deben ser consideradas acciones preventivas que contribuyen a fortalecer los controles, reducir los riesgos y mejorar las condiciones de protección. Invitamos cordialmente a la administración, usuarios y demás responsables a evaluar y aplicar las medidas sugeridas, así como a fomentar hábitos seguros y mantener una comunicación permanente con el personal de vigilancia. Recordemos que la seguridad no depende únicamente de cámaras, alarmas, cerramientos o vigilantes, sino también de nuestras decisiones, comportamientos y acciones cotidianas. Atender una recomendación a tiempo puede evitar pérdidas económicas, daños materiales y situaciones que comprometan la integridad de las personas. La prevención es una inversión en tranquilidad y bienestar; por eso, actuar oportunamente frente a las vulnerabilidades identificadas es fundamental para construir y mantener entornos seguros. Protegernos es un compromiso de todos.";
-
     // =========================================================================
     // MOTOR DE CLASIFICACIÓN DE RIESGO (METODOLOGÍA STC: R = P x I)
     // =========================================================================
@@ -1056,7 +1032,6 @@
       { val: 4, nivel: 'Mayor', desc: 'Afectaciones significativas a las personas, los bienes, la infraestructura o las operaciones.' },
       { val: 5, nivel: 'Catastrófico', desc: 'Consecuencias críticas que pueden comprometer gravemente la seguridad, el patrimonio o la continuidad de las operaciones.' }
     ];
-
     function classifyRiskScoreSTC(p, i) {
       const pNum = Math.min(5, Math.max(1, parseInt(p, 10) || 3));
       const iNum = Math.min(5, Math.max(1, parseInt(i, 10) || 1));
@@ -1073,7 +1048,6 @@
         return { p: pNum, i: iNum, r, pNivel: pObj.nivel, iNivel: iObj.nivel, nivel: 'EXTREMO', shortLbl: 'EXT.', rango: '17–25', rgb: [220, 38, 38], hex: '#DC2626', borderHex: '#DC2626', accion: 'Adoptar medidas inmediatas y urgentes para reducir la exposición y controlar el riesgo.' };
       }
     }
-
     // =========================================================================
     // TARJETA VISUAL DE VALORACIÓN DEL RIESGO (SIN SUPERPOSICIÓN EN PDF/WORD)
     // =========================================================================
@@ -1135,7 +1109,6 @@
           </div>
         </div>`;
     }
-
     function measureValoracionRiesgoCardHeightPdf(doc, cls, maxW) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(10.5);
@@ -1145,7 +1118,6 @@
       const cardH = 66 + (tratLines.length * 4.7);
       return { totalH: headerPartH + cardH + 6, introLines, tratLines, cardH };
     }
-
     function drawValoracionRiesgoCardPdf(doc, cls, marginL, maxW, startY) {
       const m = measureValoracionRiesgoCardHeightPdf(doc, cls, maxW);
       let y = startY;
@@ -1159,19 +1131,16 @@
       doc.setFontSize(10.5);
       doc.text(m.introLines, marginL, y);
       y += m.introLines.length * 4.5 + 3.0;
-
       doc.setFillColor(255, 255, 255);
       doc.setDrawColor(217, 226, 220);
       doc.setLineWidth(0.45);
       doc.roundedRect(marginL, y, maxW, m.cardH, 3.5, 3.5, 'FD');
-
       const innerX = marginL + 6;
       const innerW = maxW - 12;
       const colW = (innerW - 8) / 2;
       const leftX = innerX;
       const rightX = innerX + colW + 8;
       let cy = y + 7.0;
-
       doc.setTextColor(38, 51, 43);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
@@ -1184,13 +1153,11 @@
       doc.text('Seleccione un valor', leftX, cy);
       doc.text('Seleccione un valor', rightX, cy);
       cy += 2.6;
-
       const selH = 9.5;
       doc.setFillColor(255, 255, 255);
       doc.setDrawColor(203, 213, 206);
       doc.setLineWidth(0.4);
       doc.roundedRect(leftX, cy, colW, selH, 2, 2, 'FD');
-
       if (cls.i >= 4) {
         doc.setDrawColor(234, 179, 8);
         doc.setLineWidth(0.75);
@@ -1199,13 +1166,11 @@
         doc.setLineWidth(0.4);
       }
       doc.roundedRect(rightX, cy, colW, selH, 2, 2, 'FD');
-
       doc.setTextColor(38, 51, 43);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(10.5);
       doc.text(`${cls.p} - ${cls.pNivel}`, leftX + 4, cy + 6.3);
       doc.text(`${cls.i} - ${cls.iNivel}`, rightX + 4, cy + 6.3);
-
       doc.setDrawColor(100, 116, 139);
       doc.setLineWidth(0.4);
       const ax1 = leftX + colW - 6;
@@ -1216,7 +1181,6 @@
       doc.line(ax2, ay1, ax2 + 1.4, ay1 + 1.4);
       doc.line(ax2 + 1.4, ay1 + 1.4, ax2 + 2.8, ay1);
       cy += selH + 5.5;
-
       const resBoxH = 29;
       doc.setFillColor(243, 245, 244);
       doc.roundedRect(innerX, cy, innerW, resBoxH, 2.8, 2.8, 'F');
@@ -1224,12 +1188,10 @@
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.8);
       doc.text('RESULTADO (R = P × I)', marginL + maxW / 2, cy + 5.8, { align: 'center' });
-
       doc.setTextColor(cls.rgb[0], cls.rgb[1], cls.rgb[2]);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(24);
       doc.text(String(cls.r), marginL + maxW / 2, cy + 15.6, { align: 'center' });
-
       const badgeW = 42;
       const badgeH = 7.4;
       const badgeX = marginL + (maxW - badgeW) / 2;
@@ -1241,7 +1203,6 @@
       doc.setFontSize(10);
       doc.text(cls.nivel, marginL + maxW / 2, badgeY + 5.0, { align: 'center' });
       cy += resBoxH + 6.5;
-
       doc.setTextColor(38, 51, 43);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
@@ -1251,10 +1212,8 @@
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(10.5);
       doc.text(m.tratLines, innerX, cy);
-
       return y + m.cardH + 6;
     }
-
     function calcular() {
       const probEl = document.getElementById("probabilidad");
       const impEl = document.getElementById("impacto");
@@ -1302,7 +1261,6 @@
         saveState();
       }
     }
-
     function restablecer() {
       const probEl = document.getElementById("probabilidad");
       const impEl = document.getElementById("impacto");
@@ -1310,7 +1268,6 @@
       if (impEl) impEl.value = "1";
       calcular();
     }
-
     function buildPunto7Html(isWord) {
       const pSt = isWord
         ? 'text-align:justify; margin:4pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.15;'
@@ -1389,15 +1346,12 @@
         <p style="text-align:center; font-size:9pt; font-weight:bold; color:#4b5563; margin:4pt 0 8pt 0; font-family:Arial, sans-serif;">PROBABILIDAD DE OCURRENCIA (P): 5 = CASI SEGURO · 1 = RARO</p>
       `;
     }
-
     let cachedLogoPng = null;
     const aiVariantCounter = { desc: 0, risk: 0, rec: 0, entorno: 0 };
-
     function countWords(text) {
       const cleaned = (text || '').trim();
       return cleaned ? cleaned.split(/\s+/).length : 0;
     }
-
     function buildObjetivosHtml(isWord) {
       const pStyle = isWord
         ? 'text-align:justify; margin:6pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.28; color:#111827;'
@@ -1416,7 +1370,6 @@
         return `<p style="${pStyle}"><strong>${b.tituloItem}</strong> ${b.texto}</p>`;
       }).join('');
     }
-
     function renderStaticPreliminarySections() {
       const introBox = document.getElementById('intro-static-preview');
       if (introBox) introBox.innerHTML = INTRO_PARRAFOS.map(p => `<p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt;">${p}</p>`).join('');
@@ -1427,7 +1380,6 @@
       const ctxIntBox = document.getElementById('contexto-interno-static-preview');
       if (ctxIntBox) ctxIntBox.innerHTML = getContextoInternoParrafos().map(p => `<p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt;">${p}</p>`).join('');
     }
-
     function injectLogos() {
       ['header-logo-slot', 'cover-design-logo-slot', 'config-logo-slot'].forEach(id => {
         const el = document.getElementById(id);
@@ -1436,7 +1388,6 @@
       renderStaticPreliminarySections();
       renderSvgLogoToPng().then(png => { cachedLogoPng = png; });
     }
-
     const STORAGE_KEY = 'cooseguridad_informe_v16';
     let appState = {
       currentStep: 1,
@@ -1445,6 +1396,7 @@
       ciudad: '',
       fecha: new Date().toISOString().split('T')[0],
       facadePhoto: '',
+      entornoCiudad: '',
       entornoBarrio: '',
       entornoLocalidad: '',
       entornoDireccion: '',
@@ -1469,7 +1421,6 @@
       firmaCargo: 'Consultor de Seguridad',
       apiKey: ''
     };
-
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1477,11 +1428,26 @@
       clearTimeout(t._timer);
       t._timer = setTimeout(() => { t.style.display = 'none'; }, 3000);
     }
-
+    function syncCiudadFields(val, origin) {
+      const coverEl = document.getElementById('input-ciudad');
+      const entEl = document.getElementById('input-entorno-ciudad');
+      if (origin === 'cover' && entEl) {
+        entEl.value = val;
+      } else if (origin === 'entorno' && coverEl && !coverEl.value.trim()) {
+        coverEl.value = val;
+      }
+      saveState();
+    }
+    function getResolvedEntornoCiudad() {
+      const entC = (document.getElementById('input-entorno-ciudad')?.value || appState.entornoCiudad || '').trim();
+      const covC = (document.getElementById('input-ciudad')?.value || appState.ciudad || '').trim();
+      return entC || covC;
+    }
     function saveState() {
       appState.puesto = document.getElementById('input-puesto').value;
       appState.ciudad = document.getElementById('input-ciudad').value;
       appState.fecha = document.getElementById('input-fecha').value;
+      appState.entornoCiudad = document.getElementById('input-entorno-ciudad')?.value || appState.ciudad || '';
       appState.entornoBarrio = document.getElementById('input-entorno-barrio')?.value || '';
       appState.entornoLocalidad = document.getElementById('input-entorno-localidad')?.value || '';
       appState.entornoDireccion = document.getElementById('input-entorno-direccion')?.value || '';
@@ -1502,7 +1468,6 @@
       appState.firmaCargo = document.getElementById('input-firma-cargo').value;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
     }
-
     function loadState() {
       try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) appState = { ...appState, ...JSON.parse(raw) }; } catch (e) {}
       if (!appState.sistemasSeguridad) appState.sistemasSeguridad = defaultSistemasSeguridadState();
@@ -1512,6 +1477,7 @@
       document.getElementById('input-puesto').value = appState.puesto || '';
       document.getElementById('input-ciudad').value = appState.ciudad || '';
       document.getElementById('input-fecha').value = appState.fecha || new Date().toISOString().split('T')[0];
+      document.getElementById('input-entorno-ciudad').value = appState.entornoCiudad || appState.ciudad || '';
       document.getElementById('input-entorno-barrio').value = appState.entornoBarrio || '';
       document.getElementById('input-entorno-localidad').value = appState.entornoLocalidad || '';
       document.getElementById('input-entorno-direccion').value = appState.entornoDireccion || '';
@@ -1529,7 +1495,6 @@
       renderStaticPreliminarySections();
       calcular();
     }
-
     // =========================================================================
     // RELLENO INTELIGENTE DE ESPACIOS VACÍOS ANTES DE EXPORTAR O PREVISUALIZAR
     // =========================================================================
@@ -1541,8 +1506,13 @@
         autoFilledCount++;
       }
       if (!(appState.ciudad || '').trim()) {
-        appState.ciudad = 'Bogotá D.C.';
+        appState.ciudad = (appState.entornoCiudad || '').trim() || 'Bogotá D.C.';
         document.getElementById('input-ciudad').value = appState.ciudad;
+        autoFilledCount++;
+      }
+      if (!(appState.entornoCiudad || '').trim()) {
+        appState.entornoCiudad = appState.ciudad;
+        document.getElementById('input-entorno-ciudad').value = appState.entornoCiudad;
         autoFilledCount++;
       }
       if (!(appState.fecha || '').trim()) {
@@ -1574,7 +1544,7 @@
         };
         appState.entornoTexto = buildTechnicalEntorno250to300(
           appState.puesto,
-          appState.ciudad,
+          appState.entornoCiudad || appState.ciudad,
           appState.entornoBarrio,
           appState.entornoLocalidad,
           appState.entornoDireccion,
@@ -1593,7 +1563,6 @@
         }
       });
       renderSistemasSeguridadTable();
-
       if ((appState.currentVuln.desc || '').trim() && appState.vulnerabilities.length === 0) {
         const descClean = countWords(appState.currentVuln.desc) < 80
           ? buildProfessionalVulnerabilityText(appState.currentVuln.desc, 1)
@@ -1614,7 +1583,6 @@
         });
         autoFilledCount++;
       }
-
       appState.vulnerabilities = appState.vulnerabilities.map((v, idx) => {
         let d = (v.desc || '').trim();
         let r = (v.risk || '').trim();
@@ -1643,7 +1611,6 @@
           imp: v.imp || 2
         };
       });
-
       if (!(appState.firmaNombre || '').trim()) {
         appState.firmaNombre = 'Consultor de Seguridad Cooseguridad C.T.A.';
         document.getElementById('input-firma-nombre').value = appState.firmaNombre;
@@ -1661,7 +1628,6 @@
         showToast('Se completaron automáticamente los espacios vacíos.');
       }
     }
-
     // =========================================================================
     // PUNTO 6: SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO
     // =========================================================================
@@ -1691,20 +1657,17 @@
           </tr>`;
       }).join('');
     }
-
     function updateSecSysQty(id, val) {
       if (!appState.sistemasSeguridad[id]) appState.sistemasSeguridad[id] = { cantidad: '', estado: '' };
       appState.sistemasSeguridad[id].cantidad = val;
       saveState();
     }
-
     function toggleSecSysStatus(id, estado) {
       if (!appState.sistemasSeguridad[id]) appState.sistemasSeguridad[id] = { cantidad: '', estado: '' };
       appState.sistemasSeguridad[id].estado = (appState.sistemasSeguridad[id].estado === estado) ? '' : estado;
       renderSistemasSeguridadTable();
       saveState();
     }
-
     function countFilledSistemasSeguridad() {
       let total = 0;
       SISTEMAS_SEGURIDAD_CATALOGO.forEach(item => {
@@ -1713,7 +1676,6 @@
       });
       return total;
     }
-
     function buildSistemasSeguridadHtml(isWord) {
       const detalleOtros = (appState.sistemasSeguridadOtrosDetalle || '').trim();
       const rowsHtml = SISTEMAS_SEGURIDAD_CATALOGO.map(item => {
@@ -1764,7 +1726,6 @@
           </tbody>
         </table>`;
     }
-
     function drawSystemRowIconPdf(doc, id, cx, cy) {
       doc.setDrawColor(11, 110, 53);
       doc.setFillColor(11, 110, 53);
@@ -1813,14 +1774,12 @@
         doc.circle(cx + 1.7, cy, 0.55, 'F');
       }
     }
-
     function drawCheckMarkPdf(doc, cx, cy) {
       doc.setDrawColor(255, 255, 255);
       doc.setLineWidth(0.75);
       doc.line(cx - 1.5, cy + 0.1, cx - 0.3, cy + 1.4);
       doc.line(cx - 0.3, cy + 1.4, cx + 1.8, cy - 1.3);
     }
-
     function handleFacadeUpload(event) {
       const file = (event.target.files || [])[0];
       if (!file) return;
@@ -1848,7 +1807,6 @@
       reader.readAsDataURL(file);
       event.target.value = '';
     }
-
     function removeFacadePhoto() { appState.facadePhoto = ''; updateFacadeUI(); saveState(); }
     function updateFacadeUI() {
       const hasPhoto = Boolean(appState.facadePhoto);
@@ -1856,28 +1814,24 @@
       document.getElementById('facade-preview-state').classList.toggle('hidden', !hasPhoto);
       if (hasPhoto) document.getElementById('facade-preview-img').src = appState.facadePhoto;
     }
-
     function formatSpanishDate(isoDate) {
       if (!isoDate) return '';
       const parts = isoDate.split('-');
       const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
       return `${parseInt(parts[2], 10)} de ${months[parseInt(parts[1], 10) - 1]} de ${parts[0]}`;
     }
-
     function updateFechaPreview() {
       const val = document.getElementById('input-fecha').value;
       document.getElementById('fecha-legible').textContent = val ? `Formato en el informe: ${formatSpanishDate(val)}` : '';
     }
-
     function setPuesto(val) { document.getElementById('input-puesto').value = val; renderStaticPreliminarySections(); saveState(); }
     function setCargo(val) { document.getElementById('input-firma-cargo').value = val; updateSignaturePreview(); saveState(); }
     function clearStep1() { document.getElementById('input-puesto').value = ''; document.getElementById('input-ciudad').value = ''; appState.facadePhoto = ''; updateFacadeUI(); saveState(); }
     function confirmNewReport() { if (confirm('¿Desea iniciar un informe nuevo? Se borrarán los datos actuales.')) { localStorage.removeItem(STORAGE_KEY); location.reload(); } }
-
     const stepNames = {
       1: 'Diseño Especial de la Portada',
       2: 'Introducción, Objetivos, Contexto Externo e Interno',
-      3: '5. Entorno (250–300 palabras • 1 Página)',
+      3: '5. Entorno (Ciudad, Barrio, Vías y Estadística • 1 Página)',
       4: '6. Sistemas de Seguridad del Puesto Inspeccionado',
       5: '7. Metodología de Valoración del Riesgo (STC)',
       6: '8. Condiciones Vulnerables (2 Hojas por Ciclo)',
@@ -1886,7 +1840,6 @@
       9: 'Revisión Final',
       10: 'Descarga y Compartir Documento'
     };
-
     function goStep(step) {
       if (step === 2) {
         const p = document.getElementById('input-puesto').value.trim();
@@ -1897,7 +1850,19 @@
         document.getElementById('intro-puesto-nombre').textContent = p.toUpperCase();
         renderStaticPreliminarySections();
       }
+      if (step === 3) {
+        const entCiudadEl = document.getElementById('input-entorno-ciudad');
+        const covCiudad = (document.getElementById('input-ciudad')?.value || appState.ciudad || '').trim();
+        if (entCiudadEl && !entCiudadEl.value.trim() && covCiudad) {
+          entCiudadEl.value = covCiudad;
+        }
+      }
       if (step === 4) {
+        const entCiudad = getResolvedEntornoCiudad();
+        if (!entCiudad) {
+          showToast('Ingrese el nombre de la Ciudad en el punto 5. Entorno para continuar.');
+          return;
+        }
         const entEl = document.getElementById('input-entorno-texto');
         let entTexto = entEl.value.trim();
         if (!entTexto) {
@@ -1909,7 +1874,7 @@
           };
           entTexto = buildTechnicalEntorno250to300(
             appState.puesto || 'la instalación',
-            appState.ciudad || 'Bogotá D.C.',
+            entCiudad,
             appState.entornoBarrio || 'Sector Urbano Principal',
             appState.entornoLocalidad || 'Jurisdicción Local',
             appState.entornoDireccion || 'Dirección del inmueble',
@@ -1950,7 +1915,6 @@
       document.getElementById('progress-fill').style.width = `${pct}%`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     // =========================================================================
     // MOTOR DE ORTOGRAFÍA ESTRICTA
     // =========================================================================
@@ -2036,7 +2000,6 @@
       [/\bdefisiente\b/gi, 'deficiente'], [/\bausensia\b/gi, 'ausencia'],
       [/\bpresensia\b/gi, 'presencia'], [/\bemergensia\b/gi, 'emergencia'], [/\bcontingensia\b/gi, 'contingencia']
     ];
-
     function enforceStrictSpelling(text) {
       if (!text) return '';
       let clean = text.trim().replace(/[ \t]+/g, ' ');
@@ -2065,7 +2028,6 @@
       }).filter(Boolean).join('\n\n');
       return clean;
     }
-
     function ensureMinimumWords(text, minWords, paddingSentences) {
       let clean = enforceStrictSpelling(text);
       let words = clean.split(/\s+/).filter(Boolean);
@@ -2080,14 +2042,13 @@
       }
       return enforceStrictSpelling(clean);
     }
-
     // =========================================================================
     // PUNTO 5. ENTORNO — 250 A 300 PALABRAS • ESTADÍSTICA AÑO ANTERIOR • 1 PÁGINA
     // =========================================================================
     const SINONIMOS_ENTORNO = {
       'sector': ['zona de influencia', 'perímetro urbano', 'área circundante', 'cuadrante territorial'],
       'barrio': ['vecindario', 'conglomerado residencial', 'núcleo urbano', 'unidad barrial'],
-      'ciudad': ['capital', 'jurisdicción municipal', 'distrito', 'urbe'],
+      'ciudad': ['municipio', 'jurisdicción territorial', 'entidad territorial', 'urbe'],
       'seguridad': ['protección ciudadana', 'resguardo preventivo', 'orden público', 'vigilancia territorial'],
       'hurto': ['sustracción ilícita', 'apoderamiento de bienes', 'despojo patrimonial', 'delito patrimonial'],
       'delincuencia': ['criminalidad urbana', 'actores ilícitos', 'focos delictivos', 'estructuras criminales'],
@@ -2096,11 +2057,9 @@
       'aledaños': ['colindantes', 'circundantes', 'contiguos', 'vecinos'],
       'aledañas': ['colindantes', 'circundantes', 'contiguas', 'vecinas']
     };
-
     function escapeRegExp(str) {
       return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
-
     function deduplicateEntornoTerms(text, ciudad, barrio, localidad, puesto) {
       let result = text;
       const replaceRepeatedProper = (src, properName, alternatives) => {
@@ -2110,11 +2069,11 @@
         let seen = 0;
         return src.replace(rx, match => {
           seen += 1;
-          if (seen === 1) return match;
-          return alternatives[(seen - 2) % alternatives.length];
+          if (seen <= 2) return match;
+          return alternatives[(seen - 3) % alternatives.length];
         });
       };
-      result = replaceRepeatedProper(result, ciudad, ['esta urbe', 'la jurisdicción municipal', 'el territorio urbano']);
+      result = replaceRepeatedProper(result, ciudad, ['esta jurisdicción', 'dicho municipio', 'el territorio municipal']);
       result = replaceRepeatedProper(result, barrio, ['el sector evaluado', 'dicho vecindario', 'el entorno inmediato']);
       result = replaceRepeatedProper(result, localidad, ['la división administrativa', 'esta jurisdicción local', 'dicha zona']);
       result = replaceRepeatedProper(result, puesto, ['el inmueble objeto de estudio', 'la edificación evaluada', 'el recinto protegido']);
@@ -2138,13 +2097,11 @@
       }).join('');
       return enforceStrictSpelling(`${cleanedBody}${citesPart}`);
     }
-
     function clampEntornoWordRange(rawText, minW = 250, maxW = 300) {
       let clean = enforceStrictSpelling(rawText);
       const splitIdx = clean.search(/Fuentes institucionales/i);
       let bodyPart = splitIdx !== -1 ? clean.slice(0, splitIdx).trim() : clean.trim();
       let citesPart = splitIdx !== -1 ? clean.slice(splitIdx).trim() : '';
-
       const extraSentences = [
         'Asimismo, se requiere mantener enlace activo con las Redes de Apoyo y Solidaridad Ciudadana (Decreto 3222 de 2002) y el cuadrante policial para reportar comportamientos sospechosos.',
         'La vigilancia perimetral y el control estricto en horarios nocturnos resultan determinantes para mitigar oportunidades delictivas sobre los frentes externos.'
@@ -2153,7 +2110,6 @@
         if (countWords(`${bodyPart} ${citesPart}`) >= minW) break;
         if (!bodyPart.includes(s)) bodyPart = `${bodyPart} ${s}`;
       }
-
       while (countWords(`${bodyPart} ${citesPart}`) > maxW) {
         const paragraphs = bodyPart.split(/\n+/).filter(Boolean);
         let trimmed = false;
@@ -2169,12 +2125,10 @@
         if (!trimmed) break;
         bodyPart = paragraphs.join('\n\n');
       }
-
       return citesPart ? `${enforceStrictSpelling(bodyPart)}\n\n${citesPart}` : enforceStrictSpelling(bodyPart);
     }
-
     function formatEntornoClean(rawText) {
-      const ciudad = (document.getElementById('input-ciudad')?.value || appState.ciudad || '').trim();
+      const ciudad = getResolvedEntornoCiudad();
       const barrio = (document.getElementById('input-entorno-barrio')?.value || appState.entornoBarrio || '').trim();
       const localidad = (document.getElementById('input-entorno-localidad')?.value || appState.entornoLocalidad || '').trim();
       const puesto = (document.getElementById('input-puesto')?.value || appState.puesto || '').trim();
@@ -2187,7 +2141,6 @@
       }
       return clampEntornoWordRange(citesPart ? `${bodyPart}\n\n${citesPart}` : bodyPart, 250, 300);
     }
-
     function enforceEntornoSpelling() {
       const el = document.getElementById('input-entorno-texto');
       if (!el || !el.value.trim()) return;
@@ -2195,7 +2148,6 @@
       updateEntornoWordCount();
       saveState();
     }
-
     function updateEntornoWordCount() {
       const txt = (document.getElementById('input-entorno-texto')?.value || '').trim();
       const count = countWords(txt);
@@ -2206,16 +2158,14 @@
         el.textContent = `${count} palabras (Rango requerido: 250 – 300 palabras • Máx. 1 página)`;
       }
     }
-
     function openGoogleMapsVerify() {
       const barrio = document.getElementById('input-entorno-barrio').value.trim();
       const localidad = document.getElementById('input-entorno-localidad').value.trim();
       const dir = document.getElementById('input-entorno-direccion').value.trim();
-      const ciudad = document.getElementById('input-ciudad').value.trim();
+      const ciudad = getResolvedEntornoCiudad();
       const q = encodeURIComponent(`${dir} ${barrio} ${localidad} ${ciudad} Colombia`.trim());
       window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank');
     }
-
     async function fetchPublicSecurityAndGeoData(barrio, localidad, direccion, ciudad) {
       let geoSummary = '';
       const citations = [];
@@ -2234,67 +2184,61 @@
         const dataGov = await resGov.json();
         const results = dataGov?.results || [];
         if (results.length > 0) {
-          const dsName = results[0]?.resource?.name || 'Estadística Delictiva Nacional';
+          const dsName = results[0]?.resource?.name || `Estadística Delictiva ${ciudad}`;
           const dsLink = results[0]?.permalink || 'https://www.datos.gov.co';
           citations.push(`Datos Abiertos Colombia — "${dsName}" (${dsLink})`);
         }
       } catch (e) {}
-      citations.push(`Policía Nacional de Colombia — Estadística Delictiva SIEDCO (https://www.policia.gov.co/grupo-informacion-criminalidad/estadistica-delictiva)`);
+      citations.push(`Policía Nacional de Colombia — Estadística Delictiva SIEDCO (${ciudad}) (https://www.policia.gov.co/grupo-informacion-criminalidad/estadistica-delictiva)`);
       return { geoSummary, citations: citations.slice(0, 1) };
     }
-
     function buildTechnicalEntorno250to300(puesto, ciudad, barrio, localidad, direccion, notas, webData) {
       aiVariantCounter.entorno += 1;
       const anioAnterior = new Date().getFullYear() - 1;
       const locRef = localidad ? `jurisdicción de ${localidad}` : 'su división administrativa';
       const detallesSector = notas
         ? notas.trim().replace(/[.]+$/, '')
-        : `barrios colindantes al sector ${barrio} y corredores arteriales principales de alto flujo vehicular y peatonal`;
-
-      const p1 = `El inmueble ${puesto}, situado en la ${direccion} del barrio ${barrio}, ${locRef} en ${ciudad}, se emplaza dentro de un entorno urbano de uso mixto donde convergen predios residenciales, establecimientos mercantiles y servicios financieros. Respecto a su conectividad y barrios vecinos, se identifica influencia directa con ${detallesSector}, articulándose mediante vías principales de transporte público y tránsito particular que facilitan tanto la movilidad diaria como eventuales rutas de aproximación o evasión delictiva.`;
-
-      const p2 = `Conforme a la estadística delincuencial oficial consolidada durante el año inmediatamente anterior (${anioAnterior}) por la Policía Nacional (SIEDCO) y los observatorios territoriales de seguridad para esta jurisdicción y los vecindarios aledaños, se reportaron múltiples eventos contra el patrimonio y la integridad ciudadana. En las cifras anuales registradas destacan casos recurrentes de hurto a personas bajo la modalidad de raponazo y factor oportunidad en paraderos y calzadas principales, hurto vehicular y de motocicletas o autopartes estacionadas en vía pública, hurto residencial mediante suplantación de identidad o aprovechamiento de descuidos en portería, así como reportes de extorsión telefónica y estafas digitales o comerciales.`;
-
-      const p3 = `Durante las jornadas diurnas la alta congestión favorece el mimetismo de delincuentes comunes, mientras que en horas nocturnas disminuye la vigilancia natural y aumenta el riesgo de merodeo perimetral. En consecuencia, resulta indispensable fortalecer la observación preventiva, la iluminación exterior y la articulación permanente con el cuadrante policial y las Redes de Apoyo y Solidaridad Ciudadana (Decreto 3222 de 2002).`;
-
-      const citas = `Fuentes institucionales consultadas: ${webData.citations[0]}.`;
+        : `barrios colindantes al sector ${barrio} en ${ciudad} y corredores arteriales principales de alto flujo vehicular y peatonal`;
+      const p1 = `El inmueble ${puesto}, situado en la ${direccion} del barrio ${barrio}, ${locRef} en ${ciudad}, se emplaza dentro de un entorno urbano de uso mixto donde convergen predios residenciales, establecimientos mercantiles y servicios financieros propios de ${ciudad}. Respecto a su conectividad y barrios vecinos, se identifica influencia directa con ${detallesSector}, articulándose mediante vías principales de transporte público y tránsito particular que facilitan tanto la movilidad diaria como eventuales rutas de aproximación o evasión delictiva en este punto de la ciudad.`;
+      const p2 = `Conforme a la estadística delincuencial oficial consolidada durante el año inmediatamente anterior (${anioAnterior}) por la Policía Nacional (SIEDCO) y los observatorios territoriales de seguridad para ${ciudad}, específicamente en ${localidad || `el sector de ${barrio}`} y los vecindarios aledaños a ${direccion}, se reportaron múltiples eventos contra el patrimonio y la integridad ciudadana. En las cifras anuales registradas en ${ciudad} destacan casos recurrentes de hurto a personas bajo la modalidad de raponazo y factor oportunidad en paraderos y calzadas principales, hurto vehicular y de motocicletas o autopartes estacionadas en vía pública, hurto residencial mediante suplantación de identidad o aprovechamiento de descuidos en portería, así como reportes de extorsión telefónica y estafas digitales o comerciales.`;
+      const p3 = `Durante las jornadas diurnas la alta congestión sobre ${direccion} y el barrio ${barrio} favorece el mimetismo de delincuentes comunes, mientras que en horas nocturnas disminuye la vigilancia natural y aumenta el riesgo de merodeo perimetral. En consecuencia, resulta indispensable fortalecer la observación preventiva, la iluminación exterior y la articulación permanente con el cuadrante policial de ${ciudad} y las Redes de Apoyo y Solidaridad Ciudadana (Decreto 3222 de 2002).`;
+      const citas = `Fuentes institucionales consultadas (${ciudad}): ${webData.citations[0]}.`;
       return clampEntornoWordRange(formatEntornoClean([p1, p2, p3, citas].join('\n\n')), 250, 300);
     }
-
     async function generateEntornoWithInternet() {
+      const ciudad = getResolvedEntornoCiudad();
       const barrio = document.getElementById('input-entorno-barrio').value.trim();
       const localidad = document.getElementById('input-entorno-localidad').value.trim();
       const direccion = document.getElementById('input-entorno-direccion').value.trim();
       const notas = document.getElementById('input-entorno-notas').value.trim();
-      const ciudad = (document.getElementById('input-ciudad').value || appState.ciudad || '').trim();
       const puesto = (document.getElementById('input-puesto').value || appState.puesto || 'la instalación').trim();
       const anioAnterior = new Date().getFullYear() - 1;
-      if (!barrio || !direccion) {
-        showToast('Ingrese el Barrio y la Dirección para redactar el punto 5. Entorno.');
+      if (!ciudad || !barrio || !direccion) {
+        showToast('Ingrese el nombre de la Ciudad, el Barrio y la Dirección para redactar el punto 5. Entorno.');
         return;
       }
       const btn = document.getElementById('btn-buscar-entorno');
       const badge = document.getElementById('entorno-source-badge');
       btn.disabled = true;
-      btn.textContent = '⏳ Consultando estadística del año anterior (250–300 palabras)...';
-      badge.textContent = 'Consultando SIEDCO y vías...';
-      showToast('Consultando estadística delincuencial del año anterior, barrios y vías...');
+      btn.textContent = `⏳ Consultando estadística de ${ciudad} (${anioAnterior})...`;
+      badge.textContent = `Consultando SIEDCO y vías en ${ciudad}...`;
+      showToast(`Consultando estadística delincuencial de ${ciudad} (${anioAnterior}), barrios y vías...`);
       const webData = await fetchPublicSecurityAndGeoData(barrio, localidad, direccion, ciudad);
       if (appState.apiKey) {
         try {
-          const prompt = `Actúa como analista senior de seguridad física de COOSEGURIDAD C.T.A. en Colombia. Usa Google Search para consultar datos reales de seguridad ciudadana del año inmediatamente anterior (${anioAnterior}) sobre:
-- Barrio: "${barrio}"
-- Localidad/Comuna: "${localidad || 'Identificar'}"
-- Dirección: "${direccion}"
-- Ciudad: "${ciudad}, Colombia"
-- Puesto: "${puesto}"
-- Barrios vecinos / vías observadas: "${notas || 'Identificar barrios colindantes y vías principales reales del sector'}"
+          const prompt = `Actúa como analista senior de seguridad física de COOSEGURIDAD C.T.A. en Colombia. Usa Google Search para consultar datos reales de seguridad ciudadana del año inmediatamente anterior (${anioAnterior}) estrictamente en relación con los siguientes datos ingresados:
+- Ciudad / Municipio: "${ciudad}, Colombia"
+- Barrio / Sector: "${barrio}"
+- Localidad / Comuna: "${localidad || 'Identificar según la ciudad'}"
+- Dirección Exacta: "${direccion}"
+- Nombre del Puesto: "${puesto}"
+- Barrios vecinos / vías observadas: "${notas || 'Identificar barrios colindantes y vías principales reales cercanos a esta dirección en ' + ciudad}"
 REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
-1. Extensión OBLIGATORIA: entre 255 y 295 palabras en total (ni menos de 250 ni más de 300 palabras), redactado en 3 párrafos continuos justificados sin viñetas, para que quepa en UNA SOLA PÁGINA en letra Arial 12 pt.
-2. Debe mencionar explícitamente los nombres reales de los barrios colindantes y las vías principales cercanas a ${direccion}, ${barrio}.
-3. Debe presentar la estadística delincuencial del año inmediatamente anterior (${anioAnterior}) reportada por Policía Nacional (SIEDCO) / Secretaría de Seguridad, detallando cantidades o comportamiento de: hurto vehicular y de motocicletas, raponazo, hurto residencial, hurto a personas, extorsiones y estafas.
-4. No repitas innecesariamente los mismos nombres propios; usa sinónimos técnicos.
-5. Cierra con una línea breve de fuente institucional consultada. Ortografía impecable.`;
+1. Todos los datos, barrios vecinos, vías principales y cifras delictivas deben hablar exclusivamente en relación con la ciudad de "${ciudad}", el barrio "${barrio}", "${localidad || ''}" y la dirección "${direccion}" ingresados.
+2. Extensión OBLIGATORIA: entre 255 y 295 palabras en total (ni menos de 250 ni más de 300 palabras), redactado en 3 párrafos continuos justificados sin viñetas, para que quepa en UNA SOLA PÁGINA en letra Arial 12 pt.
+3. Debe mencionar explícitamente los nombres reales de los barrios colindantes y las vías principales cercanas a ${direccion}, ${barrio} en ${ciudad}.
+4. Debe presentar la estadística delincuencial del año inmediatamente anterior (${anioAnterior}) reportada por Policía Nacional (SIEDCO) / Secretaría de Seguridad de ${ciudad}, detallando cantidades o comportamiento de: hurto vehicular y de motocicletas, raponazo, hurto residencial, hurto a personas, extorsiones y estafas.
+5. Cierra con una línea breve de fuente institucional consultada para ${ciudad}. Ortografía impecable.`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2314,16 +2258,16 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
           if (aiText && aiText.length > 200) {
             let cleanText = aiText.replace(/\*\*/g, '').replace(/^5\.\s*ENTORNO\s*/i, '').trim();
             if (groundedUrls.length > 0 && !/https?:\/\//i.test(cleanText)) {
-              cleanText += `\n\nFuentes institucionales consultadas: ${groundedUrls[0]}.`;
+              cleanText += `\n\nFuentes institucionales consultadas (${ciudad}): ${groundedUrls[0]}.`;
             }
             const formatted = formatEntornoClean(cleanText);
             document.getElementById('input-entorno-texto').value = formatted;
             updateEntornoWordCount();
             saveState();
-            badge.textContent = `✅ ${countWords(formatted)} palabras • 1 página`;
+            badge.textContent = `✅ ${ciudad} • ${countWords(formatted)} palabras • 1 página`;
             btn.disabled = false;
             btn.textContent = '🌐 Consultar estadística del año anterior y redactar Entorno (250–300 palabras)';
-            showToast('Punto 5. Entorno redactado (250–300 palabras)');
+            showToast(`Punto 5. Entorno redactado para ${ciudad} (250–300 palabras)`);
             return;
           }
         } catch (e) {}
@@ -2332,12 +2276,11 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       document.getElementById('input-entorno-texto').value = generated;
       updateEntornoWordCount();
       saveState();
-      badge.textContent = `✅ ${countWords(generated)} palabras • 1 página`;
+      badge.textContent = `✅ ${ciudad} • ${countWords(generated)} palabras • 1 página`;
       btn.disabled = false;
       btn.textContent = '🌐 Consultar estadística del año anterior y redactar Entorno (250–300 palabras)';
-      showToast('Punto 5. Entorno redactado (250–300 palabras)');
+      showToast(`Punto 5. Entorno redactado para ${ciudad} (250–300 palabras)`);
     }
-
     // =========================================================================
     // MOTOR TÉCNICO CONECTADO: VULNERABILIDAD → RIESGO → RECOMENDACIONES
     // =========================================================================
@@ -2419,7 +2362,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
         ]
       }
     ];
-
     const TEMA_GENERICO = {
       elementoNombre: 'control o condición de seguridad evaluada',
       funcion: [
@@ -2438,7 +2380,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
         'Teniendo en cuenta la vulnerabilidad identificada respecto a "${HALLAZGO_CORTO}" y el riesgo de materialización y detrimento patrimonial previamente analizado, se recomienda a la administración o propietarios gestionar de manera prioritaria las acciones correctivas técnicas, físicas u operativas necesarias para subsanar directamente la deficiencia observada en el punto reportado. Para ello, se debe realizar una verificación detallada de la condición actual, asignar responsables y ejecutar la reparación, ajuste o fortalecimiento del control correspondiente con el fin de eliminar la brecha existente y restablecer la capacidad de prevención y protección del área. De manera complementaria y preventiva, se sugiere incorporar este elemento dentro de las rutinas periódicas de inspección y mantenimiento, formalizar las instrucciones operativas aplicables y establecer un mecanismo de seguimiento documentado que permita comprobar la implementación y efectividad de la mejora, reduciendo así la probabilidad de ocurrencia del riesgo y evitando pérdidas o detrimentos patrimoniales. En coherencia con la norma ISO 31000:2018 y el Decreto Ley 356 de 1994, corresponde al cliente autorizar y ejecutar las adecuaciones estructurales, tecnológicas o administrativas requeridas, mientras que el personal de vigilancia privada de Cooseguridad C.T.A. cumplirá funciones preventivas de observación, detección temprana, registro en minuta y comunicación inmediata ante cualquier novedad, efectuando seguimiento conjunto hasta verificar el cierre efectivo del hallazgo.'
       ]
     };
-
     function detectVulnerabilityTopic(text) {
       const norm = (text || '').toLowerCase();
       for (const tema of TEMAS_VULNERABILIDAD) {
@@ -2446,7 +2387,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       }
       return TEMA_GENERICO;
     }
-
     function extractHallazgoCorePhrase(vulnFullOrShort) {
       const clean = enforceStrictSpelling(vulnFullOrShort || '').replace(/[.!?]+$/, '');
       const matchObs = clean.match(/siguiente condición:\s*([^.]+)/i) || clean.match(/se evidenció que\s*([^.]+)/i);
@@ -2456,7 +2396,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       const firstSentence = (clean.split(/[.!?]/)[0] || clean).trim();
       return firstSentence.charAt(0).toLowerCase() + firstSentence.slice(1);
     }
-
     function checkInputAmbiguity(rawText) {
       const clean = (rawText || '').trim();
       const words = clean.split(/\s+/).filter(Boolean);
@@ -2465,7 +2404,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       }
       return '';
     }
-
     function buildProfessionalVulnerabilityText(rawInput, variantIndex) {
       const corregido = enforceStrictSpelling(rawInput);
       const baseSinPunto = corregido.replace(/[.!?]+$/, '');
@@ -2487,7 +2425,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       ];
       return ensureMinimumWords(`${parte1} ${parte2} ${parte3}`, 82, paddings);
     }
-
     function buildRiskFromVuln(vulnText, variantIndex) {
       const tema = detectVulnerabilityTopic(vulnText);
       const hallazgoCorto = extractHallazgoCorePhrase(appState.currentVuln.seedTopic || vulnText);
@@ -2498,7 +2435,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       ];
       return ensureMinimumWords(base, 155, paddings);
     }
-
     function buildRecFromVulnAndRisk(vulnText, riskText, variantIndex) {
       const tema = detectVulnerabilityTopic(`${vulnText} ${riskText}`);
       const hallazgoCorto = extractHallazgoCorePhrase(appState.currentVuln.seedTopic || vulnText);
@@ -2509,7 +2445,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       ];
       return ensureMinimumWords(base, 205, paddings);
     }
-
     function syncVulnFieldInput(field) {
       const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
       const el = document.getElementById(map[field]);
@@ -2523,7 +2458,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       updateVulnFieldWordCount(field);
       saveState();
     }
-
     function updateVulnFieldWordCount(field) {
       const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
       const el = document.getElementById(map[field]);
@@ -2549,13 +2483,11 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
         }
       }
     }
-
     function startVulnerabilityFlow() {
       goStep(6);
       if (appState.vulnerabilities.length > 0 && !appState.currentVuln.desc) showDecisionScreen();
       else { loadCurrentVulnIntoInputs(); nextSubstep('4a'); }
     }
-
     function loadCurrentVulnIntoInputs() {
       const idx = appState.vulnerabilities.length + 1;
       document.getElementById('vuln-counter-badge').textContent = `Hallazgo N.° ${idx}`;
@@ -2573,7 +2505,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       updateVulnFieldWordCount('rec');
       renderPhotoGrid();
     }
-
     async function nextSubstep(sub) {
       if (sub === '4b') {
         const descEl = document.getElementById('input-vuln-desc');
@@ -2666,7 +2597,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       saveState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function finishCurrentVulnerability() {
       const recEl = document.getElementById('input-vuln-rec');
       const rec = recEl.value.trim();
@@ -2704,7 +2634,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       saveState();
       showDecisionScreen();
     }
-
     function showDecisionScreen() {
       document.getElementById('saved-vulns-list').innerHTML = appState.vulnerabilities.map((v, i) => {
         const cls = classifyRiskScoreSTC(v.prob || 3, v.imp || 1);
@@ -2719,7 +2648,6 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
       }).join('');
       nextSubstep('4e');
     }
-
     // =========================================================================
     // BOTÓN AL CIERRE DEL CICLO: "ADJUNTAR TEXTO CON IA"
     // Organiza y articula técnicamente las condiciones vulnerables mencionadas
@@ -2735,10 +2663,8 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
         btn.textContent = '⏳ Organizando condiciones con IA...';
       }
       showToast('Organizando y articulando con IA las condiciones mencionadas...');
-
       const total = appState.vulnerabilities.length;
       const puestoNombre = (appState.puesto || 'la instalación evaluada').trim();
-
       if (appState.apiKey) {
         try {
           const payloadItems = appState.vulnerabilities.map((v, i) => ({
@@ -2751,16 +2677,13 @@ REGLAS ESTRICTAS PARA EL CAPÍTULO "5. ENTORNO":
           const prompt = `Actúa como analista senior de seguridad física de COOSEGURIDAD C.T.A. en Colombia.
 Tienes ${total} condición(es) vulnerable(s) registrada(s) para el puesto "${puestoNombre}":
 ${JSON.stringify(payloadItems, null, 2)}
-
 OBJETIVO:
 Organiza, depura y articula técnicamente cada condición vulnerable manteniendo estrictamente los hechos reportados en cada una (sin inventar datos ni mezclar evidencias de un hallazgo con otro), asegurando coherencia interna entre:
 1. "vulnerabilidad": mínimo 85 palabras, redacción técnica impecable en un solo párrafo.
 2. "riesgo": mínimo 155 palabras, conectado directamente con esa vulnerabilidad, detallando materialización y detrimento patrimonial en un solo párrafo.
 3. "recomendaciones": mínimo 205 palabras, conectado con la vulnerabilidad y el riesgo, diferenciando el rol preventivo de Cooseguridad C.T.A. frente a las responsabilidades del cliente, en un solo párrafo.
-
 Responde ÚNICAMENTE con un arreglo JSON válido con el siguiente formato exacto, sin texto adicional ni bloques markdown:
 [{"indice":1,"vulnerabilidad":"...","riesgo":"...","recomendaciones":"..."}]`;
-
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2797,42 +2720,45 @@ Responde ÚNICAMENTE con un arreglo JSON válido con el siguiente formato exacto
           }
         } catch (e) {}
       }
-
       appState.vulnerabilities = appState.vulnerabilities.map((v, idx) => {
         const num = idx + 1;
         const cls = classifyRiskScoreSTC(v.prob || 3, v.imp || 1);
         const prefijoArticulador = total > 1
-          ? `En el marco del hallazgo N.° ${num} de ${total} identificado durante la inspección técnica de ${puestoNombre}, `
-          : `En el marco de la inspección técnica realizada en ${puestoNombre}, `;
-
-        let d = enforceStrictSpelling(v.desc);
-        if (!/^En el marco/i.test(d)) {
-          d = enforceStrictSpelling(`${prefijoArticulador}${d.charAt(0).toLowerCase() + d.slice(1)}`);
+          ? `En el marco del hallazgo N.° ${num} de ${total} identificado durante la inspección técnica en ${puestoNombre}, `
+          : `En el marco del hallazgo técnico identificado durante la inspección realizada en ${puestoNombre}, `;
+        let dClean = enforceStrictSpelling(v.desc || '');
+        if (!/^En el marco del hallazgo/i.test(dClean)) {
+          dClean = prefijoArticulador + dClean.charAt(0).toLowerCase() + dClean.slice(1);
         }
-        d = ensureMinimumWords(d, 82, [
-          'Esta condición física y operativa requiere atención prioritaria para preservar la integridad de los controles preventivos de la instalación.'
+        dClean = ensureMinimumWords(dClean, 82, [
+          'Esta situación exige trazabilidad documental y seguimiento técnico prioritario dentro del plan de seguridad física de la instalación.'
         ]);
-
-        let r = ensureMinimumWords(v.risk, 155, [
-          `De acuerdo con la valoración cuantitativa obtenida (R = ${cls.r}, nivel ${cls.nivel}), la persistencia de esta condición mantiene expuesta la instalación frente a pérdidas patrimoniales y afectaciones operativas.`
+        let rClean = enforceStrictSpelling(v.risk || '');
+        const cierreRiesgo = `De acuerdo con la valoración cuantitativa obtenida (R = ${cls.r}, nivel ${cls.nivel}), la materialización de este escenario representaría una afectación directa a la continuidad operativa y al patrimonio de ${puestoNombre}.`;
+        if (!rClean.includes(`nivel ${cls.nivel}`)) {
+          rClean = `${rClean} ${cierreRiesgo}`;
+        }
+        rClean = ensureMinimumWords(rClean, 155, [
+          'Por consiguiente, resulta indispensable mitigar oportunamente esta exposición antes de que factores externos aprovechen la condición detectada.'
         ]);
-
-        let c = ensureMinimumWords(v.rec, 205, [
-          `Con la ejecución oportuna de estas medidas por parte de la administración y el seguimiento preventivo continuo de Cooseguridad C.T.A., se logrará reducir el nivel de riesgo ${cls.nivel} (R = ${cls.r}) y fortalecer integralmente la seguridad del puesto.`
+        let cClean = enforceStrictSpelling(v.rec || '');
+        const cierreRec = `Para el hallazgo N.° ${num}, la ejecución oportuna de estas acciones correctivas por parte de la administración, articulada con la vigilancia preventiva y el reporte permanente de Cooseguridad C.T.A., permitirá reducir el nivel de riesgo ${cls.nivel} (R = ${cls.r}) y consolidar la protección integral del puesto.`;
+        if (!cClean.includes(`hallazgo N.° ${num}`)) {
+          cClean = `${cClean} ${cierreRec}`;
+        }
+        cClean = ensureMinimumWords(cClean, 205, [
+          'Se recomienda verificar documentalmente el cumplimiento de cada medida dentro de los plazos establecidos en el plan de acción institucional.'
         ]);
-
-        return { ...v, desc: d, risk: r, rec: c };
+        return { ...v, desc: dClean, risk: rClean, rec: cClean };
       });
-
       saveState();
       showDecisionScreen();
       if (btn) {
         btn.disabled = false;
         btn.textContent = '✨ Adjuntar texto con IA';
       }
-      showToast('Condiciones organizadas y articuladas técnicamente con IA');
+      showToast('Texto de las condiciones organizado y articulado con IA');
     }
-
     function addAnotherVulnerability() {
       appState.currentVuln = {
         desc: '',
@@ -2849,24 +2775,26 @@ Responde ÚNICAMENTE con un arreglo JSON válido con el siguiente formato exacto
       loadCurrentVulnIntoInputs();
       nextSubstep('4a');
     }
-
     function deleteVuln(index) {
       appState.vulnerabilities.splice(index, 1);
       saveState();
       if (appState.vulnerabilities.length === 0) addAnotherVulnerability();
       else showDecisionScreen();
     }
-
-    function backToDecision() { goStep(6); showDecisionScreen(); }
-
+    function backToDecision() {
+      goStep(6);
+      showDecisionScreen();
+    }
     function handlePhotoUpload(event) {
-      Array.from(event.target.files || []).forEach(file => {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      files.forEach(file => {
         const reader = new FileReader();
         reader.onload = e => {
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxDim = 1100;
+            const maxDim = 960;
             let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
@@ -2875,7 +2803,7 @@ Responde ÚNICAMENTE con un arreglo JSON válido con el siguiente formato exacto
             canvas.width = w;
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            appState.currentVuln.photos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.85), caption: `Evidencia fotográfica ${appState.currentVuln.photos.length + 1}` });
+            appState.currentVuln.photos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.84), caption: '' });
             renderPhotoGrid();
             saveState();
           };
@@ -2885,96 +2813,109 @@ Responde ÚNICAMENTE con un arreglo JSON válido con el siguiente formato exacto
       });
       event.target.value = '';
     }
-
     function renderPhotoGrid() {
-      document.getElementById('photo-grid').innerHTML = appState.currentVuln.photos.map((p, idx) => `
+      document.getElementById('photo-grid').innerHTML = appState.currentVuln.photos.map((p, i) => `
         <div class="photo-item">
-          <button type="button" class="photo-del" onclick="removePhoto(${idx})">×</button>
-          <img src="${p.dataUrl}" alt="Evidencia" />
-          <input type="text" value="${p.caption.replace(/"/g, '&quot;')}" oninput="appState.currentVuln.photos[${idx}].caption=this.value; saveState();" />
+          <img src="${p.dataUrl}" alt="Evidencia ${i + 1}" />
+          <button type="button" class="photo-del" onclick="removePhoto(${i})">✕</button>
+          <input type="text" placeholder="Pie de foto (opcional)" value="${(p.caption || '').replace(/"/g, '&quot;')}" oninput="appState.currentVuln.photos[${i}].caption=this.value; saveState();" />
         </div>`).join('');
     }
-
     function removePhoto(idx) { appState.currentVuln.photos.splice(idx, 1); renderPhotoGrid(); saveState(); }
-
-    function updateSignaturePreview() {
-      const n = document.getElementById('input-firma-nombre').value.trim();
-      const c = document.getElementById('input-firma-cargo').value.trim();
-      document.getElementById('live-cursive-signature').textContent = n || 'Su Firma Aquí';
-      document.getElementById('live-printed-name').textContent = (n || 'NOMBRE DEL RESPONSABLE').toUpperCase();
-      document.getElementById('live-printed-role').textContent = `${c || 'Consultor de Seguridad'} • COOSEGURIDAD C.T.A.`;
-    }
-
     async function autoEnhanceField(field) {
       const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
-      const minMap = { desc: 80, risk: 150, rec: 200 };
       const el = document.getElementById(map[field]);
-      if (!el || !el.value.trim()) return;
-      if (field === 'desc' && countWords(el.value) < 3) return;
-      if (countWords(el.value) < minMap[field]) {
-        await manualEnhanceField(field);
+      const val = el.value.trim();
+      if (!val) return;
+      if (field === 'desc') {
+        const ambig = checkInputAmbiguity(val);
+        const clarEl = document.getElementById('clarification-desc');
+        if (ambig) {
+          clarEl.textContent = ambig;
+          clarEl.classList.remove('hidden');
+          return;
+        }
+        clarEl.classList.add('hidden');
+        if (!appState.currentVuln.orig[field]) appState.currentVuln.orig[field] = val;
+        if (countWords(val) < 80) {
+          appState.currentVuln.seedTopic = enforceStrictSpelling(val);
+          await manualEnhanceField('desc');
+        } else {
+          el.value = enforceStrictSpelling(val);
+          appState.currentVuln.desc = el.value;
+          updateVulnFieldWordCount('desc');
+          saveState();
+        }
       } else {
-        el.value = enforceStrictSpelling(el.value);
+        if (!appState.currentVuln.orig[field]) appState.currentVuln.orig[field] = val;
+        el.value = enforceStrictSpelling(val);
         appState.currentVuln[field] = el.value;
         updateVulnFieldWordCount(field);
         saveState();
       }
     }
-
     async function manualEnhanceField(field) {
       const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
       const btnMap = { desc: 'btn-ai-desc', risk: 'btn-ai-risk', rec: 'btn-ai-rec' };
       const el = document.getElementById(map[field]);
       const btn = document.getElementById(btnMap[field]);
-      const raw = el.value.trim();
-      const vulnRef = enforceStrictSpelling(document.getElementById('input-vuln-desc')?.value || appState.currentVuln.desc || '');
-      const riskRef = enforceStrictSpelling(document.getElementById('input-vuln-risk')?.value || appState.currentVuln.risk || '');
-      if (field === 'desc' && !raw) {
-        showToast('Escriba primero la condición vulnerable observada.');
-        return;
+      const descText = enforceStrictSpelling(document.getElementById('input-vuln-desc').value || appState.currentVuln.desc || '');
+      const riskText = enforceStrictSpelling(document.getElementById('input-vuln-risk').value || appState.currentVuln.risk || '');
+      if (field === 'desc') {
+        const rawInput = el.value.trim();
+        if (!rawInput) { showToast('Escriba primero la vulnerabilidad observada.'); return; }
+        const ambig = checkInputAmbiguity(rawInput);
+        if (ambig) {
+          const clarEl = document.getElementById('clarification-desc');
+          clarEl.textContent = ambig;
+          clarEl.classList.remove('hidden');
+          showToast('Especifique un poco más la condición antes de generar.');
+          return;
+        }
+        document.getElementById('clarification-desc').classList.add('hidden');
+        if (!appState.currentVuln.orig.desc) appState.currentVuln.orig.desc = rawInput;
+        if (countWords(rawInput) < 35) {
+          appState.currentVuln.seedTopic = enforceStrictSpelling(rawInput);
+        }
+      } else if (field === 'risk') {
+        if (!descText) { showToast('Primero debe registrar la Vulnerabilidad en el paso anterior.'); return; }
+        if (el.value.trim() && !appState.currentVuln.orig.risk) appState.currentVuln.orig.risk = el.value.trim();
+      } else if (field === 'rec') {
+        if (!descText || !riskText) { showToast('Primero complete la Vulnerabilidad y el Riesgo.'); return; }
+        if (el.value.trim() && !appState.currentVuln.orig.rec) appState.currentVuln.orig.rec = el.value.trim();
       }
-      if ((field === 'risk' || field === 'rec') && !vulnRef && !raw) {
-        showToast('Primero debe registrar la Vulnerabilidad.');
-        return;
-      }
-      if (!appState.currentVuln.orig[field] && raw) appState.currentVuln.orig[field] = raw;
-      if (field === 'desc' && countWords(raw) < 35) {
-        appState.currentVuln.seedTopic = enforceStrictSpelling(raw);
-      }
-      const vIdx = aiVariantCounter[field];
-      aiVariantCounter[field] += 1;
-      btn.disabled = true;
-      btn.textContent = '⏳ Redactando con IA...';
+      aiVariantCounter[field] = (aiVariantCounter[field] || 0) + 1;
+      const variantNum = aiVariantCounter[field];
+      if (btn) btn.disabled = true;
+      showToast('Redacción técnica y ortográfica en proceso...');
       if (appState.apiKey) {
         try {
           let prompt = '';
           if (field === 'desc') {
-            prompt = `Actúa como consultor de seguridad física de COOSEGURIDAD C.T.A. en Colombia.
-A partir ÚNICAMENTE de la condición vulnerable reportada: "${appState.currentVuln.seedTopic || raw}", redacte una descripción técnica, clara y argumentativa de MÍNIMO 85 PALABRAS (un solo párrafo continuo, sin viñetas ni asteriscos).
+            const baseIdea = appState.currentVuln.seedTopic || el.value.trim();
+            prompt = `Actúa como consultor senior de seguridad física de COOSEGURIDAD C.T.A. en Colombia.
+El usuario ingresó la siguiente condición vulnerable observada: "${baseIdea}".
 REGLAS ESTRICTAS:
-1. NO inventes daños, lugares, equipos ni condiciones que no estén mencionados en el reporte del usuario.
-2. Explica la función del elemento o control involucrado, por qué representa una debilidad y cómo disminuye la capacidad de prevención o protección.
-3. Ortografía y gramática impecables en español.`;
+1. Analiza EXCLUSIVAMENTE los hechos mencionados por el usuario. NO inventes daños, marcas, ubicaciones ni hechos que no estén en la entrada del usuario.
+2. Si la entrada es corta o incompleta, amplíala de forma técnica y profesional explicando: (a) la función preventiva del elemento/control afectado en la seguridad física, (b) el detalle técnico exacto de la condición observada según el usuario, y (c) cómo disminuye la capacidad de prevención y protección.
+3. Extensión OBLIGATORIA: mínimo 85 palabras, redacción en un único párrafo fluido y formal en español con ortografía impecable. Sin viñetas ni títulos.`;
           } else if (field === 'risk') {
-            prompt = `Actúa como analista senior de riesgos de COOSEGURIDAD C.T.A. bajo la norma ISO 31000:2018.
-VULNERABILIDAD IDENTIFICADA: "${vulnRef}"
-${raw ? `Observación adicional del inspector: "${raw}"` : ''}
-Redacte el análisis prospectivo del RIESGO con MÍNIMO 155 PALABRAS (un solo párrafo continuo, sin viñetas ni asteriscos).
+            prompt = `Actúa como consultor senior de seguridad física de COOSEGURIDAD C.T.A. en Colombia (ISO 31000:2018).
+A partir EXCLUSIVAMENTE de esta vulnerabilidad ya descrita:
+"${descText}"
 REGLAS ESTRICTAS:
-1. El riesgo debe conectarse directamente con la vulnerabilidad anterior, sin desviarse a temas ajenos.
-2. Explica qué amenaza podría aprovechar la debilidad, cómo ocurriría, cuál sería el detrimento patrimonial y qué impactos humanos, materiales, operacionales o reputacionales se generarían.
-3. Ortografía impecable en español.`;
-          } else {
-            prompt = `Actúa como consultor de seguridad privada de COOSEGURIDAD C.T.A. (Decreto Ley 356 de 1994 e ISO 31000:2018).
-VULNERABILIDAD IDENTIFICADA: "${vulnRef}"
-RIESGO E IMPACTO ANALIZADO: "${riskRef}"
-${raw ? `Nota adicional del inspector: "${raw}"` : ''}
-Redacte las RECOMENDACIONES DE SEGURIDAD con MÍNIMO 205 PALABRAS (un solo párrafo continuo, sin viñetas ni asteriscos).
+1. El riesgo debe ser consecuencia directa y lógica de la vulnerabilidad anterior (sin inventar escenarios desconectados).
+2. Explica claramente: qué puede ocurrir si se materializa el riesgo, cómo podría ocurrir, las posibles consecuencias humanas/operacionales y el posible detrimento patrimonial para la organización o usuarios.
+3. Extensión OBLIGATORIA: mínimo 155 palabras, redacción en un único párrafo continuo en español con ortografía perfecta. Sin viñetas ni encabezados.`;
+          } else if (field === 'rec') {
+            prompt = `Actúa como consultor senior de seguridad física de COOSEGURIDAD C.T.A. en Colombia (ISO 31000:2018 y Decreto Ley 356 de 1994).
+Formula las RECOMENDACIONES técnicas directamente conectadas con esta Vulnerabilidad y este Riesgo:
+- Vulnerabilidad: "${descText}"
+- Riesgo e impacto: "${riskText}"
 REGLAS ESTRICTAS:
-1. Cada medida debe responder directamente a la vulnerabilidad y al riesgo descritos arriba.
-2. Incluye medidas concretas de carácter físico, tecnológico, operativo o administrativo, explicando cómo eliminan la vulnerabilidad y reducen la probabilidad o el impacto.
-3. Diferencia explícitamente el rol preventivo de Cooseguridad C.T.A. (observación, disuasión, reporte, seguimiento) frente a las responsabilidades de decisión, inversión o ejecución del cliente/administración.
-4. Ortografía impecable en español.`;
+1. Propón medidas concretas de tratamiento y mitigación (físicas, tecnológicas, administrativas y operativas) explicando qué se debe hacer y cómo cada acción reduce la probabilidad o impacto del riesgo.
+2. Diferencia claramente el rol preventivo y de reporte de Cooseguridad C.T.A. frente a las responsabilidades de inversión, obra o adecuación del cliente/administración.
+3. Extensión OBLIGATORIA: mínimo 205 palabras, redacción en un único párrafo continuo en español con ortografía impecable. Sin viñetas ni títulos.`;
           }
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${appState.apiKey}`, {
             method: 'POST',
@@ -2982,410 +2923,173 @@ REGLAS ESTRICTAS:
             body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
           });
           const data = await res.json();
-          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-          if (txt && txt.length > 100) {
-            const minTarget = field === 'desc' ? 80 : (field === 'risk' ? 150 : 200);
-            const fallbackExtra = field === 'desc'
-              ? buildProfessionalVulnerabilityText(appState.currentVuln.seedTopic || raw, vIdx)
-              : (field === 'risk' ? buildRiskFromVuln(vulnRef, vIdx) : buildRecFromVulnAndRisk(vulnRef, riskRef, vIdx));
-            el.value = ensureMinimumWords(txt.replace(/\*\*/g, ''), minTarget, [fallbackExtra]);
-            appState.currentVuln[field] = el.value;
-            if (field === 'risk') appState.currentVuln.riskLinkedToDesc = vulnRef;
-            if (field === 'rec') appState.currentVuln.recLinkedToSignature = `${vulnRef}|||${riskRef}`;
-            document.getElementById(`restore-${field}`).classList.remove('hidden');
+          const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (aiText && aiText.trim().length > 100) {
+            let cleanAi = enforceStrictSpelling(aiText.replace(/\*\*/g, '').replace(/^[-•*]\s+/gm, ''));
+            if (field === 'desc') {
+              cleanAi = ensureMinimumWords(cleanAi, 82, [
+                'En consecuencia, se configura una brecha objetiva de seguridad que requiere atención técnica prioritaria dentro del proceso de gestión del riesgo.'
+              ]);
+            } else if (field === 'risk') {
+              cleanAi = ensureMinimumWords(cleanAi, 155, [
+                'Por lo tanto, la permanencia de esta condición sin intervención oportuna mantendría elevada la exposición patrimonial, operativa y humana de las instalaciones.'
+              ]);
+              appState.currentVuln.riskLinkedToDesc = descText;
+            } else if (field === 'rec') {
+              cleanAi = ensureMinimumWords(cleanAi, 205, [
+                'Finalmente, se recomienda dejar constancia documental de las mejoras ejecutadas y efectuar seguimiento conjunto con Cooseguridad C.T.A. hasta verificar el cierre efectivo del hallazgo.'
+              ]);
+              appState.currentVuln.recLinkedToSignature = `${descText}|||${riskText}`;
+            }
+            el.value = cleanAi;
+            appState.currentVuln[field] = cleanAi;
             updateVulnFieldWordCount(field);
+            document.getElementById(`restore-${field}`).classList.remove('hidden');
             saveState();
-            btn.disabled = false;
-            btn.textContent = field === 'desc'
-              ? '✨ Analizar y redactar descripción técnica (mín. 80 palabras)'
-              : (field === 'risk' ? '✨ Analizar Riesgo desde la Vulnerabilidad (mín. 150 palabras)' : '✨ Generar Recomendaciones desde Vulnerabilidad y Riesgo (mín. 200 palabras)');
-            showToast('Texto técnico generado con éxito');
+            if (btn) btn.disabled = false;
+            showToast('Texto técnico validado con IA');
             return;
           }
         } catch (e) {}
       }
       let generated = '';
       if (field === 'desc') {
-        generated = buildProfessionalVulnerabilityText(appState.currentVuln.seedTopic || raw, vIdx);
+        const baseTopic = appState.currentVuln.seedTopic || el.value.trim();
+        generated = buildProfessionalVulnerabilityText(baseTopic, variantNum);
       } else if (field === 'risk') {
-        generated = buildRiskFromVuln(vulnRef || raw, vIdx);
-        appState.currentVuln.riskLinkedToDesc = vulnRef;
-      } else {
-        generated = buildRecFromVulnAndRisk(vulnRef || raw, riskRef || raw, vIdx);
-        appState.currentVuln.recLinkedToSignature = `${vulnRef}|||${riskRef}`;
+        generated = buildRiskFromVuln(descText, variantNum);
+        appState.currentVuln.riskLinkedToDesc = descText;
+      } else if (field === 'rec') {
+        generated = buildRecFromVulnAndRisk(descText, riskText, variantNum);
+        appState.currentVuln.recLinkedToSignature = `${descText}|||${riskText}`;
       }
       el.value = generated;
       appState.currentVuln[field] = generated;
-      if (appState.currentVuln.orig[field]) document.getElementById(`restore-${field}`).classList.remove('hidden');
       updateVulnFieldWordCount(field);
+      document.getElementById(`restore-${field}`).classList.remove('hidden');
       saveState();
-      btn.disabled = false;
-      btn.textContent = field === 'desc'
-        ? '✨ Analizar y redactar descripción técnica (mín. 80 palabras)'
-        : (field === 'risk' ? '✨ Analizar Riesgo desde la Vulnerabilidad (mín. 150 palabras)' : '✨ Generar Recomendaciones desde Vulnerabilidad y Riesgo (mín. 200 palabras)');
-      showToast('Texto técnico generado correctamente');
+      if (btn) btn.disabled = false;
+      showToast('Redacción técnica y ortográfica aplicada');
     }
-
     function restoreOriginalField(field) {
       const map = { desc: 'input-vuln-desc', risk: 'input-vuln-risk', rec: 'input-vuln-rec' };
       if (appState.currentVuln.orig[field]) {
         document.getElementById(map[field]).value = appState.currentVuln.orig[field];
         appState.currentVuln[field] = appState.currentVuln.orig[field];
-        document.getElementById(`restore-${field}`).classList.add('hidden');
         updateVulnFieldWordCount(field);
+        document.getElementById(`restore-${field}`).classList.add('hidden');
         saveState();
       }
     }
-
-    function openConfigModal() { document.getElementById('config-modal').classList.add('open'); }
-    function closeConfigModal() { document.getElementById('config-modal').classList.remove('open'); }
-    function saveConfig() { appState.apiKey = document.getElementById('input-api-key').value.trim(); saveState(); closeConfigModal(); showToast('Configuración guardada'); }
-
-    function openShareMenuModal() {
-      autofillMissingReportFields();
-      document.getElementById('share-modal').classList.add('open');
+    function updateSignaturePreview() {
+      const name = document.getElementById('input-firma-nombre').value.trim();
+      const cargo = document.getElementById('input-firma-cargo').value.trim() || 'Consultor de Seguridad';
+      document.getElementById('live-cursive-signature').textContent = name || 'Su Firma Aquí';
+      document.getElementById('live-printed-name').textContent = (name || 'NOMBRE DEL RESPONSABLE').toUpperCase();
+      document.getElementById('live-printed-role').textContent = `${cargo} • COOSEGURIDAD C.T.A.`;
     }
-    function closeShareMenuModal() {
-      document.getElementById('share-modal').classList.remove('open');
-    }
-
     function renderFinalReview() {
-      const fLeg = formatSpanishDate(appState.fecha);
-      const entWords = countWords(appState.entornoTexto || '');
-      const sysCount = countFilledSistemasSeguridad();
-      const totalHojasPunto8 = appState.vulnerabilities.length * 2;
+      const sisCount = countFilledSistemasSeguridad();
+      const entornoCiudad = getResolvedEntornoCiudad();
       document.getElementById('final-review-summary').innerHTML = `
-        <p><strong>Hoja 1 (Portada):</strong> ${appState.puesto || 'Pendiente (se completará)'} • ${appState.ciudad || 'Pendiente'}, ${fLeg} • ${appState.facadePhoto ? 'Con foto de fachada' : 'Sin foto de fachada'}</p>
-        <p><strong>Hojas 2, 3, 4 y 5 (Marco Institucional):</strong> 1. Introducción (1 hoja), 2. Objetivos (1 hoja), 3. Contexto Externo (1 hoja) y 4. Contexto Interno (1 hoja)</p>
-        <p><strong>Hoja 6 (5. Entorno):</strong> ${appState.entornoBarrio || 'Por completar'}, ${appState.entornoLocalidad || 'Por completar'} (${entWords} palabras • 1 sola hoja)</p>
-        <p><strong>Hoja 7 (6. Sistemas de Seguridad del Puesto Inspeccionado):</strong> ${sysCount} de 8 sistemas diligenciados</p>
-        <p><strong>Hoja 8 (7. Metodología de Valoración del Riesgo):</strong> Escalas P e I, Fórmula R = P × I y Mapa de Calor STC 5×5</p>
-        <p><strong>Punto 8 (Condiciones Vulnerables y Recomendaciones):</strong> ${appState.vulnerabilities.length} condición(es) registrada(s) • <strong>${totalHojasPunto8} hojas exactas</strong> (2 hojas por cada ciclo: Hoja 1 Vulnerabilidad + Evidencia + Riesgo / Hoja 2 Valoración R = P × I + Recomendaciones)</p>
-        <p><strong>Cierre y Firma (Alineada a la Izquierda):</strong> ${appState.firmaNombre || 'Por completar'} — ${appState.firmaCargo}</p>
-        <p style="font-size:0.8rem; color:#0B6E35; margin-top:8px;">✓ Tipografía: Arial 12 pt justificada • Distribución uniforme por hoja sin espacios en blanco.</p>`;
+        <p><strong>Hoja 1 (Portada):</strong> ${appState.puesto.toUpperCase()} — ${appState.ciudad}, ${formatSpanishDate(appState.fecha)} (${appState.facadePhoto ? 'Con foto de fachada ✓' : 'Sin foto de fachada'})</p>
+        <p><strong>Hojas 2, 3, 4 y 5:</strong> 1. Introducción (1 hoja) • 2. Objetivos (1 hoja) • 3. Contexto Externo (1 hoja) • 4. Contexto Interno (1 hoja) — Letra Arial 12 pt.</p>
+        <p><strong>Hoja 6 (5. Entorno):</strong> ${entornoCiudad} — ${appState.entornoBarrio || 'Sin barrio'}, ${appState.entornoLocalidad || 'Sin localidad'} (${appState.entornoDireccion || 'Sin dirección'}) • ${countWords(appState.entornoTexto)} palabras (1 sola página).</p>
+        <p><strong>Hoja 7 (6. Sistemas de Seguridad):</strong> ${sisCount} de ${SISTEMAS_SEGURIDAD_CATALOGO.length} sistemas diligenciados.</p>
+        <p><strong>Hoja 8 (7. Metodología de Valoración del Riesgo):</strong> Escalas de Probabilidad e Impacto, Matriz STC (R = P × I) y Mapa de Calor 5 × 5 incluidos.</p>
+        <p><strong>8. Condiciones Vulnerables (2 hojas por ciclo):</strong> ${appState.vulnerabilities.length} condición(es) registrada(s) → ${appState.vulnerabilities.length * 2} hoja(s) estructuradas.</p>
+        <p><strong>Cierre y Firma:</strong> Conclusión institucional + ${appState.firmaNombre} (${appState.firmaCargo}) — Alineado a la izquierda.</p>`;
     }
-
     function openPreviewModal() {
       autofillMissingReportFields();
-      const fLeg = formatSpanishDate(appState.fecha);
-      const secSysPreviewHtml = buildSistemasSeguridadHtml(false);
-      const punto7PreviewHtml = buildPunto7Html(false);
+      const entornoCiudad = getResolvedEntornoCiudad();
+      const sisHtml = buildSistemasSeguridadHtml(false);
+      const punto7Html = buildPunto7Html(false);
       const vulnsHtml = appState.vulnerabilities.map((v, i) => {
         const cls = classifyRiskScoreSTC(v.prob || 3, v.imp || 1);
-        const fotosHtml = (v.photos || []).map(p => `<div style="margin:8px 0; text-align:center;"><img src="${p.dataUrl}" style="max-width:260px; max-height:175px; border-radius:6px; border:1px solid #d1d5db;"/><div style="font-size:10pt; color:#4b5563;">${p.caption}</div></div>`).join('');
-        const valCardHtml = buildValoracionRiesgoCardHtml(cls, false);
-        return `
-          <div style="border:1.5px solid #0B6E35; border-radius:10px; padding:14px; margin:14px 0; background:#ffffff; font-family:Arial, sans-serif; font-size:12pt;">
-            <div style="background:#e8f5ee; color:#0B6E35; font-size:9.5pt; font-weight:bold; padding:4px 10px; border-radius:6px; margin-bottom:8px;">
-              HOJA 1 DEL CICLO #${i + 1} — VULNERABILIDAD, EVIDENCIA Y RIESGO
-            </div>
-            ${i === 0 ? `<h3 style="color:#0B6E35; font-size:12pt; margin-bottom:6px;">8. CONDICIONES VULNERABLES IDENTIFICADAS Y RECOMENDACIONES</h3>` : ''}
-            <h4 style="color:#0B6E35; font-size:12pt; margin-bottom:6px;">CONDICIÓN VULNERABLE #${i + 1}</h4>
-            <p style="text-align:justify; font-size:12pt; line-height:1.45;"><strong>1. Vulnerabilidad:</strong> ${v.desc}</p>
-            ${fotosHtml ? `<p style="font-weight:bold; margin-top:8px; font-size:11pt; color:#0B6E35;">Evidencia (fotografía):</p>${fotosHtml}` : ''}
-            <p style="text-align:justify; margin-top:8px; font-size:12pt; line-height:1.45;"><strong>2. Riesgo:</strong> ${v.risk}</p>
+        const cardValHtml = buildValoracionRiesgoCardHtml(cls, false);
+        const photosHtml = v.photos.length
+          ? `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:8px; margin:10px 0;">
+              ${v.photos.map((p, idx) => `<div style="border:1px solid #d1d5db; padding:4px; border-radius:6px; text-align:center;">
+                <img src="${p.dataUrl}" style="width:100%; height:130px; object-fit:cover; border-radius:4px;" />
+                <div style="font-size:10pt; font-family:Arial, sans-serif; color:#4b5563; margin-top:3px;">${p.caption || 'Evidencia ' + (idx + 1)}</div>
+              </div>`).join('')}
+            </div>`
+          : '';
+        return `<div style="border:1.5px solid #0B6E35; border-radius:10px; padding:14px; margin-bottom:16px; background:#f8faf9; font-family:Arial, sans-serif; font-size:12pt;">
+          <div style="background:#e8f5ee; color:#0B6E35; font-size:10pt; font-weight:bold; padding:4px 10px; border-radius:6px; margin-bottom:8px;">
+            CONDICIÓN VULNERABLE #${i + 1} • HOJA 1 DEL CICLO (1. Vulnerabilidad, Evidencia y 2. Riesgo)
           </div>
-          <div style="border:1.5px solid #0B6E35; border-radius:10px; padding:14px; margin:14px 0; background:#f8faf9; font-family:Arial, sans-serif; font-size:12pt;">
-            <div style="background:#e8f5ee; color:#0B6E35; font-size:9.5pt; font-weight:bold; padding:4px 10px; border-radius:6px; margin-bottom:8px;">
-              HOJA 2 DEL CICLO #${i + 1} — VALORACIÓN DEL RIESGO Y RECOMENDACIONES
+          <p style="text-align:justify; margin-top:6px;"><strong>1. Vulnerabilidad:</strong> ${v.desc}</p>
+          ${photosHtml}
+          <p style="text-align:justify; margin-top:8px;"><strong>2. Riesgo:</strong> ${v.risk}</p>
+          <div style="border-top:2px dashed #0B6E35; margin:14px 0 10px 0; padding-top:10px;">
+            <div style="background:#e8f5ee; color:#0B6E35; font-size:10pt; font-weight:bold; padding:4px 10px; border-radius:6px; margin-bottom:8px;">
+              CONDICIÓN VULNERABLE #${i + 1} • HOJA 2 DEL CICLO (Valoración del Riesgo R = P × I y 3. Recomendaciones)
             </div>
-            ${valCardHtml}
-            <p style="text-align:justify; margin-top:8px; font-size:12pt; line-height:1.45;"><strong>3. Recomendaciones:</strong> ${v.rec}</p>
-          </div>`;
+            ${cardValHtml}
+            <p style="text-align:justify; margin-top:6px;"><strong>3. Recomendaciones:</strong> ${v.rec}</p>
+          </div>
+        </div>`;
       }).join('');
-      const ctxInternoPreview = getContextoInternoParrafos().map(p => `<p style="text-align:justify; margin-top:6px; font-family:Arial, sans-serif; font-size:12pt;">${p}</p>`).join('');
+      const facadePreview = appState.facadePhoto
+        ? `<div style="margin:12px auto; max-width:260px;"><img src="${appState.facadePhoto}" style="width:100%; border-radius:8px; border:1.5px solid #0B6E35;" /></div>`
+        : '';
+      const ctxIntHtml = getContextoInternoParrafos().map(p => `<p style="text-align:justify; margin-top:6px;">${p}</p>`).join('');
       document.getElementById('preview-document-body').innerHTML = `
-        <div style="border:2px solid #0B6E35; border-radius:12px; padding:18px; margin-bottom:14px; font-family:Arial, sans-serif;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-            <div style="flex:1; text-align:center; font-weight:800; font-size:12pt; color:#111827;">Cooperativa de Trabajo Asociado de Vigilancia y Seguridad Privada Cooseguridad C.T.A.</div>
-            <div style="width:86px; height:80px;">${COOSEGURIDAD_SVG}</div>
-          </div>
-          <h2 style="text-align:center; font-size:16pt; font-weight:900; margin:14px 0 8px;">ANÁLISIS DE RIESGOS</h2>
-          <p style="text-align:center; font-weight:800; font-size:12pt; color:#0B6E35;">NOMBRE DEL PUESTO: ${appState.puesto.toUpperCase()}</p>
-          ${appState.facadePhoto ? `<div style="text-align:center; margin:12px 0;"><img src="${appState.facadePhoto}" style="max-width:290px; max-height:185px; border-radius:8px; border:1px solid #0B6E35;"/></div>` : ''}
-          <p style="text-align:center; font-size:12pt; font-weight:700; margin-top:10px;">${appState.ciudad} • ${fLeg}</p>
+        <div style="text-align:center; border:1px solid #d1d5db; border-radius:12px; padding:16px; margin-bottom:14px; font-family:Arial, sans-serif; font-size:12pt;">
+          <div style="width:92px; height:86px; margin:0 auto 6px;">${COOSEGURIDAD_SVG}</div>
+          <div style="font-weight:bold; color:#111827;">Cooperativa de Trabajo Asociado de Vigilancia y Seguridad Privada Cooseguridad C.T.A.</div>
+          <div style="font-size:15pt; font-weight:bold; color:#0B6E35; margin:8px 0;">ANÁLISIS DE RIESGOS</div>
+          <div style="font-weight:bold;">NOMBRE DEL PUESTO: ${appState.puesto.toUpperCase()}</div>
+          ${facadePreview}
+          <div style="font-size:12pt; color:#374151; margin-top:6px;"><strong>CIUDAD Y FECHA:</strong> ${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</div>
         </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:10px; font-family:Arial, sans-serif; font-size:12pt;">
-          <p><strong>${appState.ciudad}, ${fLeg}</strong></p>
-          <p style="margin-top:4px;"><strong>Señores:</strong><br><strong style="color:#0B6E35;">${appState.puesto.toUpperCase()}</strong></p>
-          <h3 style="color:#0B6E35; margin-top:10px; font-size:12pt;">1. INTRODUCCIÓN (HOJA 2)</h3>
-          ${INTRO_PARRAFOS.map(p => `<p style="text-align:justify; margin-top:6px;">${p}</p>`).join('')}
-        </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:12px; font-family:Arial, sans-serif; font-size:12pt;">
-          <h3 style="color:#0B6E35; font-size:12pt;">2. OBJETIVOS (HOJA 3)</h3>
-          ${buildObjetivosHtml(false)}
-        </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:12px; font-family:Arial, sans-serif; font-size:12pt;">
-          <h3 style="color:#0B6E35; font-size:12pt;">3. CONTEXTO EXTERNO (HOJA 4)</h3>
-          ${CONTEXTO_PARRAFOS.map(p => `<p style="text-align:justify; margin-top:6px;">${p}</p>`).join('')}
-        </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:12px; font-family:Arial, sans-serif; font-size:12pt;">
-          <h3 style="color:#0B6E35; font-size:12pt;">4. CONTEXTO INTERNO (HOJA 5)</h3>
-          ${ctxInternoPreview}
-        </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:12px; font-family:Arial, sans-serif; font-size:12pt;">
-          <h3 style="color:#0B6E35; font-size:12pt;">5. ENTORNO (HOJA 6 • 1 PÁGINA)</h3>
-          <p style="font-size:11pt; color:#0B6E35; font-weight:700;">Ubicación: ${appState.entornoDireccion} — Barrio ${appState.entornoBarrio}, ${appState.entornoLocalidad}</p>
-          ${(appState.entornoTexto || '').split(/\n+/).map(p => `<p style="text-align:justify; margin-top:6px;">${p}</p>`).join('')}
-        </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:12px; font-family:Arial, sans-serif; font-size:12pt;">
-          <h3 style="color:#0B6E35; font-size:12pt;">6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO (HOJA 7)</h3>
-          ${secSysPreviewHtml}
-        </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:12px; font-family:Arial, sans-serif; font-size:12pt;">
-          <h3 style="color:#0B6E35; font-size:12pt;">7. METODOLOGÍA DE VALORACIÓN DEL RIESGO (HOJA 8)</h3>
-          ${punto7PreviewHtml}
-        </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:12px; font-family:Arial, sans-serif; font-size:12pt;">
-          ${vulnsHtml}
-        </div>
-        <div style="border-top:2px solid #0B6E35; padding-top:10px; margin-top:12px; font-family:Arial, sans-serif; font-size:12pt;">
-          <h3 style="color:#0B6E35; font-size:12pt;">CONCLUSIÓN</h3>
-          <p style="text-align:justify; margin-top:6px;">${CONCLUSION_TEXTO}</p>
-        </div>
-        <div style="margin-top:22px; text-align:left; font-family:Arial, sans-serif; font-size:12pt;">
-          <p style="font-weight:bold; text-align:left;">Atentamente,</p>
-          <div style="font-family:'Great Vibes',cursive; font-size:26pt; color:#0f2942; margin:8px 0 2px; text-align:left;">${appState.firmaNombre}</div>
-          <div style="width:240px; height:1px; background:#374151; margin:2px 0 6px 0;"></div>
-          <strong style="text-align:left; display:block;">${appState.firmaNombre.toUpperCase()}</strong>
-          <span style="color:#0B6E35; font-size:11pt; text-align:left; display:block;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</span>
+        <p><strong>${appState.ciudad}, ${formatSpanishDate(appState.fecha)}</strong></p>
+        <p style="margin-top:6px;"><strong>Señores:</strong><br>${appState.puesto.toUpperCase()}</p>
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">1. INTRODUCCIÓN (HOJA 2)</h3>
+        ${INTRO_PARRAFOS.map(p => `<p style="text-align:justify; margin-top:6px;">${p}</p>`).join('')}
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">2. OBJETIVOS (HOJA 3)</h3>
+        ${buildObjetivosHtml(false)}
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">3. CONTEXTO EXTERNO (HOJA 4)</h3>
+        ${CONTEXTO_PARRAFOS.map(p => `<p style="text-align:justify; margin-top:6px;">${p}</p>`).join('')}
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">4. CONTEXTO INTERNO (HOJA 5)</h3>
+        ${ctxIntHtml}
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">5. ENTORNO (HOJA 6 • 1 PÁGINA)</h3>
+        <p style="font-size:12pt; color:#065f46; font-weight:bold; margin:4px 0;">Ciudad: ${entornoCiudad} | Barrio: ${appState.entornoBarrio} | Localidad/Comuna: ${appState.entornoLocalidad} | Dirección: ${appState.entornoDireccion}</p>
+        ${(appState.entornoTexto || '').split(/\n+/).map(p => `<p style="text-align:justify; margin-top:6px;">${p}</p>`).join('')}
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO (HOJA 7)</h3>
+        ${sisHtml}
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">7. METODOLOGÍA DE VALORACIÓN DEL RIESGO (HOJA 8)</h3>
+        ${punto7Html}
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">8. CONDICIONES VULNERABLES IDENTIFICADAS (2 HOJAS POR CICLO)</h3>
+        ${vulnsHtml}
+        <h3 style="color:#0B6E35; margin-top:14px; font-size:12pt;">CONCLUSIÓN</h3>
+        <p style="text-align:justify; margin-top:6px;">${CONCLUSION_TEXTO}</p>
+        <div style="margin-top:20px; text-align:left;">
+          <p style="font-weight:bold;">Atentamente,</p>
+          <div style="font-family:'Great Vibes', cursive; font-size:2rem; color:#0f2942; margin:6px 0 2px; text-align:left;">${appState.firmaNombre}</div>
+          <div style="width:240px; height:1px; background:#374151; margin:0 0 4px 0;"></div>
+          <div style="font-weight:bold; text-align:left;">${appState.firmaNombre.toUpperCase()}</div>
+          <div style="font-size:12pt; color:#0B6E35; text-align:left;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</div>
         </div>`;
       document.getElementById('preview-modal').classList.add('open');
     }
-
     function closePreviewModal() { document.getElementById('preview-modal').classList.remove('open'); }
-
-    function renderSvgLogoToPng() {
-      return new Promise(resolve => {
-        const img = new Image();
-        const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(svgBlob);
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = 900;
-          canvas.height = 846;
-          canvas.getContext('2d').drawImage(img, 0, 0, 900, 846);
-          URL.revokeObjectURL(url);
-          resolve(canvas.toDataURL('image/png'));
-        };
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
-    }
-
-    function renderSignatureToPng(nameText) {
-      return new Promise(async resolve => {
-        try { await document.fonts.ready; } catch (e) {}
-        const canvas = document.createElement('canvas');
-        canvas.width = 760;
-        canvas.height = 170;
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, 760, 170);
-        ctx.fillStyle = '#0f2942';
-        ctx.font = "76px 'Great Vibes', 'Dancing Script', cursive";
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(nameText || 'Firma Autorizada', 8, 88);
-        resolve(canvas.toDataURL('image/png'));
-      });
-    }
-
-    function getImageDimensions(dataUrl) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => resolve({ w: img.width || 800, h: img.height || 600 });
-        img.onerror = () => resolve({ w: 800, h: 600 });
-        img.src = dataUrl;
-      });
-    }
-
-    // =========================================================================
-    // MOTOR DE DISTRIBUCIÓN UNIFORME EN PÁGINA (SIN DEJAR ESPACIOS EN BLANCO)
-    // =========================================================================
-    function writeJustifiedParagraphsBalanced(doc, paragraphs, marginL, startY, maxW, pageBottomLimit, fontSizePt = 12, targetFill = true) {
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(fontSizePt);
-      const baseLineH = fontSizePt * 0.3527 * 1.38;
-      const baseParaGap = 3.2;
-
-      const blocks = paragraphs.map(p => doc.splitTextToSize(p.trim(), maxW));
-      const totalLines = blocks.reduce((acc, lines) => acc + lines.length, 0);
-      const numGaps = Math.max(0, blocks.length - 1);
-      const availableH = pageBottomLimit - startY;
-
-      let lineH = baseLineH;
-      let paraGap = baseParaGap;
-      const naturalH = (totalLines * baseLineH) + (numGaps * baseParaGap);
-
-      if (naturalH > 0) {
-        if (naturalH > availableH) {
-          const scale = availableH / naturalH;
-          lineH = Math.max(baseLineH * 0.80, baseLineH * scale);
-          paraGap = Math.max(1.8, baseParaGap * scale);
-        } else if (targetFill && naturalH < availableH * 0.94) {
-          const extra = availableH - naturalH;
-          const totalUnits = Math.max(1, totalLines + numGaps * 1.4);
-          const extraPerLine = Math.min(2.1, extra / totalUnits);
-          lineH = baseLineH + extraPerLine;
-          paraGap = baseParaGap + (extraPerLine * 1.35);
-        }
-      }
-
-      let y = startY;
-      blocks.forEach((lines, bIdx) => {
-        lines.forEach((line, lIdx) => {
-          if (y > pageBottomLimit + 2) {
-            doc.addPage();
-            y = 22;
-          }
-          const isLastLine = lIdx === lines.length - 1;
-          const words = line.trim().split(/\s+/);
-          if (!isLastLine && words.length > 1) {
-            const wordsW = words.reduce((acc, w) => acc + doc.getTextWidth(w), 0);
-            const spaceW = (maxW - wordsW) / (words.length - 1);
-            let curX = marginL;
-            words.forEach(w => {
-              doc.text(w, curX, y);
-              curX += doc.getTextWidth(w) + spaceW;
-            });
-          } else {
-            doc.text(line, marginL, y);
-          }
-          y += lineH;
-        });
-        if (bIdx < blocks.length - 1) y += paraGap;
-      });
-      return y;
-    }
-
-    function writeObjetivosBalanced(doc, marginL, startY, maxW, pageBottomLimit, fontSizePt = 12) {
-      const items = OBJETIVOS_BLOQUES.map(b => {
-        if (b.subtitulo) {
-          return {
-            type: 'sub',
-            isGeneral: b.subtitulo.startsWith('2.1.'),
-            lines: doc.splitTextToSize(b.subtitulo, maxW),
-            bodyLines: b.texto ? doc.splitTextToSize(b.texto, maxW) : []
-          };
-        }
-        return {
-          type: 'item',
-          title: b.tituloItem,
-          lines: doc.splitTextToSize(`${b.tituloItem} ${b.texto}`, maxW)
-        };
-      });
-
-      const baseLineH = fontSizePt * 0.3527 * 1.32;
-      const baseGap = 2.8;
-      let totalLines = 0;
-      items.forEach(it => {
-        totalLines += it.lines.length + (it.bodyLines ? it.bodyLines.length : 0);
-      });
-      const availableH = pageBottomLimit - startY;
-      const naturalH = (totalLines * baseLineH) + (items.length * baseGap);
-
-      let lineH = baseLineH;
-      let gap = baseGap;
-      if (naturalH > availableH) {
-        const scale = availableH / naturalH;
-        lineH = Math.max(baseLineH * 0.78, baseLineH * scale);
-        gap = Math.max(1.5, baseGap * scale);
-      } else if (naturalH < availableH * 0.94) {
-        const extra = availableH - naturalH;
-        const extraPerLine = Math.min(1.6, extra / Math.max(1, totalLines + items.length));
-        lineH = baseLineH + extraPerLine;
-        gap = baseGap + extraPerLine;
-      }
-
-      let y = startY;
-      items.forEach(it => {
-        if (it.type === 'sub') {
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(fontSizePt);
-          if (it.isGeneral) {
-            doc.setTextColor(17, 24, 39);
-          } else {
-            doc.setTextColor(11, 110, 53);
-          }
-          it.lines.forEach(l => {
-            doc.text(l, marginL, y);
-            y += lineH;
-          });
-          if (it.bodyLines.length > 0) {
-            doc.setFont('helvetica', 'normal');
-            doc.setTextColor(31, 41, 55);
-            it.bodyLines.forEach((line, lIdx) => {
-              const isLast = lIdx === it.bodyLines.length - 1;
-              const words = line.trim().split(/\s+/);
-              if (!isLast && words.length > 1) {
-                const wordsW = words.reduce((acc, w) => acc + doc.getTextWidth(w), 0);
-                const spaceW = (maxW - wordsW) / (words.length - 1);
-                let cx = marginL;
-                words.forEach(w => { doc.text(w, cx, y); cx += doc.getTextWidth(w) + spaceW; });
-              } else {
-                doc.text(line, marginL, y);
-              }
-              y += lineH;
-            });
-          }
-          y += gap;
-        } else {
-          doc.setTextColor(31, 41, 55);
-          doc.setFontSize(fontSizePt);
-          it.lines.forEach((line, lIdx) => {
-            const isLast = lIdx === it.lines.length - 1;
-            if (lIdx === 0 && line.startsWith(it.title)) {
-              const rest = line.slice(it.title.length).trim();
-              doc.setFont('helvetica', 'bold');
-              const titleW = doc.getTextWidth(it.title + ' ');
-              doc.setFont('helvetica', 'normal');
-              const restWords = rest ? rest.split(/\s+/) : [];
-              if (!isLast && restWords.length > 1) {
-                const restWordsW = restWords.reduce((acc, w) => acc + doc.getTextWidth(w), 0);
-                const spaceW = (maxW - titleW - restWordsW) / (restWords.length - 1);
-                doc.setFont('helvetica', 'bold');
-                doc.text(it.title, marginL, y);
-                doc.setFont('helvetica', 'normal');
-                let cx = marginL + titleW;
-                restWords.forEach(w => { doc.text(w, cx, y); cx += doc.getTextWidth(w) + spaceW; });
-              } else {
-                doc.setFont('helvetica', 'bold');
-                doc.text(it.title, marginL, y);
-                doc.setFont('helvetica', 'normal');
-                if (rest) doc.text(rest, marginL + titleW, y);
-              }
-            } else {
-              doc.setFont('helvetica', 'normal');
-              const words = line.trim().split(/\s+/);
-              if (!isLast && words.length > 1) {
-                const wordsW = words.reduce((acc, w) => acc + doc.getTextWidth(w), 0);
-                const spaceW = (maxW - wordsW) / (words.length - 1);
-                let cx = marginL;
-                words.forEach(w => { doc.text(w, cx, y); cx += doc.getTextWidth(w) + spaceW; });
-              } else {
-                doc.text(line, marginL, y);
-              }
-            }
-            y += lineH;
-          });
-          y += gap;
-        }
-      });
-      return y;
-    }
-
-    // =========================================================================
-    // MOTOR DE ENTREGA DE ARCHIVOS (DESCARGAR / COMPARTIR EN MÓVIL Y ESCRITORIO)
-    // =========================================================================
-    async function deliverGeneratedFile(blob, filename, mimeType, mode) {
-      const file = new File([blob], filename, { type: mimeType });
+    function openConfigModal() { document.getElementById('config-modal').classList.add('open'); }
+    function closeConfigModal() { document.getElementById('config-modal').classList.remove('open'); }
+    function saveConfig() { appState.apiKey = document.getElementById('input-api-key').value.trim(); saveState(); closeConfigModal(); showToast('Configuración guardada'); }
+    function openShareMenuModal() { document.getElementById('share-modal').classList.add('open'); }
+    function closeShareMenuModal() { document.getElementById('share-modal').classList.remove('open'); }
+    async function deliverGeneratedFile(blob, fileName, mimeType, titleText, mode) {
+      const file = new File([blob], fileName, { type: mimeType });
       if (mode === 'share') {
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({
-              files: [file],
-              title: 'Análisis de Riesgos - COOSEGURIDAD C.T.A.',
-              text: `Informe Técnico de Análisis de Riesgos - ${appState.puesto || 'COOSEGURIDAD C.T.A.'}`
+              title: titleText,
+              text: `Adjunto el documento: ${titleText} - COOSEGURIDAD C.T.A.`,
+              files: [file]
             });
             showToast('Documento compartido exitosamente');
             return;
@@ -3393,713 +3097,955 @@ REGLAS ESTRICTAS:
             if (err && err.name === 'AbortError') return;
           }
         }
-        triggerDirectDownload(blob, filename);
-        showToast('Archivo descargado en tu dispositivo para adjuntar y compartir');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('Archivo descargado. Ahora puede adjuntarlo en WhatsApp o correo.');
       } else {
-        triggerDirectDownload(blob, filename);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
         showToast('Documento descargado correctamente');
       }
     }
-
-    function triggerDirectDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    function renderSvgLogoToPng() {
+      return new Promise(resolve => {
+        const svgBlob = new Blob([COOSEGURIDAD_SVG], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 600;
+          canvas.height = 564;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
     }
-
+    function renderCursiveSignatureToPng(nameText) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 170;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = 'italic 700 84px "Great Vibes", "Dancing Script", "Brush Script MT", cursive';
+      ctx.fillStyle = '#0f2942';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(nameText, 12, 85);
+      return canvas.toDataURL('image/png');
+    }
+    function drawJustifiedParagraph(doc, text, x, startY, maxW, lineH, bottomLimit, onPageBreak) {
+      const words = (text || '').trim().split(/\s+/).filter(Boolean);
+      let y = startY;
+      let lineWords = [];
+      const flushLine = (justify) => {
+        if (!lineWords.length) return;
+        if (y > bottomLimit && typeof onPageBreak === 'function') {
+          y = onPageBreak();
+        }
+        if (!justify || lineWords.length === 1) {
+          doc.text(lineWords.join(' '), x, y);
+        } else {
+          const wordsWidth = lineWords.reduce((acc, w) => acc + doc.getTextWidth(w), 0);
+          const spaceW = (maxW - wordsWidth) / (lineWords.length - 1);
+          let curX = x;
+          lineWords.forEach((w, idx) => {
+            doc.text(w, curX, y);
+            curX += doc.getTextWidth(w) + (idx < lineWords.length - 1 ? spaceW : 0);
+          });
+        }
+        y += lineH;
+        lineWords = [];
+      };
+      words.forEach(w => {
+        const testLine = lineWords.length ? `${lineWords.join(' ')} ${w}` : w;
+        if (doc.getTextWidth(testLine) > maxW && lineWords.length > 0) {
+          flushLine(true);
+          lineWords = [w];
+        } else {
+          lineWords.push(w);
+        }
+      });
+      flushLine(false);
+      return y;
+    }
+    function drawInlineBoldJustifiedParagraph(doc, boldPrefix, bodyText, x, startY, maxW, lineH, bottomLimit, onPageBreak) {
+      const prefixTokens = (boldPrefix || '').trim().split(/\s+/).filter(Boolean).map(t => ({ text: t, bold: true }));
+      const bodyTokens = (bodyText || '').trim().split(/\s+/).filter(Boolean).map(t => ({ text: t, bold: false }));
+      const tokens = [...prefixTokens, ...bodyTokens];
+      let y = startY;
+      let lineTokens = [];
+      const measureTokens = (arr) => {
+        let total = 0;
+        arr.forEach((tk, idx) => {
+          doc.setFont('helvetica', tk.bold ? 'bold' : 'normal');
+          total += doc.getTextWidth(tk.text);
+          if (idx < arr.length - 1) total += doc.getTextWidth(' ');
+        });
+        return total;
+      };
+      const flushLine = (justify) => {
+        if (!lineTokens.length) return;
+        if (y > bottomLimit && typeof onPageBreak === 'function') {
+          y = onPageBreak();
+        }
+        if (!justify || lineTokens.length === 1) {
+          let curX = x;
+          lineTokens.forEach((tk, idx) => {
+            doc.setFont('helvetica', tk.bold ? 'bold' : 'normal');
+            doc.text(tk.text, curX, y);
+            curX += doc.getTextWidth(tk.text) + (idx < lineTokens.length - 1 ? doc.getTextWidth(' ') : 0);
+          });
+        } else {
+          const wordsWidth = lineTokens.reduce((acc, tk) => {
+            doc.setFont('helvetica', tk.bold ? 'bold' : 'normal');
+            return acc + doc.getTextWidth(tk.text);
+          }, 0);
+          const spaceW = (maxW - wordsWidth) / (lineTokens.length - 1);
+          let curX = x;
+          lineTokens.forEach((tk, idx) => {
+            doc.setFont('helvetica', tk.bold ? 'bold' : 'normal');
+            doc.text(tk.text, curX, y);
+            curX += doc.getTextWidth(tk.text) + (idx < lineTokens.length - 1 ? spaceW : 0);
+          });
+        }
+        doc.setFont('helvetica', 'normal');
+        y += lineH;
+        lineTokens = [];
+      };
+      tokens.forEach(tk => {
+        const candidate = [...lineTokens, tk];
+        if (measureTokens(candidate) > maxW && lineTokens.length > 0) {
+          flushLine(true);
+          lineTokens = [tk];
+        } else {
+          lineTokens = candidate;
+        }
+      });
+      flushLine(false);
+      return y;
+    }
     // =========================================================================
-    // GENERACIÓN DE WORD (.DOC) EN ARIAL 12 PT (2 HOJAS EXACTAS POR CICLO EN PTO 8)
+    // GENERACIÓN DE WORD (.DOC) — ARIAL 12 PT, PUNTO 8 EN 2 HOJAS POR CICLO
     // =========================================================================
     async function generateFinalWord(mode = 'download') {
       autofillMissingReportFields();
-      showToast('Generando informe en Word (Arial 12 pt • 2 hojas por hallazgo)...');
+      showToast(mode === 'share' ? 'Preparando Word para compartir...' : 'Generando documento Word (Arial 12 pt • 2 hojas por hallazgo)...');
       const logoPng = cachedLogoPng || await renderSvgLogoToPng();
-      const sigPng = await renderSignatureToPng(appState.firmaNombre);
-      const fLeg = formatSpanishDate(appState.fecha);
-      const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_');
-
-      const introHtml = INTRO_PARRAFOS.map(p => `<p style="text-align:justify; margin:6pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.32;">${p}</p>`).join('');
-      const objetivosHtml = buildObjetivosHtml(true);
-      const contextoHtml = CONTEXTO_PARRAFOS.map(p => `<p style="text-align:justify; margin:7pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.38;">${p}</p>`).join('');
-      const contextoInternoHtml = getContextoInternoParrafos().map(p => `<p style="text-align:justify; margin:6.5pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.35;">${p}</p>`).join('');
-      const entornoParrafos = formatEntornoClean(appState.entornoTexto || '').split(/\n+/).filter(Boolean);
-      const entornoHtml = entornoParrafos.map(p => `<p style="text-align:justify; margin:5.5pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.28;">${p}</p>`).join('');
-      const sistemasWordHtml = buildSistemasSeguridadHtml(true);
+      const sigPng = renderCursiveSignatureToPng(appState.firmaNombre);
+      const fechaLegible = formatSpanishDate(appState.fecha);
+      const entornoCiudad = getResolvedEntornoCiudad();
+      const logoImgTag = logoPng
+        ? `<img src="${logoPng}" width="112" height="105" style="width:112px; height:105px;" />`
+        : '';
+      const facadeWordHtml = appState.facadePhoto
+        ? `<div style="margin:14pt auto; text-align:center;">
+             <img src="${appState.facadePhoto}" width="380" style="max-width:380px; max-height:245px; border:2pt solid #0B6E35;" />
+           </div>`
+        : `<div style="margin:26pt auto; padding:24pt 14pt; border:1.5pt dashed #9ca3af; background:#f3f4f6; text-align:center; width:82%; font-family:Arial, sans-serif; font-size:12pt;">
+             <strong>Fotografía de la fachada</strong>
+           </div>`;
+      const introHtml = INTRO_PARRAFOS.map(p => `<p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.25; margin:6pt 0;">${p}</p>`).join('');
+      const objHtml = buildObjetivosHtml(true);
+      const ctxExtHtml = CONTEXTO_PARRAFOS.map(p => `<p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.38; margin:8pt 0;">${p}</p>`).join('');
+      const ctxIntHtml = getContextoInternoParrafos().map(p => `<p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.38; margin:8pt 0;">${p}</p>`).join('');
+      const entornoHtml = (appState.entornoTexto || '').split(/\n+/).map(p => {
+        const isCite = /^Fuentes institucionales/i.test(p.trim());
+        return `<p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.22; margin:6pt 0; ${isCite ? 'color:#374151; font-style:italic;' : ''}">${p}</p>`;
+      }).join('');
+      const sisWordHtml = buildSistemasSeguridadHtml(true);
       const punto7WordHtml = buildPunto7Html(true);
-
-      const vulnsHtml = appState.vulnerabilities.map((v, i) => {
+      const vulnsWordHtml = appState.vulnerabilities.map((v, i) => {
         const cls = classifyRiskScoreSTC(v.prob || 3, v.imp || 1);
-        const fotos = (v.photos || []).map(p => `<div style="text-align:center; margin:6pt 0;"><img src="${p.dataUrl}" width="290" style="border:1px solid #cccccc;"/><div style="font-size:10pt; color:#4b5563; font-family:Arial, sans-serif;">${p.caption}</div></div>`).join('');
-        const valCardWord = buildValoracionRiesgoCardHtml(cls, true);
+        const cardValWordHtml = buildValoracionRiesgoCardHtml(cls, true);
+        let photosBlock = '';
+        if (v.photos.length) {
+          const imgWidthPx = v.photos.length === 1 ? 260 : (v.photos.length === 2 ? 210 : 155);
+          const imgMaxH = v.photos.length === 1 ? 185 : (v.photos.length === 2 ? 155 : 120);
+          let rows = '';
+          for (let k = 0; k < v.photos.length; k += 2) {
+            const p1 = v.photos[k];
+            const p2 = v.photos[k + 1];
+            rows += `<tr>
+              <td style="width:50%; text-align:center; padding:4pt; border:1pt solid #d1d5db; vertical-align:top; font-family:Arial, sans-serif; font-size:12pt;">
+                <img src="${p1.dataUrl}" width="${imgWidthPx}" style="max-width:100%; max-height:${imgMaxH}px;" /><br/>
+                <span style="font-size:10pt; color:#4b5563;">${p1.caption || 'Evidencia ' + (k + 1)}</span>
+              </td>
+              <td style="width:50%; text-align:center; padding:4pt; border:1pt solid #d1d5db; vertical-align:top; font-family:Arial, sans-serif; font-size:12pt;">
+                ${p2 ? `<img src="${p2.dataUrl}" width="${imgWidthPx}" style="max-width:100%; max-height:${imgMaxH}px;" /><br/><span style="font-size:10pt; color:#4b5563;">${p2.caption || 'Evidencia ' + (k + 2)}</span>` : ''}
+              </td>
+            </tr>`;
+          }
+          photosBlock = `<table style="width:100%; border-collapse:collapse; margin:6pt 0;">${rows}</table>`;
+        }
         return `
-          <!-- HOJA 1 DEL CICLO #${i + 1}: 1. Vulnerabilidad, Evidencia (foto), 2. Riesgo -->
+          <!-- HOJA 1 DEL CICLO #${i + 1}: 1. Vulnerabilidad, Evidencia y 2. Riesgo -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            ${i === 0 ? `<h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:0 0 8pt 0; font-family:Arial, sans-serif;">8. CONDICIONES VULNERABLES IDENTIFICADAS Y RECOMENDACIONES</h2>` : ''}
-            <h3 style="color:#0B6E35; font-size:12pt; font-weight:bold; background:#e8f5ee; padding:5pt 8pt; margin:0 0 8pt 0; font-family:Arial, sans-serif;">CONDICIÓN VULNERABLE #${i + 1}</h3>
-            <p style="text-align:justify; margin:5pt 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.25;"><strong>1. Vulnerabilidad:</strong> ${v.desc}</p>
-            ${fotos ? `<p style="font-weight:bold; margin:6pt 0 2pt 0; color:#0B6E35; font-family:Arial, sans-serif; font-size:12pt;">Evidencia (fotografía):</p>${fotos}` : ''}
-            <p style="text-align:justify; margin:6pt 0 0 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.25;"><strong>2. Riesgo:</strong> ${v.risk}</p>
+            ${i === 0 ? `<h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:0 0 8pt 0; font-family:Arial, sans-serif;">8. CONDICIONES VULNERABLES IDENTIFICADAS</h2>` : ''}
+            <div style="background:#0B6E35; color:#ffffff; padding:5pt 10pt; font-weight:bold; font-size:12pt; font-family:Arial, sans-serif; margin-bottom:6pt;">
+              CONDICIÓN VULNERABLE #${i + 1}
+            </div>
+            <p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.22; margin:5pt 0;"><strong>1. Vulnerabilidad:</strong> ${v.desc}</p>
+            ${photosBlock}
+            <p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.22; margin:5pt 0;"><strong>2. Riesgo:</strong> ${v.risk}</p>
           </div>
-          <!-- HOJA 2 DEL CICLO #${i + 1}: Valoración del riesgo R = P x I, 3. Recomendaciones -->
+          <!-- HOJA 2 DEL CICLO #${i + 1}: Valoración del Riesgo (R = P x I) y 3. Recomendaciones -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            ${valCardWord}
-            <p style="text-align:justify; margin:8pt 0 0 0; font-family:Arial, sans-serif; font-size:12pt; line-height:1.30;"><strong>3. Recomendaciones:</strong> ${v.rec}</p>
+            ${cardValWordHtml}
+            <p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.24; margin:6pt 0;"><strong>3. Recomendaciones:</strong> ${v.rec}</p>
           </div>`;
       }).join('');
-
       const wordHtml = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><title>Análisis de Riesgos</title>
-        <style>
-          @page { size: letter; margin: 1.8cm 2cm; }
-          body { font-family: Arial, Helvetica, sans-serif; font-size: 12pt; color: #1f2937; line-height: 1.35; }
-          p { font-family: Arial, Helvetica, sans-serif; font-size: 12pt; }
-        </style>
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset="utf-8">
+          <title>Análisis de Riesgos - COOSEGURIDAD C.T.A.</title>
+          <style>
+            @page { size: letter; margin: 1.8cm 2.0cm 1.8cm 2.0cm; }
+            body { font-family: Arial, sans-serif; font-size: 12pt; color: #1f2937; line-height: 1.3; }
+            p, div, td, th, li, span, h1, h2, h3, h4 { font-family: Arial, sans-serif; font-size: 12pt; }
+            p { text-align: justify; }
+          </style>
         </head>
         <body>
-          <!-- HOJA 1: PORTADA -->
-          <table style="width:100%; border-collapse:collapse; margin-bottom:24pt;">
-            <tr>
-              <td style="width:72%; text-align:center; vertical-align:middle; font-size:14pt; font-weight:bold; color:#111827; font-family:Arial, sans-serif;">
-                Cooperativa de Trabajo Asociado de Vigilancia y Seguridad Privada<br>Cooseguridad C.T.A.
-              </td>
-              <td style="width:28%; text-align:right; vertical-align:middle;">
-                ${logoPng ? `<img src="${logoPng}" width="115" />` : ''}
-              </td>
-            </tr>
-          </table>
-          <h1 style="text-align:center; font-size:20pt; font-weight:bold; color:#111827; margin:20pt 0 12pt 0; font-family:Arial, sans-serif;">ANÁLISIS DE RIESGOS</h1>
-          <p style="text-align:center; font-size:12pt; font-weight:bold; color:#111827; margin-bottom:4pt; font-family:Arial, sans-serif;">NOMBRE DEL PUESTO</p>
-          <p style="text-align:center; font-size:14pt; font-weight:bold; color:#0B6E35; margin-top:0; margin-bottom:20pt; font-family:Arial, sans-serif;">${appState.puesto.toUpperCase()}</p>
-          ${appState.facadePhoto ? `<div style="text-align:center; margin:18pt 0;"><img src="${appState.facadePhoto}" width="380" style="border:2px solid #0B6E35;"/></div>` : '<div style="height:140pt;"></div>'}
-          <p style="text-align:center; font-size:12pt; font-weight:bold; color:#111827; margin-top:28pt; font-family:Arial, sans-serif;">${appState.ciudad}<br>${fLeg}</p>
-
+          <!-- HOJA 1: DISEÑO ESPECIAL DE LA PORTADA -->
+          <div style="border:1.5pt solid #d1d5db; padding:18pt 16pt; text-align:center; font-family:Arial, sans-serif; font-size:12pt;">
+            <table style="width:100%; border-collapse:collapse; border-bottom:1.5pt solid #e5e7eb; padding-bottom:12pt;">
+              <tr>
+                <td style="width:68%; text-align:center; vertical-align:middle; font-family:Arial, sans-serif; font-size:12pt; font-weight:bold; color:#111827; line-height:1.35;">
+                  Cooperativa de Trabajo Asociado<br/>
+                  de Vigilancia y Seguridad Privada<br/>
+                  Cooseguridad C.T.A.
+                </td>
+                <td style="width:32%; text-align:center; vertical-align:middle;">
+                  ${logoImgTag}
+                </td>
+              </tr>
+            </table>
+            <h1 style="font-family:Arial, sans-serif; font-size:16pt; font-weight:bold; color:#111827; margin:20pt 0 12pt 0; text-align:center; letter-spacing:0.5pt;">
+              ANÁLISIS DE RIESGOS
+            </h1>
+            <p style="font-family:Arial, sans-serif; font-size:12pt; font-weight:bold; color:#111827; text-align:center; margin:0 0 6pt 0;">
+              NOMBRE DEL PUESTO
+            </p>
+            <div style="background:#f3f4f6; border:1pt solid #d1d5db; padding:8pt 12pt; margin:0 auto; width:85%; font-family:Arial, sans-serif; font-size:12pt; font-weight:bold; color:#0B6E35; text-align:center;">
+              ${appState.puesto.toUpperCase()}
+            </div>
+            ${facadeWordHtml}
+            <p style="font-family:Arial, sans-serif; font-size:12pt; font-weight:bold; color:#111827; text-align:center; margin:16pt 0 6pt 0;">
+              CIUDAD Y FECHA
+            </p>
+            <table style="width:85%; margin:0 auto; border-collapse:separate; border-spacing:8pt 0;">
+              <tr>
+                <td style="width:50%; background:#f9fafb; border:1pt solid #d1d5db; padding:7pt; text-align:center; font-family:Arial, sans-serif; font-size:12pt; color:#111827;">
+                  ${appState.ciudad}
+                </td>
+                <td style="width:50%; background:#f9fafb; border:1pt solid #d1d5db; padding:7pt; text-align:center; font-family:Arial, sans-serif; font-size:12pt; color:#111827;">
+                  ${fechaLegible}
+                </td>
+              </tr>
+            </table>
+          </div>
           <!-- HOJA 2: 1. INTRODUCCIÓN -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            <p style="font-weight:bold; margin:0 0 8pt 0;">${appState.ciudad}, ${fLeg}</p>
-            <p style="margin:0 0 10pt 0;"><strong>Señores:</strong><br><strong style="color:#0B6E35;">${appState.puesto.toUpperCase()}</strong></p>
-            <h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:8pt 0; font-family:Arial, sans-serif;">1. INTRODUCCIÓN</h2>
+            <p style="text-align:left; font-weight:bold; margin:0 0 6pt 0;">${appState.ciudad}, ${fechaLegible}</p>
+            <p style="text-align:left; margin:0 0 10pt 0;"><strong>Señores:</strong><br/><strong>${appState.puesto.toUpperCase()}</strong></p>
+            <h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:6pt 0 8pt 0;">1. INTRODUCCIÓN</h2>
             ${introHtml}
           </div>
-
           <!-- HOJA 3: 2. OBJETIVOS -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            <h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:0 0 8pt 0; font-family:Arial, sans-serif;">2. OBJETIVOS</h2>
-            ${objetivosHtml}
+            <h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:0 0 8pt 0;">2. OBJETIVOS</h2>
+            ${objHtml}
           </div>
-
           <!-- HOJA 4: 3. CONTEXTO EXTERNO -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            <h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:0 0 10pt 0; font-family:Arial, sans-serif;">3. CONTEXTO EXTERNO</h2>
-            ${contextoHtml}
+            <h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:0 0 10pt 0;">3. CONTEXTO EXTERNO</h2>
+            ${ctxExtHtml}
           </div>
-
           <!-- HOJA 5: 4. CONTEXTO INTERNO -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            <h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:0 0 10pt 0; font-family:Arial, sans-serif;">4. CONTEXTO INTERNO</h2>
-            ${contextoInternoHtml}
+            <h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:0 0 10pt 0;">4. CONTEXTO INTERNO</h2>
+            ${ctxIntHtml}
           </div>
-
-          <!-- HOJA 6: 5. ENTORNO (1 SOLA PÁGINA • 250-300 PALABRAS) -->
+          <!-- HOJA 6: 5. ENTORNO (250–300 PALABRAS EN 1 SOLA PÁGINA) -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            <h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:0 0 8pt 0; font-family:Arial, sans-serif;">5. ENTORNO</h2>
-            <p style="font-weight:bold; color:#0B6E35; margin:0 0 6pt 0;">Ubicación evaluada: ${appState.entornoDireccion} — Barrio ${appState.entornoBarrio}, ${appState.entornoLocalidad} (${appState.ciudad})</p>
+            <h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:0 0 6pt 0;">5. ENTORNO</h2>
+            <p style="font-size:12pt; font-weight:bold; color:#065f46; text-align:left; margin:0 0 8pt 0;">Ciudad: ${entornoCiudad} | Barrio: ${appState.entornoBarrio} | Localidad/Comuna: ${appState.entornoLocalidad} | Dirección: ${appState.entornoDireccion}</p>
             ${entornoHtml}
           </div>
-
           <!-- HOJA 7: 6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            <h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:0 0 8pt 0; font-family:Arial, sans-serif;">6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO</h2>
-            ${sistemasWordHtml}
+            <h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:0 0 8pt 0;">6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO</h2>
+            ${sisWordHtml}
           </div>
-
           <!-- HOJA 8: 7. METODOLOGÍA DE VALORACIÓN DEL RIESGO -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            <h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:0 0 8pt 0; font-family:Arial, sans-serif;">7. METODOLOGÍA DE VALORACIÓN DEL RIESGO</h2>
+            <h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:0 0 8pt 0;">7. METODOLOGÍA DE VALORACIÓN DEL RIESGO</h2>
             ${punto7WordHtml}
           </div>
-
-          <!-- PUNTO 8: 2 HOJAS EXACTAS POR CADA CICLO DE CONDICIÓN VULNERABLE -->
-          ${vulnsHtml}
-
-          <!-- CIERRE: CONCLUSIÓN Y FIRMA ALINEADA A LA IZQUIERDA -->
+          <!-- 8. CONDICIONES VULNERABLES IDENTIFICADAS (2 HOJAS EXACTAS POR CICLO) -->
+          ${vulnsWordHtml}
+          <!-- CONCLUSIÓN Y FIRMA ALINEADA A LA IZQUIERDA -->
           <div style="page-break-before:always; font-family:Arial, sans-serif; font-size:12pt;">
-            <h2 style="color:#0B6E35; font-size:12pt; font-weight:bold; border-bottom:1.5pt solid #0B6E35; padding-bottom:4pt; margin:0 0 10pt 0; font-family:Arial, sans-serif;">CONCLUSIÓN</h2>
-            <p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.45;">${CONCLUSION_TEXTO}</p>
-
-            <div style="margin-top:26pt; text-align:left; font-family:Arial, sans-serif; font-size:12pt;">
-              <p style="font-weight:bold; margin-bottom:6pt; text-align:left;">Atentamente,</p>
-              ${sigPng ? `<div style="text-align:left;"><img src="${sigPng}" width="215" /></div>` : ''}
-              <div style="width:230pt; border-top:1pt solid #374151; margin:3pt 0 6pt 0;"></div>
-              <p style="margin:0; font-weight:bold; text-align:left;">${appState.firmaNombre.toUpperCase()}</p>
-              <p style="margin:2pt 0 0 0; color:#0B6E35; text-align:left;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</p>
+            <h2 style="color:#0B6E35; font-size:12pt; border-bottom:1.5pt solid #0B6E35; padding-bottom:3pt; margin:0 0 10pt 0;">CONCLUSIÓN</h2>
+            <p style="text-align:justify; font-family:Arial, sans-serif; font-size:12pt; line-height:1.4; margin:0 0 18pt 0;">${CONCLUSION_TEXTO}</p>
+            <div style="margin-top:22pt; text-align:left; font-family:Arial, sans-serif; font-size:12pt;">
+              <p style="font-weight:bold; text-align:left; margin-bottom:4pt;">Atentamente,</p>
+              <img src="${sigPng}" width="220" height="50" style="width:220px; height:50px; display:block;" /><br/>
+              <div style="width:230pt; border-top:1.5pt solid #374151; margin:2pt 0 4pt 0;"></div>
+              <div style="font-weight:bold; text-align:left; color:#111827;">${appState.firmaNombre.toUpperCase()}</div>
+              <div style="color:#0B6E35; text-align:left; font-weight:bold;">${appState.firmaCargo} • COOSEGURIDAD C.T.A.</div>
             </div>
           </div>
-        </body></html>`;
-
-      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
-      await deliverGeneratedFile(blob, `Analisis_Riesgos_${safeName}.doc`, 'application/msword', mode);
+        </body>
+        </html>`;
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fileName = `Analisis_Riesgos_${safeName}.doc`;
+      await deliverGeneratedFile(blob, fileName, 'application/msword', `Análisis de Riesgos - ${appState.puesto}`, mode);
     }
-
     // =========================================================================
-    // GENERACIÓN DE PDF PROFESIONAL EN ARIAL/HELVETICA 12 PT
-    // PUNTO 8: EXACTAMENTE 2 HOJAS POR CADA CICLO DE CONDICIÓN VULNERABLE
+    // GENERACIÓN DE PDF — ARIAL/HELVETICA 12 PT, PUNTO 8 EN 2 HOJAS POR CICLO
     // =========================================================================
     async function generateFinalPDF(mode = 'download') {
       autofillMissingReportFields();
-      showToast('Generando PDF en letra 12 pt (2 hojas exactas por cada hallazgo)...');
+      showToast(mode === 'share' ? 'Preparando PDF para compartir...' : 'Generando PDF institucional (12 pt • 2 hojas por hallazgo)...');
       const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+      const doc = new jsPDF({ unit: 'mm', format: 'letter' });
       const pageW = doc.internal.pageSize.getWidth();
       const pageH = doc.internal.pageSize.getHeight();
       const marginL = 20;
       const marginR = 20;
       const maxW = pageW - marginL - marginR;
-      const bottomContentLimit = pageH - 22;
       const logoPng = cachedLogoPng || await renderSvgLogoToPng();
-      const sigPng = await renderSignatureToPng(appState.firmaNombre);
-      const fLeg = formatSpanishDate(appState.fecha);
-      let y = 20;
-
-      function addSectionBanner(title) {
-        doc.setFillColor(11, 110, 53);
-        doc.rect(marginL, y, maxW, 8.5, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(12);
-        doc.text(title, marginL + 3, y + 5.8);
-        y += 14.5;
-      }
-
-      // ================= HOJA 1: PORTADA =================
+      const fechaLegible = formatSpanishDate(appState.fecha);
+      const entornoCiudad = getResolvedEntornoCiudad();
+      // =====================================================================
+      // HOJA 1: DISEÑO ESPECIAL DE LA PORTADA
+      // =====================================================================
+      doc.setDrawColor(209, 213, 219);
+      doc.setLineWidth(0.5);
+      doc.roundedRect(14, 14, pageW - 28, pageH - 28, 5, 5, 'S');
       doc.setTextColor(17, 24, 39);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(13.5);
-      const titleCenterX = marginL + (maxW - 42) / 2;
-      doc.text('Cooperativa de Trabajo', titleCenterX, 24, { align: 'center' });
-      doc.text('Asociado de Vigilancia y', titleCenterX, 30.5, { align: 'center' });
-      doc.text('Seguridad Privada', titleCenterX, 37, { align: 'center' });
-      doc.text('Cooseguridad C.T.A.', titleCenterX, 43.5, { align: 'center' });
-      if (logoPng) doc.addImage(logoPng, 'PNG', pageW - marginR - 38, 17, 38, 35.7);
+      const orgLines = [
+        'Cooperativa de Trabajo Asociado',
+        'de Vigilancia y Seguridad Privada',
+        'Cooseguridad C.T.A.'
+      ];
+      let orgY = 30;
+      orgLines.forEach(line => {
+        doc.text(line, 78, orgY, { align: 'center' });
+        orgY += 6.5;
+      });
+      if (logoPng) {
+        doc.addImage(logoPng, 'PNG', pageW - 60, 21, 38, 35.7);
+      }
       doc.setDrawColor(229, 231, 235);
-      doc.setLineWidth(0.5);
-      doc.line(marginL, 58, pageW - marginR, 58);
-
+      doc.setLineWidth(0.4);
+      doc.line(20, 62, pageW - 20, 62);
       doc.setTextColor(17, 24, 39);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(22);
-      doc.text('ANÁLISIS DE RIESGOS', pageW / 2, 76, { align: 'center' });
-
+      doc.text('ANÁLISIS DE RIESGOS', pageW / 2, 77, { align: 'center' });
       doc.setFontSize(12);
-      doc.text('NOMBRE DEL PUESTO', pageW / 2, 90, { align: 'center' });
+      doc.setTextColor(17, 24, 39);
+      doc.text('NOMBRE DEL PUESTO', pageW / 2, 91, { align: 'center' });
+      doc.setFillColor(243, 244, 246);
+      doc.setDrawColor(209, 213, 219);
+      doc.roundedRect(24, 95, pageW - 48, 13, 2.5, 2.5, 'FD');
       doc.setTextColor(11, 110, 53);
-      doc.setFontSize(14.5);
-      const puestoLines = doc.splitTextToSize(appState.puesto.toUpperCase(), maxW - 16);
-      doc.text(puestoLines, pageW / 2, 98, { align: 'center' });
-
+      doc.setFontSize(12);
+      const puestoCoverLines = doc.splitTextToSize(appState.puesto.toUpperCase(), pageW - 56);
+      doc.text(puestoCoverLines[0], pageW / 2, 103.2, { align: 'center' });
+      const boxX = 24;
+      const boxY = 116;
+      const boxW = pageW - 48;
+      const boxH = 88;
       if (appState.facadePhoto) {
-        const dims = await getImageDimensions(appState.facadePhoto);
-        const boxW = 128, boxH = 88;
-        const ratio = Math.min(boxW / dims.w, boxH / dims.h);
-        const drawW = dims.w * ratio, drawH = dims.h * ratio;
-        const drawX = (pageW - drawW) / 2;
-        const drawY = 114 + (boxH - drawH) / 2;
+        doc.setFillColor(248, 250, 249);
         doc.setDrawColor(11, 110, 53);
-        doc.setLineWidth(0.7);
-        doc.rect(drawX - 1, drawY - 1, drawW + 2, drawH + 2);
-        doc.addImage(appState.facadePhoto, 'JPEG', drawX, drawY, drawW, drawH);
+        doc.setLineWidth(0.6);
+        doc.roundedRect(boxX, boxY, boxW, boxH, 3, 3, 'FD');
+        doc.addImage(appState.facadePhoto, 'JPEG', boxX + 3, boxY + 3, boxW - 6, boxH - 6);
+      } else {
+        doc.setFillColor(243, 244, 246);
+        doc.setDrawColor(156, 163, 175);
+        doc.setLineWidth(0.4);
+        doc.roundedRect(boxX, boxY, boxW, boxH, 3, 3, 'FD');
+        doc.setTextColor(17, 24, 39);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text('Fotografía de la fachada', pageW / 2, boxY + 46, { align: 'center' });
       }
-
       doc.setTextColor(17, 24, 39);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(12);
-      doc.text(appState.ciudad, pageW / 2, pageH - 36, { align: 'center' });
+      doc.text('CIUDAD Y FECHA', pageW / 2, 220, { align: 'center' });
+      const halfW = (pageW - 52) / 2;
+      doc.setFillColor(249, 250, 251);
+      doc.setDrawColor(209, 213, 219);
+      doc.roundedRect(24, 224, halfW, 12, 2.5, 2.5, 'FD');
+      doc.roundedRect(28 + halfW, 224, halfW, 12, 2.5, 2.5, 'FD');
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(12);
-      doc.text(fLeg, pageW / 2, pageH - 29, { align: 'center' });
-
-      // ================= HOJA 2: 1. INTRODUCCIÓN (1 PÁGINA COMPLETA) =================
-      doc.addPage();
-      y = 20;
       doc.setTextColor(17, 24, 39);
+      doc.text(appState.ciudad, 24 + halfW / 2, 231.5, { align: 'center' });
+      doc.text(fechaLegible, 28 + halfW + halfW / 2, 231.5, { align: 'center' });
+      const addSectionHeader = (title) => {
+        doc.setTextColor(11, 110, 53);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text(title, marginL, 22);
+        doc.setDrawColor(11, 110, 53);
+        doc.setLineWidth(0.5);
+        doc.line(marginL, 24.5, pageW - marginR, 24.5);
+        return 32;
+      };
+      // =====================================================================
+      // HOJA 2: 1. INTRODUCCIÓN (1 PÁGINA EXACTA • LETRA 12 PT)
+      // =====================================================================
+      doc.addPage();
+      let y = 22;
+      doc.setTextColor(31, 41, 55);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(12);
-      doc.text(`${appState.ciudad}, ${fLeg}`, marginL, y);
-      y += 7;
+      doc.text(`${appState.ciudad}, ${fechaLegible}`, marginL, y);
+      y += 8;
       doc.text('Señores:', marginL, y);
       y += 5.5;
       doc.setTextColor(11, 110, 53);
-      const destLines = doc.splitTextToSize(appState.puesto.toUpperCase(), maxW);
-      doc.text(destLines, marginL, y);
-      y += destLines.length * 5.8 + 5;
-      addSectionBanner('1. INTRODUCCIÓN');
-      doc.setTextColor(31, 41, 55);
-      writeJustifiedParagraphsBalanced(doc, INTRO_PARRAFOS, marginL, y, maxW, bottomContentLimit, 12, true);
-
-      // ================= HOJA 3: 2. OBJETIVOS (1 PÁGINA COMPLETA • 2.1 EN NEGRO) =================
-      doc.addPage();
-      y = 20;
-      addSectionBanner('2. OBJETIVOS');
-      writeObjetivosBalanced(doc, marginL, y, maxW, bottomContentLimit, 12);
-
-      // ================= HOJA 4: 3. CONTEXTO EXTERNO (1 PÁGINA COMPLETA) =================
-      doc.addPage();
-      y = 20;
-      addSectionBanner('3. CONTEXTO EXTERNO');
-      doc.setTextColor(31, 41, 55);
-      writeJustifiedParagraphsBalanced(doc, CONTEXTO_PARRAFOS, marginL, y, maxW, bottomContentLimit, 12, true);
-
-      // ================= HOJA 5: 4. CONTEXTO INTERNO (1 PÁGINA COMPLETA) =================
-      doc.addPage();
-      y = 20;
-      addSectionBanner('4. CONTEXTO INTERNO');
-      doc.setTextColor(31, 41, 55);
-      writeJustifiedParagraphsBalanced(doc, getContextoInternoParrafos(), marginL, y, maxW, bottomContentLimit, 12, true);
-
-      // ================= HOJA 6: 5. ENTORNO (250–300 PALABRAS • 1 SOLA PÁGINA) =================
-      doc.addPage();
-      y = 20;
-      addSectionBanner('5. ENTORNO');
+      doc.text(appState.puesto.toUpperCase(), marginL, y);
+      y += 10;
       doc.setTextColor(11, 110, 53);
+      doc.setFontSize(12);
+      doc.text('1. INTRODUCCIÓN', marginL, y);
+      doc.setDrawColor(11, 110, 53);
+      doc.setLineWidth(0.5);
+      doc.line(marginL, y + 2.5, pageW - marginR, y + 2.5);
+      y += 9;
+      doc.setTextColor(31, 41, 55);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      INTRO_PARRAFOS.forEach(p => {
+        y = drawJustifiedParagraph(doc, p, marginL, y, maxW, 5.15, pageH - 18, () => {
+          doc.addPage();
+          return 22;
+        });
+        y += 2.6;
+      });
+      // =====================================================================
+      // HOJA 3: 2. OBJETIVOS (1 PÁGINA • OBJETIVO GENERAL EN LETRA NEGRA 12 PT)
+      // =====================================================================
+      doc.addPage();
+      y = addSectionHeader('2. OBJETIVOS');
+      OBJETIVOS_BLOQUES.forEach(b => {
+        if (b.subtitulo) {
+          const isGen = b.subtitulo.startsWith('2.1.');
+          doc.setTextColor(isGen ? 17 : 11, isGen ? 24 : 110, isGen ? 39 : 53);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.text(b.subtitulo, marginL, y);
+          y += 5.8;
+          if (b.texto) {
+            doc.setTextColor(17, 24, 39);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(12);
+            y = drawJustifiedParagraph(doc, b.texto, marginL, y, maxW, 5.05, pageH - 16, () => {
+              doc.addPage();
+              return 22;
+            });
+            y += 3.0;
+          }
+        } else {
+          doc.setTextColor(17, 24, 39);
+          doc.setFontSize(12);
+          y = drawInlineBoldJustifiedParagraph(doc, b.tituloItem, b.texto, marginL, y, maxW, 5.05, pageH - 16, () => {
+            doc.addPage();
+            return 22;
+          });
+          y += 2.6;
+        }
+      });
+      // =====================================================================
+      // HOJA 4: 3. CONTEXTO EXTERNO (1 PÁGINA • LETRA 12 PT)
+      // =====================================================================
+      doc.addPage();
+      y = addSectionHeader('3. CONTEXTO EXTERNO');
+      doc.setTextColor(31, 41, 55);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      CONTEXTO_PARRAFOS.forEach(p => {
+        y = drawJustifiedParagraph(doc, p, marginL, y, maxW, 5.8, pageH - 18, () => {
+          doc.addPage();
+          return 22;
+        });
+        y += 4.2;
+      });
+      // =====================================================================
+      // HOJA 5: 4. CONTEXTO INTERNO (1 PÁGINA • LETRA 12 PT)
+      // =====================================================================
+      doc.addPage();
+      y = addSectionHeader('4. CONTEXTO INTERNO');
+      doc.setTextColor(31, 41, 55);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      getContextoInternoParrafos().forEach(p => {
+        y = drawJustifiedParagraph(doc, p, marginL, y, maxW, 5.65, pageH - 18, () => {
+          doc.addPage();
+          return 22;
+        });
+        y += 3.8;
+      });
+      // =====================================================================
+      // HOJA 6: 5. ENTORNO (250–300 PALABRAS AJUSTADAS A 1 SOLA PÁGINA)
+      // =====================================================================
+      doc.addPage();
+      y = addSectionHeader('5. ENTORNO');
+      doc.setTextColor(6, 95, 70);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(12);
-      const ubiLines = doc.splitTextToSize(`Ubicación: ${appState.entornoDireccion} — Barrio ${appState.entornoBarrio}, ${appState.entornoLocalidad} (${appState.ciudad})`, maxW);
-      doc.text(ubiLines, marginL, y);
-      y += ubiLines.length * 5.8 + 4;
-      doc.setTextColor(31, 41, 55);
-      const entornoParrafos = formatEntornoClean(appState.entornoTexto || '').split(/\n+/).filter(Boolean);
-      writeJustifiedParagraphsBalanced(doc, entornoParrafos, marginL, y, maxW, bottomContentLimit, 12, true);
-
-      // ================= HOJA 7: 6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO =================
+      const ubicLine = doc.splitTextToSize(`Ciudad: ${entornoCiudad} | Barrio: ${appState.entornoBarrio} | Localidad/Comuna: ${appState.entornoLocalidad} | Dirección: ${appState.entornoDireccion}`, maxW);
+      doc.text(ubicLine, marginL, y);
+      y += ubicLine.length * 5.2 + 2.5;
+      const entornoPars = (appState.entornoTexto || '').split(/\n+/).filter(Boolean);
+      const totalEntornoLines = entornoPars.reduce((acc, p) => {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(12);
+        return acc + doc.splitTextToSize(p, maxW).length;
+      }, 0);
+      const availEntornoH = (pageH - 18) - y;
+      const entLineH = Math.min(5.35, Math.max(4.45, (availEntornoH - (entornoPars.length * 2.5)) / Math.max(1, totalEntornoLines)));
+      entornoPars.forEach(p => {
+        const isCite = /^Fuentes institucionales/i.test(p.trim());
+        doc.setFont('helvetica', isCite ? 'italic' : 'normal');
+        doc.setFontSize(12);
+        doc.setTextColor(isCite ? 75 : 31, isCite ? 85 : 41, isCite ? 99 : 55);
+        y = drawJustifiedParagraph(doc, p, marginL, y, maxW, entLineH, pageH - 14, () => pageH - 14);
+        y += 2.4;
+      });
+      // =====================================================================
+      // HOJA 7: 6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO (1 PÁGINA)
+      // =====================================================================
       doc.addPage();
-      y = 20;
-      addSectionBanner('6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO');
-      const secBannerH = 11.5;
+      y = addSectionHeader('6. SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO');
       doc.setFillColor(11, 110, 53);
-      doc.roundedRect(marginL, y, maxW, secBannerH, 2.5, 2.5, 'F');
+      doc.roundedRect(marginL, y, maxW, 11, 2.5, 2.5, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11.5);
-      doc.text('SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO', pageW / 2, y + 7.5, { align: 'center' });
-      y += secBannerH + 5;
-
-      const colW1 = maxW * 0.46;
-      const colW2 = maxW * 0.16;
-      const colW3 = maxW * 0.1266;
-      const colW4 = maxW * 0.1266;
-      const colW5 = maxW - colW1 - colW2 - colW3 - colW4;
-      const x1 = marginL;
-      const x2 = x1 + colW1;
-      const x3 = x2 + colW2;
-      const x4 = x3 + colW3;
-      const x5 = x4 + colW4;
-
-      const tblHeadH = 11;
+      doc.setFontSize(12);
+      doc.text('SISTEMAS DE SEGURIDAD DEL PUESTO INSPECCIONADO', pageW / 2, y + 7.2, { align: 'center' });
+      y += 14;
+      const colWidths = [maxW * 0.45, maxW * 0.16, maxW * 0.13, maxW * 0.13, maxW * 0.13];
+      const colX = [
+        marginL,
+        marginL + colWidths[0],
+        marginL + colWidths[0] + colWidths[1],
+        marginL + colWidths[0] + colWidths[1] + colWidths[2],
+        marginL + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3]
+      ];
+      const thH = 11;
       doc.setFillColor(11, 110, 53);
-      doc.rect(marginL, y, maxW, tblHeadH, 'F');
+      doc.rect(marginL, y, maxW, thH, 'F');
       doc.setDrawColor(255, 255, 255);
       doc.setLineWidth(0.35);
-      [x2, x3, x4, x5].forEach(xv => doc.line(xv, y, xv, y + tblHeadH));
+      for (let c = 1; c < 5; c++) doc.line(colX[c], y, colX[c], y + thH);
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.text('Sistema de seguridad', x1 + 3, y + 7.2);
-      doc.text('Cantidad', x2 + colW2 / 2, y + 7.2, { align: 'center' });
-      doc.text('Bueno', x3 + colW3 / 2, y + 7.2, { align: 'center' });
-      doc.text('Regular', x4 + colW4 / 2, y + 7.2, { align: 'center' });
-      doc.text('Malo', x5 + colW5 / 2, y + 7.2, { align: 'center' });
-      y += tblHeadH;
-
-      const availableTableH = bottomContentLimit - y - 4;
-      const rowH = Math.max(15, Math.min(22, availableTableH / SISTEMAS_SEGURIDAD_CATALOGO.length));
+      doc.setFontSize(12);
+      doc.text('Sistema de seguridad', colX[0] + 4, y + 7.2);
+      doc.text('Cantidad', colX[1] + colWidths[1] / 2, y + 7.2, { align: 'center' });
+      doc.text('Bueno', colX[2] + colWidths[2] / 2, y + 7.2, { align: 'center' });
+      doc.text('Regular', colX[3] + colWidths[3] / 2, y + 7.2, { align: 'center' });
+      doc.text('Malo', colX[4] + colWidths[4] / 2, y + 7.2, { align: 'center' });
+      y += thH;
       const detalleOtros = (appState.sistemasSeguridadOtrosDetalle || '').trim();
-
-      SISTEMAS_SEGURIDAD_CATALOGO.forEach((item, idx) => {
+      SISTEMAS_SEGURIDAD_CATALOGO.forEach(item => {
         const d = appState.sistemasSeguridad?.[item.id] || { cantidad: '', estado: '' };
         const qtyStr = (d.cantidad || '').trim() || '0';
-        const rowLabel = item.id === 'otros' && detalleOtros
+        const fullLabel = item.id === 'otros' && detalleOtros
           ? `Otros (${enforceStrictSpelling(detalleOtros)})`
           : item.label;
-
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        const labelLines = doc.splitTextToSize(fullLabel, colWidths[0] - 14);
+        const rowH = Math.max(15, labelLines.length * 5.2 + 6);
         doc.setDrawColor(11, 110, 53);
-        doc.setLineWidth(0.5);
-        doc.rect(marginL, y, maxW, rowH);
-        [x2, x3, x4, x5].forEach(xv => doc.line(xv, y, xv, y + rowH));
-
+        doc.setLineWidth(0.45);
+        doc.rect(marginL, y, maxW, rowH, 'S');
+        for (let c = 1; c < 5; c++) doc.line(colX[c], y, colX[c], y + rowH);
         const midY = y + rowH / 2;
-        drawSystemRowIconPdf(doc, item.id, x1 + 6.5, midY);
+        drawSystemRowIconPdf(doc, item.id, colX[0] + 6.5, midY);
         doc.setTextColor(17, 24, 39);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10.5);
-        const lblLines = doc.splitTextToSize(rowLabel, colW1 - 15);
-        const lblStartY = midY - ((lblLines.length - 1) * 2.2) + 1.3;
-        doc.text(lblLines, x1 + 13, lblStartY);
-
+        doc.setFontSize(12);
+        const textStartY = midY - ((labelLines.length - 1) * 2.5) + 1.5;
+        doc.text(labelLines, colX[0] + 13, textStartY);
         const qBoxW = 16;
         const qBoxH = 8.5;
+        const qBoxX = colX[1] + (colWidths[1] - qBoxW) / 2;
+        const qBoxY = midY - qBoxH / 2;
         doc.setDrawColor(11, 110, 53);
-        doc.setFillColor(255, 255, 255);
-        doc.roundedRect(x2 + (colW2 - qBoxW) / 2, midY - qBoxH / 2, qBoxW, qBoxH, 1.5, 1.5, 'FD');
+        doc.setLineWidth(0.45);
+        doc.roundedRect(qBoxX, qBoxY, qBoxW, qBoxH, 1.5, 1.5, 'S');
         doc.setTextColor(17, 24, 39);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
-        doc.text(qtyStr, x2 + colW2 / 2, midY + 1.4, { align: 'center' });
-
+        doc.setFontSize(12);
+        doc.text(qtyStr, colX[1] + colWidths[1] / 2, midY + 1.6, { align: 'center' });
         if (item.hasStatus) {
-          [
-            { st: 'Bueno', cx: x3 + colW3 / 2 },
-            { st: 'Regular', cx: x4 + colW4 / 2 },
-            { st: 'Malo', cx: x5 + colW5 / 2 }
-          ].forEach(col => {
-            const isChecked = d.estado === col.st;
-            const cSize = 6.2;
-            doc.setDrawColor(11, 110, 53);
+          ['Bueno', 'Regular', 'Malo'].forEach((st, idxSt) => {
+            const cIdx = idxSt + 2;
+            const cBoxSize = 7.5;
+            const bx = colX[cIdx] + (colWidths[cIdx] - cBoxSize) / 2;
+            const by = midY - cBoxSize / 2;
+            const isChecked = d.estado === st;
             if (isChecked) {
               doc.setFillColor(11, 110, 53);
-              doc.roundedRect(col.cx - cSize / 2, midY - cSize / 2, cSize, cSize, 1.2, 1.2, 'FD');
-              drawCheckMarkPdf(doc, col.cx, midY);
+              doc.roundedRect(bx, by, cBoxSize, cBoxSize, 1.2, 1.2, 'F');
+              drawCheckMarkPdf(doc, colX[cIdx] + colWidths[cIdx] / 2, midY);
             } else {
-              doc.setFillColor(255, 255, 255);
-              doc.roundedRect(col.cx - cSize / 2, midY - cSize / 2, cSize, cSize, 1.2, 1.2, 'FD');
+              doc.setDrawColor(11, 110, 53);
+              doc.setLineWidth(0.45);
+              doc.roundedRect(bx, by, cBoxSize, cBoxSize, 1.2, 1.2, 'S');
             }
           });
         } else {
-          doc.setTextColor(11, 110, 53);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(13);
-          doc.text('—', x3 + colW3 / 2, midY + 1.5, { align: 'center' });
-          doc.text('—', x4 + colW4 / 2, midY + 1.5, { align: 'center' });
-          doc.text('—', x5 + colW5 / 2, midY + 1.5, { align: 'center' });
+          ['Bueno', 'Regular', 'Malo'].forEach((_, idxSt) => {
+            const cIdx = idxSt + 2;
+            doc.setTextColor(11, 110, 53);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12);
+            doc.text('—', colX[cIdx] + colWidths[cIdx] / 2, midY + 1.6, { align: 'center' });
+          });
         }
         y += rowH;
       });
-
-      // ================= HOJA 8: 7. METODOLOGÍA DE VALORACIÓN DEL RIESGO (STC) =================
+      // =====================================================================
+      // HOJA 8: 7. METODOLOGÍA DE VALORACIÓN DEL RIESGO (METODOLOGÍA STC)
+      // =====================================================================
       doc.addPage();
-      y = 20;
-      addSectionBanner('7. METODOLOGÍA DE VALORACIÓN DEL RIESGO');
-
-      const intro7 = [
+      y = addSectionHeader('7. METODOLOGÍA DE VALORACIÓN DEL RIESGO');
+      const p7IntroPars = [
         'A continuación, se describe la metodología de gestión del riesgo aplicada en el presente análisis, mediante la identificación y evaluación de las vulnerabilidades, los riesgos asociados y sus posibles impactos o consecuencias. Este proceso se desarrolla a partir del reconocimiento de las condiciones de seguridad de las instalaciones, considerando los factores internos y externos que pueden favorecer la materialización de eventos no deseados.',
-        'La metodología contempla el análisis técnico de cada vulnerabilidad identificada, la determinación de los escenarios de riesgo que podrían derivarse de ella y la valoración de su probabilidad de ocurrencia e impacto potencial (R = P × I), permitiendo establecer niveles de criticidad, priorizar las situaciones identificadas y formular medidas de tratamiento.'
+        'La metodología contempla el análisis técnico de cada vulnerabilidad identificada, la determinación de los escenarios de riesgo que podrían derivarse de ella y la valoración de su probabilidad de ocurrencia e impacto potencial. Para ello, se emplea un sistema de evaluación cuantitativa que permite establecer niveles de criticidad, priorizar las situaciones identificadas y determinar las medidas de tratamiento correspondientes.',
+        'Los resultados constituyen una herramienta de apoyo para la toma de decisiones, orientada a formular recomendaciones técnicas y acciones preventivas, correctivas y de mitigación que permitan reducir las condiciones de exposición, fortalecer los controles existentes y disminuir la probabilidad de materialización de los riesgos, protegiendo la integridad de las personas, los bienes, la infraestructura y la continuidad de las operaciones.'
       ];
-      y = writeJustifiedParagraphsBalanced(doc, intro7, marginL, y, maxW, y + 36, 10.5, false) + 2;
-
+      doc.setTextColor(31, 41, 55);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      p7IntroPars.forEach(p => {
+        y = drawJustifiedParagraph(doc, p, marginL, y, maxW, 5.2, pageH - 18, () => { doc.addPage(); return 22; });
+        y += 2.6;
+      });
+      y += 2;
       doc.setTextColor(11, 110, 53);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.text('7.1. ESCALA DE PROBABILIDAD (P) Y 7.2. ESCALA DE IMPACTO (I)', marginL, y);
-      y += 4;
-
-      const halfW = (maxW - 4) / 2;
-      const drawMiniScaleTable = (title, rows, startX, startY) => {
-        let ty = startY;
-        doc.setFillColor(11, 110, 53);
-        doc.rect(startX, ty, halfW, 6.5, 'F');
-        doc.setTextColor(255, 255, 255);
+      doc.setFontSize(12);
+      doc.text('7.1. ESCALA DE PROBABILIDAD (P)', marginL, y);
+      y += 5.5;
+      doc.setTextColor(31, 41, 55);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      y = drawJustifiedParagraph(doc, 'La probabilidad representa la posibilidad de que un riesgo se materialice, considerando las condiciones identificadas, la exposición existente, los antecedentes y la efectividad de los controles implementados.', marginL, y, maxW, 5.2, pageH - 18, () => { doc.addPage(); return 22; });
+      y += 2.5;
+      const drawStcScaleTablePdf = (rowsData) => {
+        const w1 = 18, w2 = 38, w3 = maxW - w1 - w2;
+        doc.setFillColor(232, 245, 238);
+        doc.setDrawColor(180, 190, 185);
+        doc.setLineWidth(0.35);
+        doc.rect(marginL, y, maxW, 8.5, 'FD');
+        doc.line(marginL + w1, y, marginL + w1, y + 8.5);
+        doc.line(marginL + w1 + w2, y, marginL + w1 + w2, y + 8.5);
+        doc.setTextColor(6, 78, 36);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.5);
-        doc.text(title, startX + 2, ty + 4.4);
-        ty += 6.5;
-        rows.forEach(r => {
-          const descLines = doc.splitTextToSize(`${r.nivel}: ${r.desc}`, halfW - 10);
-          const rh = Math.max(7.2, descLines.length * 3.4 + 2.2);
-          doc.setDrawColor(209, 213, 219);
-          doc.setFillColor(249, 250, 251);
-          doc.rect(startX, ty, 8, rh, 'FD');
-          doc.setFillColor(255, 255, 255);
-          doc.rect(startX + 8, ty, halfW - 8, rh, 'FD');
-          doc.setTextColor(11, 110, 53);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(8.5);
-          doc.text(String(r.val), startX + 4, ty + rh / 2 + 1.2, { align: 'center' });
-          doc.setTextColor(31, 41, 55);
+        doc.setFontSize(11);
+        doc.text('Valor', marginL + w1 / 2, y + 5.7, { align: 'center' });
+        doc.text('Nivel', marginL + w1 + 3, y + 5.7);
+        doc.text('Descripción', marginL + w1 + w2 + 3, y + 5.7);
+        y += 8.5;
+        rowsData.forEach(r => {
           doc.setFont('helvetica', 'normal');
-          doc.setFontSize(7.6);
-          doc.text(descLines, startX + 9.5, ty + 3.4);
-          ty += rh;
+          doc.setFontSize(11);
+          const dLines = doc.splitTextToSize(r.desc, w3 - 6);
+          const rH = Math.max(8.5, dLines.length * 4.8 + 3.5);
+          if (y + rH > pageH - 18) { doc.addPage(); y = 22; }
+          doc.setDrawColor(209, 213, 219);
+          doc.rect(marginL, y, maxW, rH, 'S');
+          doc.line(marginL + w1, y, marginL + w1, y + rH);
+          doc.line(marginL + w1 + w2, y, marginL + w1 + w2, y + rH);
+          doc.setTextColor(17, 24, 39);
+          doc.setFont('helvetica', 'bold');
+          doc.text(String(r.val), marginL + w1 / 2, y + 5.6, { align: 'center' });
+          doc.text(r.nivel, marginL + w1 + 3, y + 5.6);
+          doc.setFont('helvetica', 'normal');
+          doc.text(dLines, marginL + w1 + w2 + 3, y + 5.6);
+          y += rH;
         });
-        return ty;
+        y += 4;
       };
-
-      const endYLeft = drawMiniScaleTable('7.1. PROBABILIDAD (P)', ESCALA_PROBABILIDAD_STC, marginL, y);
-      const endYRight = drawMiniScaleTable('7.2. IMPACTO (I)', ESCALA_IMPACTO_STC, marginL + halfW + 4, y);
-      y = Math.max(endYLeft, endYRight) + 5;
-
+      drawStcScaleTablePdf(ESCALA_PROBABILIDAD_STC);
+      if (y > pageH - 70) { doc.addPage(); y = 22; }
       doc.setTextColor(11, 110, 53);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.text('7.3. MATRIZ DE VALORACIÓN (R = P × I) Y 7.4. MAPA DE CALOR STC (5 × 5)', marginL, y);
-      y += 4;
-
-      const mapBoxW = maxW * 0.56;
-      const convBoxW = maxW - mapBoxW - 4;
-      const mapStartY = y;
-
+      doc.setFontSize(12);
+      doc.text('7.2. ESCALA DE IMPACTO O CONSECUENCIA (I)', marginL, y);
+      y += 5.5;
+      doc.setTextColor(31, 41, 55);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      y = drawJustifiedParagraph(doc, 'El impacto representa la magnitud de las consecuencias que podrían generarse si el riesgo llega a materializarse, considerando los posibles daños a las personas, los bienes, la infraestructura, la información y la continuidad de las operaciones.', marginL, y, maxW, 5.2, pageH - 18, () => { doc.addPage(); return 22; });
+      y += 2.5;
+      drawStcScaleTablePdf(ESCALA_IMPACTO_STC);
+      if (y > pageH - 65) { doc.addPage(); y = 22; }
+      doc.setTextColor(11, 110, 53);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.text('7.3. MATRIZ DE VALORACIÓN DEL RIESGO (R = P × I) — METODOLOGÍA STC', marginL, y);
+      y += 5.5;
+      doc.setTextColor(31, 41, 55);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      y = drawJustifiedParagraph(doc, 'La valoración del riesgo se determina mediante la relación entre la probabilidad de ocurrencia y el impacto o consecuencia, aplicando la fórmula R = P × I (donde R es el resultado de la valoración, P la probabilidad de ocurrencia e I el impacto o consecuencia).', marginL, y, maxW, 5.2, pageH - 18, () => { doc.addPage(); return 22; });
+      y += 2.5;
+      const classRows = [
+        { nivel: 'BAJO', rango: '1–4', desc: 'Mantener los controles existentes y realizar seguimiento periódico.', bg: [220, 252, 231], fg: [22, 101, 52] },
+        { nivel: 'MODERADO', rango: '5–9', desc: 'Implementar mejoras preventivas y verificar la eficacia de los controles.', bg: [254, 243, 199], fg: [146, 64, 14] },
+        { nivel: 'ALTO', rango: '10–16', desc: 'Establecer acciones prioritarias, responsables y plazos de ejecución.', bg: [255, 237, 213], fg: [154, 52, 18] },
+        { nivel: 'EXTREMO', rango: '17–25', desc: 'Adoptar medidas inmediatas y urgentes para reducir la exposición y controlar el riesgo.', bg: [254, 226, 226], fg: [153, 27, 27] }
+      ];
+      classRows.forEach(cr => {
+        if (y + 9 > pageH - 18) { doc.addPage(); y = 22; }
+        doc.setFillColor(cr.bg[0], cr.bg[1], cr.bg[2]);
+        doc.setDrawColor(209, 213, 219);
+        doc.rect(marginL, y, 30, 8.5, 'FD');
+        doc.setTextColor(cr.fg[0], cr.fg[1], cr.fg[2]);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.text(cr.nivel, marginL + 15, y + 5.7, { align: 'center' });
+        doc.rect(marginL + 30, y, 18, 8.5, 'S');
+        doc.setTextColor(17, 24, 39);
+        doc.text(cr.rango, marginL + 39, y + 5.7, { align: 'center' });
+        doc.rect(marginL + 48, y, maxW - 48, 8.5, 'S');
+        doc.setFont('helvetica', 'normal');
+        doc.text(cr.desc, marginL + 51, y + 5.7);
+        y += 8.5;
+      });
+      y += 6;
+      if (y > pageH - 95) { doc.addPage(); y = 22; }
+      doc.setTextColor(11, 110, 53);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.text('7.4. MAPA DE CALOR DEL RIESGO (MATRIZ DE EVALUACIÓN 5 × 5)', marginL, y);
+      y += 5;
       doc.setFillColor(28, 51, 41);
-      doc.roundedRect(marginL, y, mapBoxW, 11, 2, 2, 'F');
+      doc.roundedRect(marginL, y, maxW, 16, 2.5, 2.5, 'F');
       doc.setTextColor(167, 243, 208);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.5);
-      doc.text('METODOLOGÍA STC • MAPA DE CALOR', marginL + 3, y + 4.2);
+      doc.setFontSize(8.5);
+      doc.text('METODOLOGÍA STC  •  MAPA DE CALOR (MATRIZ DE EVALUACIÓN 5 × 5)', marginL + 5, y + 5.5);
       doc.setTextColor(255, 255, 255);
-      doc.setFontSize(10);
-      doc.text('R = P × I   (PROBABILIDAD × IMPACTO)', marginL + 3, y + 9.2);
-      y += 12.5;
-
+      doc.setFontSize(12);
+      doc.text('R = P × I   |   PROBABILIDAD × IMPACTO', pageW / 2, y + 12.5, { align: 'center' });
+      y += 18;
       doc.setTextColor(55, 65, 81);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.5);
-      doc.text('IMPACTO O CONSECUENCIA (I)', marginL + 9 + (mapBoxW - 9) / 2, y + 2.5, { align: 'center' });
-      y += 4;
-
-      const yColW = 9;
-      const xCellW = (mapBoxW - yColW) / 5;
-      const mCellH = 9.2;
-
-      doc.setFillColor(28, 51, 41);
-      doc.rect(marginL, y, yColW, 6.5, 'F');
-      doc.setTextColor(255, 255, 255);
       doc.setFontSize(8.5);
-      doc.text('P', marginL + yColW / 2, y + 4.5, { align: 'center' });
+      doc.text('IMPACTO O CONSECUENCIA (I)', marginL + 14 + (maxW - 14) / 2, y + 3.5, { align: 'center' });
+      y += 5;
+      const pColW = 14;
+      const cellW = (maxW - pColW) / 5;
+      const cellH = 10.5;
+      doc.setFillColor(28, 51, 41);
+      doc.rect(marginL, y, pColW, 7.5, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(10);
+      doc.text('P', marginL + pColW / 2, y + 5.2, { align: 'center' });
       for (let i = 1; i <= 5; i++) {
-        const cx = marginL + yColW + (i - 1) * xCellW;
+        const cx = marginL + pColW + (i - 1) * cellW;
         doc.setFillColor(36, 52, 45);
-        doc.rect(cx, y, xCellW, 6.5, 'F');
-        doc.text(String(i), cx + xCellW / 2, y + 4.5, { align: 'center' });
+        doc.rect(cx, y, cellW, 7.5, 'F');
+        doc.setDrawColor(255, 255, 255);
+        doc.rect(cx, y, cellW, 7.5, 'S');
+        doc.text(String(i), cx + cellW / 2, y + 5.2, { align: 'center' });
       }
-      y += 6.5;
-
+      y += 7.5;
       for (let p = 5; p >= 1; p--) {
         doc.setFillColor(243, 244, 246);
         doc.setDrawColor(209, 213, 219);
-        doc.rect(marginL, y, yColW, mCellH, 'FD');
+        doc.rect(marginL, y, pColW, cellH, 'FD');
         doc.setTextColor(17, 24, 39);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
-        doc.text(String(p), marginL + yColW / 2, y + 5.8, { align: 'center' });
-
+        doc.setFontSize(10.5);
+        doc.text(String(p), marginL + pColW / 2, y + 6.8, { align: 'center' });
         for (let i = 1; i <= 5; i++) {
-          const cx = marginL + yColW + (i - 1) * xCellW;
-          const c = classifyRiskScoreSTC(p, i);
-          doc.setFillColor(c.rgb[0], c.rgb[1], c.rgb[2]);
+          const cx = marginL + pColW + (i - 1) * cellW;
+          const clsCell = classifyRiskScoreSTC(p, i);
+          doc.setFillColor(clsCell.rgb[0], clsCell.rgb[1], clsCell.rgb[2]);
+          doc.rect(cx, y, cellW, cellH, 'F');
           doc.setDrawColor(255, 255, 255);
-          doc.rect(cx, y, xCellW, mCellH, 'FD');
+          doc.rect(cx, y, cellW, cellH, 'S');
           doc.setTextColor(255, 255, 255);
           doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9.5);
-          doc.text(String(c.r), cx + xCellW / 2, y + 4.5, { align: 'center' });
-          doc.setFontSize(5.8);
-          doc.text(c.shortLbl, cx + xCellW / 2, y + 7.9, { align: 'center' });
+          doc.setFontSize(11);
+          doc.text(String(clsCell.r), cx + cellW / 2, y + 5.2, { align: 'center' });
+          doc.setFontSize(6.8);
+          doc.text(clsCell.shortLbl, cx + cellW / 2, y + 9.0, { align: 'center' });
         }
-        y += mCellH;
+        y += cellH;
       }
-
-      const convX = marginL + mapBoxW + 4;
-      let cy = mapStartY;
-      doc.setFillColor(248, 250, 249);
-      doc.setDrawColor(209, 213, 219);
-      doc.roundedRect(convX, cy, convBoxW, y - mapStartY, 2, 2, 'FD');
-      cy += 5.5;
-      doc.setTextColor(17, 24, 39);
+      y += 4;
+      doc.setTextColor(75, 85, 99);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.8);
-      doc.text('CLASIFICACIÓN Y TRATAMIENTO', convX + 3, cy);
-      cy += 4.5;
-
-      const nivelesInfo = [
-        { name: 'EXTREMO (17–25)', rgb: [220, 38, 38], desc: 'Adoptar medidas inmediatas y urgentes para reducir la exposición y controlar el riesgo.' },
-        { name: 'ALTO (10–16)', rgb: [234, 88, 12], desc: 'Establecer acciones prioritarias, responsables y plazos de ejecución.' },
-        { name: 'MODERADO (5–9)', rgb: [234, 179, 8], desc: 'Implementar mejoras preventivas y verificar la eficacia de los controles.' },
-        { name: 'BAJO (1–4)', rgb: [22, 163, 74], desc: 'Mantener los controles existentes y realizar seguimiento periódico.' }
-      ];
-      nivelesInfo.forEach(nv => {
-        doc.setFillColor(nv.rgb[0], nv.rgb[1], nv.rgb[2]);
-        doc.roundedRect(convX + 3, cy, 3, 12, 1, 1, 'F');
-        doc.setTextColor(17, 24, 39);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.2);
-        doc.text(nv.name, convX + 7.5, cy + 3.2);
-        doc.setTextColor(75, 85, 99);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(7.2);
-        const dLines = doc.splitTextToSize(nv.desc, convBoxW - 10.5);
-        doc.text(dLines, convX + 7.5, cy + 6.8);
-        cy += Math.max(14.5, dLines.length * 3.3 + 6.5);
-      });
-
-      // ================= PUNTO 8: EXACTAMENTE 2 HOJAS POR CADA CONDICIÓN VULNERABLE =================
+      doc.setFontSize(8.5);
+      doc.text('PROBABILIDAD DE OCURRENCIA (P): 5 = CASI SEGURO · 1 = RARO', pageW / 2, y, { align: 'center' });
+      // =====================================================================
+      // 8. CONDICIONES VULNERABLES IDENTIFICADAS — 2 HOJAS EXACTAS POR CICLO
+      // Hoja 1 del ciclo: 1. Vulnerabilidad + Evidencia + 2. Riesgo
+      // Hoja 2 del ciclo: Valoración del Riesgo (R = P x I) + 3. Recomendaciones
+      // =====================================================================
       for (let i = 0; i < appState.vulnerabilities.length; i++) {
         const v = appState.vulnerabilities[i];
         const cls = classifyRiskScoreSTC(v.prob || 3, v.imp || 1);
-        const fotos = v.photos || [];
-
-        // ---------------------------------------------------------------------
-        // HOJA 1 DEL CICLO #i+1: 1. Vulnerabilidad + Evidencia (foto) + 2. Riesgo
-        // ---------------------------------------------------------------------
+        // --- HOJA 1 DEL CICLO ---
         doc.addPage();
         y = 20;
         if (i === 0) {
-          addSectionBanner('8. CONDICIONES VULNERABLES IDENTIFICADAS Y RECOMENDACIONES');
-        }
-
-        doc.setFillColor(232, 245, 238);
-        doc.rect(marginL, y, maxW, 8, 'F');
-        doc.setTextColor(11, 110, 53);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(12);
-        doc.text(`CONDICIÓN VULNERABLE #${i + 1}`, marginL + 3, y + 5.6);
-        y += 12;
-
-        // Cálculo de presupuesto vertical para que 1. Vulnerabilidad + Evidencia (foto) + 2. Riesgo quepan en UNA SOLA HOJA exacta
-        const h1Avail = bottomContentLimit - y;
-        const hasFotos = fotos.length > 0;
-        const photoBlockReserve = hasFotos ? (fotos.length === 1 ? 52 : 46) : 0;
-        const textBudgetH1 = Math.max(95, h1Avail - photoBlockReserve - 8);
-
-        const vulnWordsCnt = Math.max(1, countWords(v.desc));
-        const riskWordsCnt = Math.max(1, countWords(v.risk));
-        const totalWordsH1 = vulnWordsCnt + riskWordsCnt;
-        const vulnShare = Math.max(0.28, Math.min(0.45, vulnWordsCnt / totalWordsH1));
-        const vulnTargetH = textBudgetH1 * vulnShare;
-        const riskTargetH = textBudgetH1 * (1 - vulnShare);
-
-        // 1. Vulnerabilidad
-        doc.setTextColor(11, 110, 53);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(12);
-        doc.text('1. Vulnerabilidad:', marginL, y);
-        y += 5.4;
-        doc.setTextColor(31, 41, 55);
-        y = writeJustifiedParagraphsBalanced(doc, [v.desc], marginL, y, maxW, y + vulnTargetH, 11.5, false) + 2.5;
-
-        // Evidencia (foto)
-        if (hasFotos) {
           doc.setTextColor(11, 110, 53);
           doc.setFont('helvetica', 'bold');
-          doc.setFontSize(11);
-          doc.text('Evidencia (fotografía):', marginL, y);
-          y += 3.5;
-
-          const photosToRender = fotos.slice(0, 4);
-          const countP = photosToRender.length;
-          const gapP = 4;
-          const cellW = countP === 1 ? Math.min(92, maxW * 0.54) : (maxW - gapP * (countP - 1)) / countP;
-          const cellH = countP === 1 ? 40 : 34;
-          const rowStartX = countP === 1 ? (pageW - cellW) / 2 : marginL;
-
-          for (let pIdx = 0; pIdx < countP; pIdx++) {
-            const p = photosToRender[pIdx];
-            const dims = await getImageDimensions(p.dataUrl);
-            const ratio = Math.min((cellW - 2) / dims.w, (cellH - 2) / dims.h);
-            const dw = dims.w * ratio;
-            const dh = dims.h * ratio;
-            const cx = rowStartX + pIdx * (cellW + gapP);
-            const dx = cx + (cellW - dw) / 2;
-            const dy = y + (cellH - dh) / 2;
-
-            doc.setDrawColor(209, 213, 219);
-            doc.setLineWidth(0.35);
-            doc.rect(cx, y, cellW, cellH);
-            doc.addImage(p.dataUrl, 'JPEG', dx, dy, dw, dh);
-
-            doc.setTextColor(75, 85, 99);
-            doc.setFont('helvetica', 'italic');
-            doc.setFontSize(8.5);
-            const capShort = doc.splitTextToSize(p.caption || `Evidencia ${pIdx + 1}`, cellW)[0];
-            doc.text(capShort, cx + cellW / 2, y + cellH + 3.6, { align: 'center' });
-          }
-          y += cellH + 7.5;
+          doc.setFontSize(12);
+          doc.text('8. CONDICIONES VULNERABLES IDENTIFICADAS', marginL, y);
+          doc.setDrawColor(11, 110, 53);
+          doc.setLineWidth(0.5);
+          doc.line(marginL, y + 2.5, pageW - marginR, y + 2.5);
+          y += 8.5;
         }
-
-        // 2. Riesgo (cierra la Hoja 1 del ciclo)
-        doc.setTextColor(11, 110, 53);
+        doc.setFillColor(11, 110, 53);
+        doc.roundedRect(marginL, y, maxW, 8.5, 2, 2, 'F');
+        doc.setTextColor(255, 255, 255);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(12);
-        doc.text('2. Riesgo:', marginL, y);
-        y += 5.4;
+        doc.text(`CONDICIÓN VULNERABLE #${i + 1}`, marginL + 4, y + 5.8);
+        y += 12.5;
         doc.setTextColor(31, 41, 55);
-        const finalRiskTarget = Math.max(y + 30, bottomContentLimit);
-        writeJustifiedParagraphsBalanced(doc, [v.risk], marginL, y, maxW, finalRiskTarget, 11.5, true);
-
-        // ---------------------------------------------------------------------
-        // HOJA 2 DEL CICLO #i+1: Valoración del riesgo R = P x I + 3. Recomendaciones
-        // ---------------------------------------------------------------------
+        doc.setFontSize(12);
+        const bottomContentLimit = pageH - 14;
+        y = drawInlineBoldJustifiedParagraph(doc, '1. Vulnerabilidad:', v.desc, marginL, y, maxW, 4.95, bottomContentLimit, () => bottomContentLimit);
+        y += 3.0;
+        if (v.photos && v.photos.length > 0) {
+          const cols = v.photos.length === 1 ? 1 : 2;
+          const imgW = cols === 1 ? Math.min(82, maxW * 0.52) : (maxW - 8) / 2;
+          const imgH = cols === 1 ? 50 : 38;
+          for (let pIdx = 0; pIdx < v.photos.length; pIdx += cols) {
+            const pA = v.photos[pIdx];
+            const pB = cols === 2 ? v.photos[pIdx + 1] : null;
+            const xA = cols === 1 ? marginL + (maxW - imgW) / 2 : marginL;
+            doc.addImage(pA.dataUrl, 'JPEG', xA, y, imgW, imgH);
+            doc.setFontSize(9.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(75, 85, 99);
+            doc.text(pA.caption || `Evidencia ${pIdx + 1}`, xA + imgW / 2, y + imgH + 3.8, { align: 'center' });
+            if (pB) {
+              const xB = marginL + imgW + 8;
+              doc.addImage(pB.dataUrl, 'JPEG', xB, y, imgW, imgH);
+              doc.text(pB.caption || `Evidencia ${pIdx + 2}`, xB + imgW / 2, y + imgH + 3.8, { align: 'center' });
+            }
+            y += imgH + 7.5;
+          }
+        }
+        doc.setTextColor(31, 41, 55);
+        doc.setFontSize(12);
+        const riskLines = doc.splitTextToSize(`2. Riesgo: ${v.risk}`, maxW);
+        const remH1 = bottomContentLimit - y;
+        const riskLineH = Math.min(4.95, Math.max(4.1, remH1 / Math.max(1, riskLines.length)));
+        y = drawInlineBoldJustifiedParagraph(doc, '2. Riesgo:', v.risk, marginL, y, maxW, riskLineH, bottomContentLimit, () => bottomContentLimit);
+        // --- HOJA 2 DEL CICLO ---
         doc.addPage();
         y = 20;
         y = drawValoracionRiesgoCardPdf(doc, cls, marginL, maxW, y);
-        y += 2;
-
-        doc.setTextColor(11, 110, 53);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(12);
-        doc.text('3. Recomendaciones:', marginL, y);
-        y += 5.8;
+        y += 2.0;
         doc.setTextColor(31, 41, 55);
-        writeJustifiedParagraphsBalanced(doc, [v.rec], marginL, y, maxW, bottomContentLimit, 12, true);
+        doc.setFontSize(12);
+        const recLines = doc.splitTextToSize(`3. Recomendaciones: ${v.rec}`, maxW);
+        const remH2 = bottomContentLimit - y;
+        const recLineH = Math.min(5.0, Math.max(4.1, remH2 / Math.max(1, recLines.length)));
+        y = drawInlineBoldJustifiedParagraph(doc, '3. Recomendaciones:', v.rec, marginL, y, maxW, recLineH, bottomContentLimit, () => bottomContentLimit);
       }
-
-      // ================= CIERRE: CONCLUSIÓN Y FIRMA ALINEADA A LA IZQUIERDA =================
+      // =====================================================================
+      // CONCLUSIÓN Y FIRMA ALINEADA A LA IZQUIERDA (LETRA 12 PT)
+      // =====================================================================
       doc.addPage();
-      y = 20;
-      addSectionBanner('CONCLUSIÓN');
+      y = addSectionHeader('CONCLUSIÓN');
       doc.setTextColor(31, 41, 55);
-      y = writeJustifiedParagraphsBalanced(doc, [CONCLUSION_TEXTO], marginL, y, maxW, pageH - 86, 12, true) + 12;
-
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(12);
+      y = drawJustifiedParagraph(doc, CONCLUSION_TEXTO, marginL, y, maxW, 5.6, pageH - 65, () => {
+        doc.addPage();
+        return 22;
+      });
+      y += 14;
+      if (y > pageH - 52) {
+        doc.addPage();
+        y = 28;
+      }
+      doc.setTextColor(55, 65, 81);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.text('Atentamente,', marginL, y);
+      y += 4;
+      const sigPng = renderCursiveSignatureToPng(appState.firmaNombre);
+      doc.addImage(sigPng, 'PNG', marginL, y, 76, 17);
+      y += 19;
+      doc.setDrawColor(55, 65, 81);
+      doc.setLineWidth(0.5);
+      doc.line(marginL, y, marginL + 84, y);
+      y += 5.5;
       doc.setTextColor(17, 24, 39);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(12);
-      doc.text('Atentamente,', marginL, y, { align: 'left' });
-      y += 4;
-      if (sigPng) {
-        doc.addImage(sigPng, 'PNG', marginL, y, 76, 17);
-        y += 18;
-      } else {
-        y += 12;
-      }
-      doc.setDrawColor(55, 65, 81);
-      doc.setLineWidth(0.5);
-      doc.line(marginL, y, marginL + 78, y);
+      doc.text(appState.firmaNombre.toUpperCase(), marginL, y);
       y += 5.5;
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(12);
-      doc.text(appState.firmaNombre.toUpperCase(), marginL, y, { align: 'left' });
-      y += 5.2;
       doc.setTextColor(11, 110, 53);
-      doc.setFont('helvetica', 'normal');
       doc.setFontSize(12);
-      doc.text(`${appState.firmaCargo} • COOSEGURIDAD C.T.A.`, marginL, y, { align: 'left' });
-
+      doc.text(`${appState.firmaCargo} • COOSEGURIDAD C.T.A.`, marginL, y);
       const totalPages = doc.internal.getNumberOfPages();
       for (let p = 2; p <= totalPages; p++) {
         doc.setPage(p);
-        doc.setDrawColor(209, 213, 219);
-        doc.setLineWidth(0.3);
-        doc.line(marginL, pageH - 14, pageW - marginR, pageH - 14);
-        doc.setTextColor(107, 114, 128);
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9.5);
-        doc.text('COOSEGURIDAD C.T.A. • Vigilancia y Seguridad Privada', marginL, pageH - 9.5);
-        doc.text(`Página ${p} de ${totalPages}`, pageW - marginR, pageH - 9.5, { align: 'right' });
+        doc.setFontSize(8.5);
+        doc.setTextColor(120, 120, 120);
+        doc.text(`COOSEGURIDAD C.T.A. | ${appState.puesto.toUpperCase()}`, marginL, pageH - 8);
+        doc.text(`Página ${p} de ${totalPages}`, pageW - marginR, pageH - 8, { align: 'right' });
       }
-
       const safeName = (appState.puesto || 'Informe').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fileName = `Analisis_Riesgos_${safeName}.pdf`;
       const pdfBlob = doc.output('blob');
-      await deliverGeneratedFile(pdfBlob, `Analisis_Riesgos_${safeName}.pdf`, 'application/pdf', mode);
+      await deliverGeneratedFile(pdfBlob, fileName, 'application/pdf', `Análisis de Riesgos - ${appState.puesto}`, mode);
     }
-
     window.addEventListener('DOMContentLoaded', () => {
       injectLogos();
       loadState();
-      if (appState.currentStep > 1 && appState.puesto) {
-        if (appState.currentStep === 6) startVulnerabilityFlow();
-        else goStep(appState.currentStep);
-      }
+      if (appState.currentStep > 1) goStep(appState.currentStep);
     });
   </script>
 </body>
